@@ -1,0 +1,18 @@
+{
+  "operational_success": 6,
+  "strict25": 3,
+  "phys": 70620,
+  "falls": 0,
+  "overlaps": 0,
+  "envelope": 0,
+  "rate": 0,
+  "amplitude": 0,
+  "replans": 0,
+  "confirmed": 0,
+  "frames": 3216,
+  "guard_stops": 0,
+  "over100": 0,
+  "stop_exceptions": 6,
+  "min_gap": 0.06328446978387457,
+  "median_ms": 11.876536999999999
+}

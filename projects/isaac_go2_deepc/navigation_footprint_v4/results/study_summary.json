@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-10",
+  "native_final_trials": 20,
+  "nav2_trials": 16,
+  "fixed_guard_line_diagnostics": 2,
+  "instant_guard_line_diagnostics": 2,
+  "room_arrivals": {
+    "legacy": {
+      "baseline": 2,
+      "pulled_chairs": 0,
+      "blocked_main": 0
+    },
+    "measured": {
+      "baseline": 2,
+      "pulled_chairs": 0,
+      "blocked_main": 0
+    }
+  },
+  "aligned_nav2_arrivals": {
+    "legacy": 0,
+    "measured": 0
+  },
+  "instant_guard_passed": 2,
+  "instant_guard_min_gap_m": 0.06230793080212564,
+  "instant_guard_overlap_samples": 0,
+  "instant_guard_fall_samples": 0,
+  "deterministic_line_repeat_trace_identical": true,
+  "physical_traversal_demonstrated_in_simulation": true,
+  "nav2_narrow_room_success": false,
+  "privileged_diagnostic_only": true,
+  "hardware_trials": 0,
+  "uses_deepc": false,
+  "observer_corrected": true,
+  "report": "report.html"
+}

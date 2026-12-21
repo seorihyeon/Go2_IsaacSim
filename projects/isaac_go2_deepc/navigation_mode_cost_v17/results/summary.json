@@ -1,0 +1,666 @@
+{
+  "piece": {
+    "reverse_near": {
+      "count": 3,
+      "final": {
+        "med": 0.25986611810658905,
+        "low": 0.2580667334493526,
+        "high": 0.2618631822674367
+      },
+      "time": {
+        "med": 3.4000000000000004,
+        "low": 3.2,
+        "high": 3.5
+      },
+      "core": {
+        "med": 9.49331,
+        "low": 8.362314,
+        "high": 9.5956945
+      },
+      "p95": {
+        "med": 11.903049,
+        "low": 11.780034,
+        "high": 12.9059002
+      },
+      "generate": {
+        "med": 5.65993857383728,
+        "low": 4.936514854431152,
+        "high": 5.708147048950195
+      },
+      "operational_success": 3,
+      "strict25": 0,
+      "body_stall_s": 0,
+      "progress_stall_s": 0,
+      "n_phys": 4510,
+      "frames": 68,
+      "over100": 0,
+      "collision_samples": 0,
+      "fall_samples": 0,
+      "envelope_samples": 0,
+      "zero_exceptions": 3,
+      "rate_errors": 0,
+      "magnitude_errors": 0
+    },
+    "reverse_goal": {
+      "count": 3,
+      "final": {
+        "med": 0.23485179034105455,
+        "low": 0.23484112894192674,
+        "high": 0.23985746384983828
+      },
+      "time": {
+        "med": 5.5,
+        "low": 5.200000000000001,
+        "high": 5.5
+      },
+      "core": {
+        "med": 7.90487,
+        "low": 7.519872,
+        "high": 8.1597165
+      },
+      "p95": {
+        "med": 9.4415591,
+        "low": 8.158846,
+        "high": 9.821968100000001
+      },
+      "generate": {
+        "med": 4.883860349655151,
+        "low": 4.698558807373047,
+        "high": 4.920008420944214
+      },
+      "operational_success": 3,
+      "strict25": 3,
+      "body_stall_s": 0,
+      "progress_stall_s": 0,
+      "n_phys": 5730,
+      "frames": 129,
+      "over100": 0,
+      "collision_samples": 0,
+      "fall_samples": 0,
+      "envelope_samples": 0,
+      "zero_exceptions": 3,
+      "rate_errors": 0,
+      "magnitude_errors": 0
+    },
+    "lateral_goal": {
+      "count": 3,
+      "final": {
+        "med": 0.22923963743129402,
+        "low": 0.22506735101085937,
+        "high": 0.23203604901220723
+      },
+      "time": {
+        "med": 4.800000000000001,
+        "low": 4.800000000000001,
+        "high": 4.9
+      },
+      "core": {
+        "med": 7.795807,
+        "low": 7.490914,
+        "high": 7.868481
+      },
+      "p95": {
+        "med": 9.9721386,
+        "low": 8.432200399999997,
+        "high": 10.148259799999995
+      },
+      "generate": {
+        "med": 4.737667798995972,
+        "low": 4.5702409744262695,
+        "high": 4.7951860427856445
+      },
+      "operational_success": 3,
+      "strict25": 3,
+      "body_stall_s": 0,
+      "progress_stall_s": 0,
+      "n_phys": 5390,
+      "frames": 112,
+      "over100": 0,
+      "collision_samples": 0,
+      "fall_samples": 0,
+      "envelope_samples": 0,
+      "zero_exceptions": 3,
+      "rate_errors": 0,
+      "magnitude_errors": 0
+    },
+    "all": {
+      "count": 9,
+      "final": {
+        "med": 0.23485179034105455,
+        "low": 0.22506735101085937,
+        "high": 0.2618631822674367
+      },
+      "time": {
+        "med": 4.800000000000001,
+        "low": 3.2,
+        "high": 5.5
+      },
+      "core": {
+        "med": 7.90487,
+        "low": 7.490914,
+        "high": 9.5956945
+      },
+      "p95": {
+        "med": 9.9721386,
+        "low": 8.158846,
+        "high": 12.9059002
+      },
+      "generate": {
+        "med": 4.883860349655151,
+        "low": 4.5702409744262695,
+        "high": 5.708147048950195
+      },
+      "operational_success": 9,
+      "strict25": 6,
+      "body_stall_s": 0,
+      "progress_stall_s": 0,
+      "n_phys": 15630,
+      "frames": 309,
+      "over100": 0,
+      "collision_samples": 0,
+      "fall_samples": 0,
+      "envelope_samples": 0,
+      "zero_exceptions": 9,
+      "rate_errors": 0,
+      "magnitude_errors": 0
+    }
+  },
+  "mlp": {
+    "reverse_near": {
+      "count": 3,
+      "final": {
+        "med": 0.21939812989363222,
+        "low": 0.21649162065032235,
+        "high": 0.2568778147147844
+      },
+      "time": {
+        "med": 3.5,
+        "low": 3.2,
+        "high": 4.9
+      },
+      "core": {
+        "med": 61.8701845,
+        "low": 61.614393,
+        "high": 67.786615
+      },
+      "p95": {
+        "med": 64.984609,
+        "low": 64.468963,
+        "high": 102.57179319999999
+      },
+      "generate": {
+        "med": 59.19929313659668,
+        "low": 58.55230712890625,
+        "high": 64.92704391479492
+      },
+      "operational_success": 3,
+      "strict25": 2,
+      "body_stall_s": 0,
+      "progress_stall_s": 1,
+      "n_phys": 4810,
+      "frames": 83,
+      "over100": 2,
+      "collision_samples": 0,
+      "fall_samples": 0,
+      "envelope_samples": 0,
+      "zero_exceptions": 3,
+      "rate_errors": 0,
+      "magnitude_errors": 0
+    },
+    "reverse_goal": {
+      "count": 3,
+      "final": {
+        "med": 0.21190143787118457,
+        "low": 0.20769519214562812,
+        "high": 0.23028992651736016
+      },
+      "time": {
+        "med": 5.300000000000001,
+        "low": 5.0,
+        "high": 6.0
+      },
+      "core": {
+        "med": 67.75689,
+        "low": 60.7680955,
+        "high": 77.940992
+      },
+      "p95": {
+        "med": 82.34592190000001,
+        "low": 67.27316955,
+        "high": 95.22149759999998
+      },
+      "generate": {
+        "med": 64.74027252197266,
+        "low": 57.94424629211426,
+        "high": 72.97789001464844
+      },
+      "operational_success": 3,
+      "strict25": 3,
+      "body_stall_s": 0,
+      "progress_stall_s": 0,
+      "n_phys": 5750,
+      "frames": 130,
+      "over100": 2,
+      "collision_samples": 0,
+      "fall_samples": 0,
+      "envelope_samples": 0,
+      "zero_exceptions": 3,
+      "rate_errors": 0,
+      "magnitude_errors": 0
+    },
+    "lateral_goal": {
+      "count": 3,
+      "final": {
+        "med": 0.22725058844598525,
+        "low": 0.2250562642416595,
+        "high": 0.2280945921524564
+      },
+      "time": {
+        "med": 4.800000000000001,
+        "low": 4.800000000000001,
+        "high": 4.800000000000001
+      },
+      "core": {
+        "med": 59.772254,
+        "low": 59.087331,
+        "high": 60.702265
+      },
+      "p95": {
+        "med": 64.94910200000001,
+        "low": 63.089771999999996,
+        "high": 65.3661708
+      },
+      "generate": {
+        "med": 56.74711227416992,
+        "low": 56.270870208740234,
+        "high": 57.465354919433594
+      },
+      "operational_success": 3,
+      "strict25": 3,
+      "body_stall_s": 0,
+      "progress_stall_s": 0,
+      "n_phys": 5370,
+      "frames": 111,
+      "over100": 0,
+      "collision_samples": 0,
+      "fall_samples": 0,
+      "envelope_samples": 0,
+      "zero_exceptions": 3,
+      "rate_errors": 0,
+      "magnitude_errors": 0
+    },
+    "all": {
+      "count": 9,
+      "final": {
+        "med": 0.2250562642416595,
+        "low": 0.20769519214562812,
+        "high": 0.2568778147147844
+      },
+      "time": {
+        "med": 4.800000000000001,
+        "low": 3.2,
+        "high": 6.0
+      },
+      "core": {
+        "med": 61.614393,
+        "low": 59.087331,
+        "high": 77.940992
+      },
+      "p95": {
+        "med": 65.3661708,
+        "low": 63.089771999999996,
+        "high": 102.57179319999999
+      },
+      "generate": {
+        "med": 58.55230712890625,
+        "low": 56.270870208740234,
+        "high": 72.97789001464844
+      },
+      "operational_success": 9,
+      "strict25": 8,
+      "body_stall_s": 0,
+      "progress_stall_s": 1,
+      "n_phys": 15930,
+      "frames": 324,
+      "over100": 4,
+      "collision_samples": 0,
+      "fall_samples": 0,
+      "envelope_samples": 0,
+      "zero_exceptions": 9,
+      "rate_errors": 0,
+      "magnitude_errors": 0
+    }
+  },
+  "imm": {
+    "reverse_near": {
+      "count": 3,
+      "final": {
+        "med": 0.35353550938848477,
+        "low": 0.24875421063878675,
+        "high": 0.356650210917962
+      },
+      "time": {
+        "med": 3.3000000000000007,
+        "low": 3.3000000000000007,
+        "high": 3.3000000000000007
+      },
+      "core": {
+        "med": 11.553875000000001,
+        "low": 11.179322,
+        "high": 12.015136
+      },
+      "p95": {
+        "med": 14.3049495,
+        "low": 12.4887622,
+        "high": 14.9675598
+      },
+      "generate": {
+        "med": 8.617395401000977,
+        "low": 8.56114387512207,
+        "high": 9.078158378601074
+      },
+      "operational_success": 1,
+      "strict25": 1,
+      "body_stall_s": 23,
+      "progress_stall_s": 23,
+      "n_phys": 9670,
+      "frames": 310,
+      "over100": 0,
+      "collision_samples": 0,
+      "fall_samples": 0,
+      "envelope_samples": 0,
+      "zero_exceptions": 3,
+      "rate_errors": 0,
+      "magnitude_errors": 0
+    },
+    "reverse_goal": {
+      "count": 3,
+      "final": {
+        "med": 0.2318045275402696,
+        "low": 0.2228351322285381,
+        "high": 0.7584328421617254
+      },
+      "time": {
+        "med": 4.95,
+        "low": 4.800000000000001,
+        "high": 5.1
+      },
+      "core": {
+        "med": 11.541512,
+        "low": 11.316205,
+        "high": 13.478758
+      },
+      "p95": {
+        "med": 12.848552499999998,
+        "low": 12.282288249999999,
+        "high": 16.194461399999998
+      },
+      "generate": {
+        "med": 8.45323371887207,
+        "low": 8.380441665649414,
+        "high": 9.732077598571777
+      },
+      "operational_success": 2,
+      "strict25": 2,
+      "body_stall_s": 21,
+      "progress_stall_s": 23,
+      "n_phys": 9950,
+      "frames": 332,
+      "over100": 0,
+      "collision_samples": 0,
+      "fall_samples": 0,
+      "envelope_samples": 0,
+      "zero_exceptions": 3,
+      "rate_errors": 0,
+      "magnitude_errors": 0
+    },
+    "lateral_goal": {
+      "count": 3,
+      "final": {
+        "med": 0.22111308999694942,
+        "low": 0.215920033290721,
+        "high": 0.228134079158892
+      },
+      "time": {
+        "med": 4.7,
+        "low": 4.7,
+        "high": 4.7
+      },
+      "core": {
+        "med": 11.901321,
+        "low": 11.846536,
+        "high": 17.472481000000002
+      },
+      "p95": {
+        "med": 17.05384,
+        "low": 14.22046325,
+        "high": 28.22186275
+      },
+      "generate": {
+        "med": 8.76113224029541,
+        "low": 8.67664098739624,
+        "high": 11.941997051239014
+      },
+      "operational_success": 3,
+      "strict25": 3,
+      "body_stall_s": 0,
+      "progress_stall_s": 0,
+      "n_phys": 5310,
+      "frames": 108,
+      "over100": 1,
+      "collision_samples": 0,
+      "fall_samples": 0,
+      "envelope_samples": 0,
+      "zero_exceptions": 3,
+      "rate_errors": 0,
+      "magnitude_errors": 0
+    },
+    "all": {
+      "count": 9,
+      "final": {
+        "med": 0.2318045275402696,
+        "low": 0.215920033290721,
+        "high": 0.7584328421617254
+      },
+      "time": {
+        "med": 4.7,
+        "low": 3.3000000000000007,
+        "high": 5.1
+      },
+      "core": {
+        "med": 11.846536,
+        "low": 11.179322,
+        "high": 17.472481000000002
+      },
+      "p95": {
+        "med": 14.3049495,
+        "low": 12.282288249999999,
+        "high": 28.22186275
+      },
+      "generate": {
+        "med": 8.67664098739624,
+        "low": 8.380441665649414,
+        "high": 11.941997051239014
+      },
+      "operational_success": 6,
+      "strict25": 6,
+      "body_stall_s": 44,
+      "progress_stall_s": 46,
+      "n_phys": 24930,
+      "frames": 750,
+      "over100": 1,
+      "collision_samples": 0,
+      "fall_samples": 0,
+      "envelope_samples": 0,
+      "zero_exceptions": 9,
+      "rate_errors": 0,
+      "magnitude_errors": 0
+    }
+  },
+  "branch": {
+    "reverse_near": {
+      "count": 3,
+      "final": {
+        "med": 0.3505254186425531,
+        "low": 0.2390434206536048,
+        "high": 0.3550116915742911
+      },
+      "time": {
+        "med": 3.3000000000000007,
+        "low": 3.3000000000000007,
+        "high": 3.3000000000000007
+      },
+      "core": {
+        "med": 15.575403,
+        "low": 15.189584499999999,
+        "high": 15.606214999999999
+      },
+      "p95": {
+        "med": 18.645617700000003,
+        "low": 17.3332375,
+        "high": 20.8376652
+      },
+      "generate": {
+        "med": 11.055675506591797,
+        "low": 10.981067657470703,
+        "high": 11.114713668823242
+      },
+      "operational_success": 1,
+      "strict25": 1,
+      "body_stall_s": 21,
+      "progress_stall_s": 21,
+      "n_phys": 9130,
+      "frames": 283,
+      "over100": 0,
+      "collision_samples": 0,
+      "fall_samples": 0,
+      "envelope_samples": 0,
+      "zero_exceptions": 3,
+      "rate_errors": 0,
+      "magnitude_errors": 0
+    },
+    "reverse_goal": {
+      "count": 3,
+      "final": {
+        "med": 0.23521221446574117,
+        "low": 0.2285002404592658,
+        "high": 0.7317686127088003
+      },
+      "time": {
+        "med": 5.05,
+        "low": 5.0,
+        "high": 5.1
+      },
+      "core": {
+        "med": 14.815160500000001,
+        "low": 14.803695,
+        "high": 18.88955
+      },
+      "p95": {
+        "med": 16.422244599999996,
+        "low": 16.4013769,
+        "high": 26.7049265
+      },
+      "generate": {
+        "med": 10.381963729858398,
+        "low": 10.338048458099365,
+        "high": 12.43586254119873
+      },
+      "operational_success": 2,
+      "strict25": 2,
+      "body_stall_s": 11,
+      "progress_stall_s": 11,
+      "n_phys": 7570,
+      "frames": 213,
+      "over100": 0,
+      "collision_samples": 0,
+      "fall_samples": 0,
+      "envelope_samples": 0,
+      "zero_exceptions": 3,
+      "rate_errors": 0,
+      "magnitude_errors": 0
+    },
+    "lateral_goal": {
+      "count": 3,
+      "final": {
+        "med": 0.22306492254308927,
+        "low": 0.21885925358909847,
+        "high": 0.2302597569778513
+      },
+      "time": {
+        "med": 4.800000000000001,
+        "low": 4.800000000000001,
+        "high": 4.800000000000001
+      },
+      "core": {
+        "med": 15.2227,
+        "low": 14.534664,
+        "high": 16.633483
+      },
+      "p95": {
+        "med": 18.8922516,
+        "low": 16.0603372,
+        "high": 20.2758872
+      },
+      "generate": {
+        "med": 10.563133239746094,
+        "low": 10.260974884033203,
+        "high": 11.376188278198242
+      },
+      "operational_success": 3,
+      "strict25": 3,
+      "body_stall_s": 0,
+      "progress_stall_s": 0,
+      "n_phys": 5370,
+      "frames": 111,
+      "over100": 0,
+      "collision_samples": 0,
+      "fall_samples": 0,
+      "envelope_samples": 0,
+      "zero_exceptions": 3,
+      "rate_errors": 0,
+      "magnitude_errors": 0
+    },
+    "all": {
+      "count": 9,
+      "final": {
+        "med": 0.23521221446574117,
+        "low": 0.21885925358909847,
+        "high": 0.7317686127088003
+      },
+      "time": {
+        "med": 4.800000000000001,
+        "low": 3.3000000000000007,
+        "high": 5.1
+      },
+      "core": {
+        "med": 15.2227,
+        "low": 14.534664,
+        "high": 18.88955
+      },
+      "p95": {
+        "med": 18.645617700000003,
+        "low": 16.0603372,
+        "high": 26.7049265
+      },
+      "generate": {
+        "med": 10.981067657470703,
+        "low": 10.260974884033203,
+        "high": 12.43586254119873
+      },
+      "operational_success": 6,
+      "strict25": 6,
+      "body_stall_s": 32,
+      "progress_stall_s": 32,
+      "n_phys": 22070,
+      "frames": 607,
+      "over100": 0,
+      "collision_samples": 0,
+      "fall_samples": 0,
+      "envelope_samples": 0,
+      "zero_exceptions": 9,
+      "rate_errors": 0,
+      "magnitude_errors": 0
+    }
+  }
+}

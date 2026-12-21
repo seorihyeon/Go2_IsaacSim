@@ -1,0 +1,128 @@
+{
+  "usd": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Robots/Unitree/Go2/go2.usd",
+  "dt": 0.005,
+  "mass": 15.019000053405762,
+  "links": [
+    "/World/Go2/base",
+    "/World/Go2/FL_hip",
+    "/World/Go2/FR_hip",
+    "/World/Go2/Head_upper",
+    "/World/Go2/RL_hip",
+    "/World/Go2/RR_hip",
+    "/World/Go2/FL_thigh",
+    "/World/Go2/FR_thigh",
+    "/World/Go2/Head_lower",
+    "/World/Go2/RL_thigh",
+    "/World/Go2/RR_thigh",
+    "/World/Go2/FL_calf",
+    "/World/Go2/FR_calf",
+    "/World/Go2/RL_calf",
+    "/World/Go2/RR_calf",
+    "/World/Go2/FL_foot",
+    "/World/Go2/FR_foot",
+    "/World/Go2/RL_foot",
+    "/World/Go2/RR_foot"
+  ],
+  "feet": [
+    15,
+    16,
+    17,
+    18
+  ],
+  "com": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "names": [
+    "FL_hip_joint",
+    "FR_hip_joint",
+    "RL_hip_joint",
+    "RR_hip_joint",
+    "FL_thigh_joint",
+    "FR_thigh_joint",
+    "RL_thigh_joint",
+    "RR_thigh_joint",
+    "FL_calf_joint",
+    "FR_calf_joint",
+    "RL_calf_joint",
+    "RR_calf_joint"
+  ],
+  "lo": [
+    [
+      -1.0471998453140259,
+      -1.5707999467849731,
+      -2.7227001190185547
+    ],
+    [
+      -1.0471998453140259,
+      -1.5707999467849731,
+      -2.7227001190185547
+    ],
+    [
+      -1.0471998453140259,
+      -0.5235999226570129,
+      -2.7227001190185547
+    ],
+    [
+      -1.0471998453140259,
+      -0.5235999226570129,
+      -2.7227001190185547
+    ]
+  ],
+  "hi": [
+    [
+      1.0471998453140259,
+      3.4906997680664062,
+      -0.8377599120140076
+    ],
+    [
+      1.0471998453140259,
+      3.4906997680664062,
+      -0.8377599120140076
+    ],
+    [
+      1.0471998453140259,
+      4.537899494171143,
+      -0.8377599120140076
+    ],
+    [
+      1.0471998453140259,
+      4.537899494171143,
+      -0.8377599120140076
+    ]
+  ],
+  "armatures": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ]
+}

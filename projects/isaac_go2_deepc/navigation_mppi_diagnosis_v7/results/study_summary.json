@@ -1,0 +1,1213 @@
+{
+  "diagnostics": [
+    {
+      "directory": "diag1_existing_reverse_near_baseline",
+      "mode": "existing",
+      "mission": "reverse_near",
+      "repetition": 1,
+      "verdict": "navigation_aborted",
+      "final_error_m": 0.36208634482418156,
+      "frames": 355,
+      "unique_observations": 120,
+      "maximum_cycles_per_observation": 5,
+      "matched_applied_rows": 120,
+      "stall_rows": 85,
+      "weak_weighted": 85,
+      "weak_filtered": 85,
+      "weak_best_first": 10,
+      "weighted_vx_range": [
+        -0.07026977837085724,
+        -0.0678245946764946
+      ],
+      "filtered_vx_range": [
+        -0.07259344309568405,
+        -0.07024315744638443
+      ],
+      "ess_range": [
+        1076.0533932855415,
+        1087.4449981759287
+      ]
+    },
+    {
+      "directory": "diag1_reverse_reverse_near_baseline",
+      "mode": "reverse",
+      "mission": "reverse_near",
+      "repetition": 1,
+      "verdict": "navigation_aborted",
+      "final_error_m": 0.3601579120257442,
+      "frames": 399,
+      "unique_observations": 138,
+      "maximum_cycles_per_observation": 4,
+      "matched_applied_rows": 137,
+      "stall_rows": 93,
+      "weak_weighted": 86,
+      "weak_filtered": 93,
+      "weak_best_first": 15,
+      "weighted_vx_range": [
+        -0.12177689373493195,
+        -0.06433101743459702
+      ],
+      "filtered_vx_range": [
+        -0.11695564538240433,
+        -0.06659171730279922
+      ],
+      "ess_range": [
+        3.7042768278420684,
+        1096.6565637270521
+      ]
+    },
+    {
+      "directory": "diag1_preference_reverse_near_baseline",
+      "mode": "preference",
+      "mission": "reverse_near",
+      "repetition": 1,
+      "verdict": "navigation_aborted",
+      "final_error_m": 0.3554231976070182,
+      "frames": 384,
+      "unique_observations": 136,
+      "maximum_cycles_per_observation": 4,
+      "matched_applied_rows": 136,
+      "stall_rows": 94,
+      "weak_weighted": 94,
+      "weak_filtered": 94,
+      "weak_best_first": 5,
+      "weighted_vx_range": [
+        -0.09899356961250305,
+        -0.06551943719387054
+      ],
+      "filtered_vx_range": [
+        -0.09838935732841492,
+        -0.06780055910348892
+      ],
+      "ess_range": [
+        21.93799237632054,
+        1087.154560115924
+      ]
+    },
+    {
+      "directory": "diag1_existing_reverse_goal_baseline",
+      "mode": "existing",
+      "mission": "reverse_goal",
+      "repetition": 1,
+      "verdict": "navigation_aborted",
+      "final_error_m": 0.5517701965351447,
+      "frames": 443,
+      "unique_observations": 157,
+      "maximum_cycles_per_observation": 5,
+      "matched_applied_rows": 157,
+      "stall_rows": 92,
+      "weak_weighted": 92,
+      "weak_filtered": 92,
+      "weak_best_first": 68,
+      "weighted_vx_range": [
+        -0.11525879055261612,
+        -0.08057712763547897
+      ],
+      "filtered_vx_range": [
+        -0.11437292397022247,
+        -0.08682244271039963
+      ],
+      "ess_range": [
+        4.59311837072033,
+        781.3028538598236
+      ]
+    },
+    {
+      "directory": "diag1_reverse_reverse_goal_baseline",
+      "mode": "reverse",
+      "mission": "reverse_goal",
+      "repetition": 1,
+      "verdict": "navigation_aborted",
+      "final_error_m": 0.5240048417278927,
+      "frames": 419,
+      "unique_observations": 147,
+      "maximum_cycles_per_observation": 4,
+      "matched_applied_rows": 150,
+      "stall_rows": 87,
+      "weak_weighted": 87,
+      "weak_filtered": 87,
+      "weak_best_first": 9,
+      "weighted_vx_range": [
+        -0.11945723742246628,
+        -0.0843578428030014
+      ],
+      "filtered_vx_range": [
+        -0.11652940511703491,
+        -0.08973941206932068
+      ],
+      "ess_range": [
+        10.082783309863094,
+        702.1943040510491
+      ]
+    },
+    {
+      "directory": "diag1_preference_reverse_goal_baseline",
+      "mode": "preference",
+      "mission": "reverse_goal",
+      "repetition": 1,
+      "verdict": "arrived",
+      "final_error_m": 0.2467880587374858,
+      "frames": 242,
+      "unique_observations": 86,
+      "maximum_cycles_per_observation": 4,
+      "matched_applied_rows": 88,
+      "stall_rows": 13,
+      "weak_weighted": 13,
+      "weak_filtered": 13,
+      "weak_best_first": 0,
+      "weighted_vx_range": [
+        -0.0974925309419632,
+        -0.08029956370592117
+      ],
+      "filtered_vx_range": [
+        -0.09883636236190796,
+        -0.08468757569789886
+      ],
+      "ess_range": [
+        19.688879285355476,
+        813.1422288929866
+      ]
+    },
+    {
+      "directory": "diag2_preference_reverse_near_baseline",
+      "mode": "preference",
+      "mission": "reverse_near",
+      "repetition": 2,
+      "verdict": "navigation_aborted",
+      "final_error_m": 0.35700902801819745,
+      "frames": 385,
+      "unique_observations": 137,
+      "maximum_cycles_per_observation": 4,
+      "matched_applied_rows": 137,
+      "stall_rows": 95,
+      "weak_weighted": 95,
+      "weak_filtered": 95,
+      "weak_best_first": 4,
+      "weighted_vx_range": [
+        -0.09859736263751984,
+        -0.0663236528635025
+      ],
+      "filtered_vx_range": [
+        -0.09739287942647934,
+        -0.06861761212348938
+      ],
+      "ess_range": [
+        22.044439775594256,
+        1087.2126979772509
+      ]
+    },
+    {
+      "directory": "diag2_reverse_reverse_near_baseline",
+      "mode": "reverse",
+      "mission": "reverse_near",
+      "repetition": 2,
+      "verdict": "navigation_aborted",
+      "final_error_m": 0.3595662387407492,
+      "frames": 388,
+      "unique_observations": 135,
+      "maximum_cycles_per_observation": 4,
+      "matched_applied_rows": 137,
+      "stall_rows": 93,
+      "weak_weighted": 85,
+      "weak_filtered": 93,
+      "weak_best_first": 4,
+      "weighted_vx_range": [
+        -0.12158870697021484,
+        -0.06671701371669769
+      ],
+      "filtered_vx_range": [
+        -0.11548005044460297,
+        -0.06892728805541992
+      ],
+      "ess_range": [
+        2.8494996749138015,
+        1092.966506497754
+      ]
+    },
+    {
+      "directory": "diag2_existing_reverse_near_baseline",
+      "mode": "existing",
+      "mission": "reverse_near",
+      "repetition": 2,
+      "verdict": "navigation_aborted",
+      "final_error_m": 0.36001746285355074,
+      "frames": 327,
+      "unique_observations": 115,
+      "maximum_cycles_per_observation": 4,
+      "matched_applied_rows": 119,
+      "stall_rows": 81,
+      "weak_weighted": 81,
+      "weak_filtered": 81,
+      "weak_best_first": 21,
+      "weighted_vx_range": [
+        -0.07444622367620468,
+        -0.060241151601076126
+      ],
+      "filtered_vx_range": [
+        -0.07659061998128891,
+        -0.06288554519414902
+      ],
+      "ess_range": [
+        1025.3724404842662,
+        1096.8374298494427
+      ]
+    },
+    {
+      "directory": "diag2_preference_reverse_goal_baseline",
+      "mode": "preference",
+      "mission": "reverse_goal",
+      "repetition": 2,
+      "verdict": "navigation_aborted",
+      "final_error_m": 0.465509995399002,
+      "frames": 459,
+      "unique_observations": 165,
+      "maximum_cycles_per_observation": 4,
+      "matched_applied_rows": 169,
+      "stall_rows": 105,
+      "weak_weighted": 105,
+      "weak_filtered": 105,
+      "weak_best_first": 23,
+      "weighted_vx_range": [
+        -0.10060067474842072,
+        -0.08043929934501648
+      ],
+      "filtered_vx_range": [
+        -0.09846053272485733,
+        -0.08538463711738586
+      ],
+      "ess_range": [
+        18.91549421980688,
+        763.5868697687781
+      ]
+    },
+    {
+      "directory": "diag2_reverse_reverse_goal_baseline",
+      "mode": "reverse",
+      "mission": "reverse_goal",
+      "repetition": 2,
+      "verdict": "navigation_aborted",
+      "final_error_m": 0.3336603262937638,
+      "frames": 452,
+      "unique_observations": 157,
+      "maximum_cycles_per_observation": 5,
+      "matched_applied_rows": 162,
+      "stall_rows": 83,
+      "weak_weighted": 83,
+      "weak_filtered": 83,
+      "weak_best_first": 19,
+      "weighted_vx_range": [
+        -0.11917123198509216,
+        -0.06211123615503311
+      ],
+      "filtered_vx_range": [
+        -0.10457736253738403,
+        -0.06428006291389465
+      ],
+      "ess_range": [
+        7.484050029735269,
+        1077.5891326258363
+      ]
+    },
+    {
+      "directory": "diag2_existing_reverse_goal_baseline",
+      "mode": "existing",
+      "mission": "reverse_goal",
+      "repetition": 2,
+      "verdict": "navigation_aborted",
+      "final_error_m": 0.40826340664266125,
+      "frames": 502,
+      "unique_observations": 178,
+      "maximum_cycles_per_observation": 4,
+      "matched_applied_rows": 181,
+      "stall_rows": 92,
+      "weak_weighted": 92,
+      "weak_filtered": 92,
+      "weak_best_first": 8,
+      "weighted_vx_range": [
+        -0.08142657577991486,
+        -0.07136301696300507
+      ],
+      "filtered_vx_range": [
+        -0.08414388447999954,
+        -0.07456310838460922
+      ],
+      "ess_range": [
+        886.1730134625215,
+        916.9196689452043
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "directory": "replay_diag1_existing_reverse_near_baseline_actual",
+      "source": "diag1_existing_reverse_near_baseline",
+      "arm": "actual",
+      "cycle_id": 114,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": 0.0,
+      "drive": {
+        "backward_m": -0.00015715793779947469,
+        "lateral_m": -0.0053932482690826535,
+        "goal_progress_m": 0.0010527032117488844
+      },
+      "after_stop": {
+        "backward_m": -0.05035936493173557,
+        "lateral_m": 0.0007479229783991237,
+        "goal_progress_m": -0.0493282208893549
+      },
+      "max_stopping_excursion_m": 0.050576432963910206,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "31fcd6bead6b6da680331bb5ecf047bfb7896c1e86419bf482fadda18db3af78",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_existing_reverse_near_baseline_mean",
+      "source": "diag1_existing_reverse_near_baseline",
+      "arm": "mean",
+      "cycle_id": 114,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": 0.02604151390255768,
+        "lateral_m": -0.010663240419893933,
+        "goal_progress_m": 0.027771283750218367
+      },
+      "after_stop": {
+        "backward_m": -0.03574162730077118,
+        "lateral_m": -0.0029311128445232617,
+        "goal_progress_m": -0.0342694616097311
+      },
+      "max_stopping_excursion_m": 0.06226509723586947,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": true,
+      "physics_sha256": "8e6ca7c2f8277680275c3d2cf84487e26ae8d6c3d50488d131cc4e1206d0898f",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_existing_reverse_near_baseline_candidate",
+      "source": "diag1_existing_reverse_near_baseline",
+      "arm": "candidate",
+      "cycle_id": 114,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": 0.023401162438825777,
+        "lateral_m": -0.021296331080582463,
+        "goal_progress_m": 0.02728133497008134
+      },
+      "after_stop": {
+        "backward_m": 0.030754257838173944,
+        "lateral_m": -0.03730371929266438,
+        "goal_progress_m": 0.0369721932588844
+      },
+      "max_stopping_excursion_m": 0.017615461655154374,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "c809895fad16fbce0b8688f96a3df633374cc1c1d41b54eb4d0e85d159d330fa",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_reverse_reverse_near_baseline_actual",
+      "source": "diag1_reverse_reverse_near_baseline",
+      "arm": "actual",
+      "cycle_id": 103,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": 0.0,
+      "drive": {
+        "backward_m": 0.0007854671234524168,
+        "lateral_m": 0.004184299770349141,
+        "goal_progress_m": -0.00022334663051237769
+      },
+      "after_stop": {
+        "backward_m": -0.06071227010633764,
+        "lateral_m": 0.004259316988463352,
+        "goal_progress_m": -0.060215162807514655
+      },
+      "max_stopping_excursion_m": 0.061497782984163904,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "ec5f5b0e6470e00af9bd0861268389892012ee918842857aba65a9772362dc86",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_reverse_reverse_near_baseline_mean",
+      "source": "diag1_reverse_reverse_near_baseline",
+      "arm": "mean",
+      "cycle_id": 103,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": -0.004948828485087514,
+        "lateral_m": -0.0038986880038073208,
+        "goal_progress_m": -0.0039684509963711645
+      },
+      "after_stop": {
+        "backward_m": -0.05812070438719345,
+        "lateral_m": 0.006342298927516743,
+        "goal_progress_m": -0.05810509382051948
+      },
+      "max_stopping_excursion_m": 0.054149110798576414,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "e0d39bef43f92d3c0ca71dae1730c964eb641e3211f98a616a06c66dcd8e31f9",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_reverse_reverse_near_baseline_candidate",
+      "source": "diag1_reverse_reverse_near_baseline",
+      "arm": "candidate",
+      "cycle_id": 103,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": 0.03937422766092289,
+        "lateral_m": 0.005235492775372051,
+        "goal_progress_m": 0.03673660619711583
+      },
+      "after_stop": {
+        "backward_m": 0.03397720573125288,
+        "lateral_m": 0.007343841412596611,
+        "goal_progress_m": 0.03096296987322239
+      },
+      "max_stopping_excursion_m": 0.009111748230844688,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": true,
+      "physics_sha256": "c53e192fe810be7ca3deb65f00aa7593515ecfc44b1bb582f7338915e23f9eb7",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": true,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": true
+    },
+    {
+      "directory": "replay_diag1_preference_reverse_near_baseline_actual",
+      "source": "diag1_preference_reverse_near_baseline",
+      "arm": "actual",
+      "cycle_id": 87,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": 0.0,
+      "drive": {
+        "backward_m": 0.0018815370997934155,
+        "lateral_m": 0.005622008055070634,
+        "goal_progress_m": 0.0007622228089733118
+      },
+      "after_stop": {
+        "backward_m": -0.05439069899788775,
+        "lateral_m": 0.007599872229864756,
+        "goal_progress_m": -0.05487233310363193
+      },
+      "max_stopping_excursion_m": 0.05630698448795767,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "e64fcc9b80e5135b4e97a548514bf4b2fdd15992efbee95debe58413bb46811a",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_preference_reverse_near_baseline_mean",
+      "source": "diag1_preference_reverse_near_baseline",
+      "arm": "mean",
+      "cycle_id": 87,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": 0.014437192711616281,
+        "lateral_m": 0.004432637224357378,
+        "goal_progress_m": 0.013294699048706449
+      },
+      "after_stop": {
+        "backward_m": -0.05146474080709786,
+        "lateral_m": 0.0069415689451693355,
+        "goal_progress_m": -0.051876248980838036
+      },
+      "max_stopping_excursion_m": 0.0659496746002944,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "23fda80360ac9e828cea58630d233b45f0e71bf0b5cafbdec89e3afeaf52e036",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_preference_reverse_near_baseline_candidate",
+      "source": "diag1_preference_reverse_near_baseline",
+      "arm": "candidate",
+      "cycle_id": 87,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": 0.07734478604032759,
+        "lateral_m": 0.0034798423271202375,
+        "goal_progress_m": 0.0746840419320784
+      },
+      "after_stop": {
+        "backward_m": 0.06702615852144546,
+        "lateral_m": -0.008767759797563047,
+        "goal_progress_m": 0.06746966143702493
+      },
+      "max_stopping_excursion_m": 0.016014925278563685,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": true,
+      "physics_sha256": "1780c4a849d81ec62a4f56c530002f5c73e65f55b000cf04f84582c0d87debc3",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": true,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": true
+    },
+    {
+      "directory": "replay_diag1_existing_reverse_goal_baseline_actual",
+      "source": "diag1_existing_reverse_goal_baseline",
+      "arm": "actual",
+      "cycle_id": 187,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": 0.0,
+      "drive": {
+        "backward_m": 0.0005910442917722036,
+        "lateral_m": -0.013159500048566431,
+        "goal_progress_m": -0.0003202919721702058
+      },
+      "after_stop": {
+        "backward_m": -0.04981166515684076,
+        "lateral_m": -0.007201327080184706,
+        "goal_progress_m": -0.05015422571323741
+      },
+      "max_stopping_excursion_m": 0.050753649572050016,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.194418190464397e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "36290e886c964a38d8a42983a1bf7fb61b37c82849ffa7777ff132da554b132b",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_existing_reverse_goal_baseline_mean",
+      "source": "diag1_existing_reverse_goal_baseline",
+      "arm": "mean",
+      "cycle_id": 187,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": 0.015997428911147613,
+        "lateral_m": -0.01044738455874664,
+        "goal_progress_m": 0.015254945519347418
+      },
+      "after_stop": {
+        "backward_m": -0.04630027305027242,
+        "lateral_m": -0.008316638798426312,
+        "goal_progress_m": -0.04672301157141129
+      },
+      "max_stopping_excursion_m": 0.06233412987416316,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.194407620586091e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "bdef5c9ad1eb73b3f6f28e38d6c3a1be94190079efe95383c171dadc7d562a14",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_existing_reverse_goal_baseline_candidate",
+      "source": "diag1_existing_reverse_goal_baseline",
+      "arm": "candidate",
+      "cycle_id": 187,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": 0.014532052589617836,
+        "lateral_m": 0.016946374337411352,
+        "goal_progress_m": 0.01518848467965389
+      },
+      "after_stop": {
+        "backward_m": 0.011325565442870889,
+        "lateral_m": 0.01677144515371581,
+        "goal_progress_m": 0.01197885343402355
+      },
+      "max_stopping_excursion_m": 0.008082089356364522,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.194407620586091e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "56d7535ab87bee269a1bd18e7febec79ce5d227cad84bf6b6bf3e6c4c3cfe4de",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_reverse_reverse_goal_baseline_actual",
+      "source": "diag1_reverse_reverse_goal_baseline",
+      "arm": "actual",
+      "cycle_id": 168,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": 0.0,
+      "drive": {
+        "backward_m": -0.00021103888166457705,
+        "lateral_m": 0.002383354264392727,
+        "goal_progress_m": -0.0009217800757791994
+      },
+      "after_stop": {
+        "backward_m": -0.057008669092884705,
+        "lateral_m": 0.00732318584706592,
+        "goal_progress_m": -0.05667734472860869
+      },
+      "max_stopping_excursion_m": 0.05701204025182471,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "bc81af4699c5a8dc911808b27a7390393040651d1c1486d418f89896e9e258a6",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_reverse_reverse_goal_baseline_mean",
+      "source": "diag1_reverse_reverse_goal_baseline",
+      "arm": "mean",
+      "cycle_id": 168,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": 0.002085001022778748,
+        "lateral_m": 0.005131977537779498,
+        "goal_progress_m": 0.0004159665321820105
+      },
+      "after_stop": {
+        "backward_m": -0.056972671314317554,
+        "lateral_m": 0.00838480270972103,
+        "goal_progress_m": -0.05694262899763708
+      },
+      "max_stopping_excursion_m": 0.05914718533856912,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "3644c3c8786e10ec59c551d882f1a3c325e099377a9c23aa7ef85d70b75e2e3b",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_reverse_reverse_goal_baseline_candidate",
+      "source": "diag1_reverse_reverse_goal_baseline",
+      "arm": "candidate",
+      "cycle_id": 168,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": -0.0063275148378648715,
+        "lateral_m": 0.007611226968890163,
+        "goal_progress_m": -0.008350372055199451
+      },
+      "after_stop": {
+        "backward_m": -0.018296004430195013,
+        "lateral_m": 0.0037852365483100813,
+        "goal_progress_m": -0.018592343803619404
+      },
+      "max_stopping_excursion_m": 0.013365365996908195,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "f5a6295be8759fffae99a471f17198a92fc8343bfcdb9431b6388332d1fa9e53",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_preference_reverse_goal_baseline_actual",
+      "source": "diag1_preference_reverse_goal_baseline",
+      "arm": "actual",
+      "cycle_id": 164,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": 0.0,
+      "drive": {
+        "backward_m": 0.0028790772696508865,
+        "lateral_m": 0.005109942435041606,
+        "goal_progress_m": 0.0017757248560778538
+      },
+      "after_stop": {
+        "backward_m": -0.0035637125500261125,
+        "lateral_m": 0.004051493742402058,
+        "goal_progress_m": -0.004306306234599766
+      },
+      "max_stopping_excursion_m": 0.015239480509102536,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "d65a9bffd5c3fd3129aaf91e3d9b07c042dea67d49eccb3b8c281a83bab6f986",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_preference_reverse_goal_baseline_mean",
+      "source": "diag1_preference_reverse_goal_baseline",
+      "arm": "mean",
+      "cycle_id": 164,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": 0.005475909610204926,
+        "lateral_m": 0.005157616761281138,
+        "goal_progress_m": 0.0043038059300830045
+      },
+      "after_stop": {
+        "backward_m": -0.0053152427525416865,
+        "lateral_m": 0.005832804172738716,
+        "goal_progress_m": -0.006388211111958808
+      },
+      "max_stopping_excursion_m": 0.018820701123606846,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "133f55cd4f7e0a97803d2df2f50b715e53139bdda259e14c30ccaa63b0031fcb",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_preference_reverse_goal_baseline_candidate",
+      "source": "diag1_preference_reverse_goal_baseline",
+      "arm": "candidate",
+      "cycle_id": 164,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": 0.06994026245292205,
+        "lateral_m": 0.005276539014933829,
+        "goal_progress_m": 0.06700366438329192
+      },
+      "after_stop": {
+        "backward_m": 0.05421517896817504,
+        "lateral_m": 0.004362384388883032,
+        "goal_progress_m": 0.05197730898499703
+      },
+      "max_stopping_excursion_m": 0.015751632591023478,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": true,
+      "physics_sha256": "a8f34e3a1e7eec9e12ae2a273f595689863c08fa759108275c7e92b2a8af25d4",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": true,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": true
+    },
+    {
+      "directory": "replay_diag1_existing_reverse_near_baseline_unfiltered_mean",
+      "source": "diag1_existing_reverse_near_baseline",
+      "arm": "unfiltered_mean",
+      "cycle_id": 114,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": 0.026196425776962434,
+        "lateral_m": -0.010710950372713208,
+        "goal_progress_m": 0.02793285419188335
+      },
+      "after_stop": {
+        "backward_m": -0.03558636859756456,
+        "lateral_m": -0.0029832837800156673,
+        "goal_progress_m": -0.03410690941675476
+      },
+      "max_stopping_excursion_m": 0.06226419927769872,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": true,
+      "physics_sha256": "7d7fcee88dfb5e682b9007d1dabf6b33453220ee1e14ffb24417cf3cfb34795c",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_reverse_reverse_near_baseline_unfiltered_mean",
+      "source": "diag1_reverse_reverse_near_baseline",
+      "arm": "unfiltered_mean",
+      "cycle_id": 103,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": 0.0036220551369507132,
+        "lateral_m": -0.004684264544303243,
+        "goal_progress_m": 0.004572173338627528
+      },
+      "after_stop": {
+        "backward_m": -0.04505947415780342,
+        "lateral_m": 0.005246890370232642,
+        "goal_progress_m": -0.04510652538818405
+      },
+      "max_stopping_excursion_m": 0.04968419398976413,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "180db7f2fc841003c9e333859cd5cb85ab32314449cf312333003fb0febae41e",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_preference_reverse_near_baseline_unfiltered_mean",
+      "source": "diag1_preference_reverse_near_baseline",
+      "arm": "unfiltered_mean",
+      "cycle_id": 87,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": 0.01391686010416527,
+        "lateral_m": 0.004277779895301429,
+        "goal_progress_m": 0.012817760257634203
+      },
+      "after_stop": {
+        "backward_m": -0.05129841953169119,
+        "lateral_m": 0.008692099853585714,
+        "goal_progress_m": -0.052023968917815966
+      },
+      "max_stopping_excursion_m": 0.06536450809634431,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "39512cbeeaac0685fec1b505850e7c6fbf0930bf5c134c768767facfecb778a6",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_existing_reverse_goal_baseline_unfiltered_mean",
+      "source": "diag1_existing_reverse_goal_baseline",
+      "arm": "unfiltered_mean",
+      "cycle_id": 187,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": 0.01620074293961435,
+        "lateral_m": -0.01054710064206771,
+        "goal_progress_m": 0.015449690249360104
+      },
+      "after_stop": {
+        "backward_m": -0.04622793049462226,
+        "lateral_m": -0.008356385987297064,
+        "goal_progress_m": -0.046653470537529385
+      },
+      "max_stopping_excursion_m": 0.062467099320019544,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.194407620586091e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "f92577b0016d6d13bf91d27e0e0c6ef7b3c4b8f83f2d7d16ef965775d24e7397",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_reverse_reverse_goal_baseline_unfiltered_mean",
+      "source": "diag1_reverse_reverse_goal_baseline",
+      "arm": "unfiltered_mean",
+      "cycle_id": 168,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": 0.002579283964276603,
+        "lateral_m": 0.004774991077768507,
+        "goal_progress_m": 0.0009968087526709413
+      },
+      "after_stop": {
+        "backward_m": -0.0569205145936494,
+        "lateral_m": 0.008348780475756023,
+        "goal_progress_m": -0.056882403045068586
+      },
+      "max_stopping_excursion_m": 0.059607029779170685,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "03f853a296af69c8e13e9f89ae7a42c5973de1650f80fa1aebb17a591e1527d7",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    },
+    {
+      "directory": "replay_diag1_preference_reverse_goal_baseline_unfiltered_mean",
+      "source": "diag1_preference_reverse_goal_baseline",
+      "arm": "unfiltered_mean",
+      "cycle_id": 164,
+      "aligned": true,
+      "prefix_position_max_error_m": 0.0,
+      "prefix_quaternion_max_error": 0.0,
+      "prefix_velocity_max_error_mps": 0.0,
+      "actual_future_position_max_error_m": null,
+      "drive": {
+        "backward_m": 0.004929725422543186,
+        "lateral_m": 0.005324532456636933,
+        "goal_progress_m": 0.0037346439948667265
+      },
+      "after_stop": {
+        "backward_m": -0.006069863653572543,
+        "lateral_m": 0.006649199143209971,
+        "goal_progress_m": -0.007296824192463636
+      },
+      "max_stopping_excursion_m": 0.019432977335508788,
+      "overlaps": 0,
+      "fallen_samples": 0,
+      "geometry": {
+        "envelope_violation_physics_samples": 0,
+        "geometry_reconstruction_max_error_m": 1.1918226977547519e-07,
+        "physical_colliders": 27
+      },
+      "physically_admissible": true,
+      "detectable_initial_back_motion": false,
+      "physics_sha256": "b92befa86ee1e43055818cd31df2f9397b6045ee4fe6edc40e7090f22756feb7",
+      "scope": "1s command prefix plus2s zero; not steady-speed test",
+      "qualified_initial_motion": false,
+      "source_future_replay_matched": true,
+      "causal_qualified_initial_motion": false
+    }
+  ],
+  "skipped_branch_cases": [],
+  "counts": {
+    "trials": 12,
+    "optimizer_cycles": 4755,
+    "branches": 24,
+    "qualified_candidate": 3
+  }
+}
