@@ -1,8 +1,10 @@
 # Go2 스윙 궤적별 단일 턱 오르기
 
+[실험 목록](../README.md) · [보행과 단일 턱](../../../docs/gait.md) · [공개본 검증 범위](../../../docs/testing.md)
+
 2026-12-15 · Isaac Sim 6.2 · CPU PhysX 200 Hz · 12 cm 발 들기 고정
 
-[3D 리플레이와 비교표](report.html) · [10 cm 비교 영상](compare.webp) · [높이별 집계](summary.csv) · [시행별 결과](trials.csv) · [평지 측정](flat.csv) · [재시험](recheck.csv)
+[높이별 집계](summary.csv) · [시행별 결과](trials.csv) · [평지 측정](flat.csv) · [재시험](recheck.csv) · [화면 미리보기](report.png)
 
 ## 무엇이 달라졌나
 

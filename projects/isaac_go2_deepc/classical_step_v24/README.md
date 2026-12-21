@@ -1,8 +1,10 @@
 # Go2 단일 턱 실험 · 고전 제어기 v23 그대로 사용
 
+[실험 목록](../README.md) · [보행과 단일 턱](../../../docs/gait.md) · [공개본 검증 범위](../../../docs/testing.md)
+
 2026-12-15 · Isaac Sim 6.2 CPU PhysX · 단일 턱 정면 진입
 
-[3D 리플레이 및 비교표](report.html) · [4cm 성공과 실패 비교](compare.webp) · [높이별 집계](summary.csv) · [동일 조건 대조](matched.csv) · [고전 제어기 상세 기록](trials.csv)
+[높이별 집계](summary.csv) · [동일 조건 대조](matched.csv) · [고전 제어기 상세 기록](trials.csv) · [화면 미리보기](report.png)
 
 **다섯 배치 거리에서 모두 통과하고 정지한 연속 구간은 오르기 1~3cm, 내리기 1~12cm다.** 같은 구간에서 머리 간격과 횡이탈 기준도 모두 충족했다. 한 번이라도 성공한 최대 높이는 각각 4cm와 13cm였다.
 
@@ -36,7 +38,7 @@
 
 ## 재현
 
-기존 결과는 report.html을 브라우저에서 바로 열면 된다. 원본 궤적은 raw 폴더에 있으며 run_steps.py는 이미 있는 기록을 건너뛴다. 새로 측정하려면 같은 상위 경로에 별도 폴더를 만들어 이 디렉터리의 Python 파일들과 template.html만 복사하고 아래 경로를 바꾼다. 로컬 Isaac Sim과 Go2 USD 자산, 이전 실험 폴더가 필요하다. 실제 측정은 STEP_SET을 up과 down으로 나누어 실행했다. all로 양방향 일괄 실행도 가능하다.
+기존 결과는 [높이별 집계](summary.csv)에서 볼 수 있다. 원래 실험에서는 궤적을 raw 폴더에 저장했으며 run_steps.py는 이미 있는 기록을 건너뛴다. 새로 측정하려면 같은 상위 경로에 별도 폴더를 만들어 이 디렉터리의 Python 파일들과 template.html만 복사하고 아래 경로를 바꾼다. 로컬 Isaac Sim과 Go2 USD 자산, 이전 실험 폴더가 필요하다. 실제 측정은 STEP_SET을 up과 down으로 나누어 실행했다. all로 양방향 일괄 실행도 가능하다.
 
 ```powershell
 Set-Location D:\IsaacSim

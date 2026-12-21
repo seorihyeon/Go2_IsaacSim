@@ -1,6 +1,10 @@
 # Go2 방 주행 v18
 
-[보고서](report.html)에서 배치와 seed를 바꾸면 측정 궤적과 전역 경로를 함께 볼 수 있다. 시각은 최초 목표 전송 기준 시뮬레이션 시간이다. 재생은 물리 로그를 0.1초 간격으로 표시하고 각 시행의 최근접 순간과 마지막 관찰 표본을 덧붙였다. 보라색은 그 시점까지 수신한 Navfn 경로 중 마지막 경로를 간략히 그린 것이다. 원본 좌표는 results 폴더의 각 *_paths.json에 있다.
+[실험 목록](../README.md) · [실내 주행](../../../docs/navigation.md) · [공개본 검증 범위](../../../docs/testing.md)
+
+[시행별 주행 결과](results/trials.csv) · [최근접 장애물](results/closest.csv) · [경로 변경](results/plan_changes.csv)
+
+시각은 최초 목표 전송 기준 시뮬레이션 시간이다.
 
 ## 실험 범위
 

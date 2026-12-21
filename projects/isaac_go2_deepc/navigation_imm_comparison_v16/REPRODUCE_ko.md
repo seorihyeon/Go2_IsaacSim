@@ -1,6 +1,8 @@
 # Go2 MPPI v16 재현과 자료 확인
 
-실험 원본은 D:/IsaacSim/projects/isaac_go2_deepc/navigation_imm_comparison_v16에 있다. 보고서는 report.html을 연다. 원자료를 바꾸지 않으려면 아래 작업은 복제한 형제 폴더에서 진행한다. 프로젝트의 상위 폴더 구조와 v13·v14 결과, D:/IsaacSim/dependencies/analysis_v7을 유지한다.
+[실험 목록](../README.md) · [실내 주행](../../../docs/navigation.md) · [공개본 검증 범위](../../../docs/testing.md)
+
+[시행별 결과](results/trials.csv)와 [전환 평가](results/event_summary.json)를 공개했다. 원자료를 바꾸지 않으려면 아래 작업은 복제한 형제 폴더에서 진행한다. 프로젝트의 상위 폴더 구조와 v13·v14 결과, D:/IsaacSim/dependencies/analysis_v7을 유지한다.
 
 ## 기록에서 재검증
 

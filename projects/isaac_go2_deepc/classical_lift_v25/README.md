@@ -1,8 +1,10 @@
 # Go2 발 들기 높이와 단일 턱 오르기
 
+[실험 목록](../README.md) · [보행과 단일 턱](../../../docs/gait.md) · [공개본 검증 범위](../../../docs/testing.md)
+
 2026-12-15 · Isaac Sim 6.2 CPU PhysX · 제어 및 기록 200 Hz
 
-[3D 리플레이와 비교표](report.html) · [설정별 집계](summary.csv) · [시행별 결과](trials.csv) · [평지 발 높이](flat.csv) · [기존 실험](../classical_step_v24/README.md)
+[설정별 집계](summary.csv) · [시행별 결과](trials.csv) · [평지 발 높이](flat.csv) · [기존 실험](../classical_step_v24/README.md) · [화면 미리보기](report.png)
 
 ## 결과
 
@@ -48,7 +50,7 @@ check_lift.py는 장면 메타데이터와 초기 조건, 원본 링크 자세�
 
 ## 재현
 
-기존 기록은 report.html 한 파일로 볼 수 있다. 새 시뮬레이션을 보존된 기록과 분리하려면 같은 상위 경로에 새 폴더를 만들고 이 폴더의 Python 파일을 복사해 아래 경로를 변경한다. 이미 있는 원본은 건너뛴다. Isaac Sim 자산과 이전 실험 폴더가 필요하다.
+기존 기록은 [설정별 집계](summary.csv)에서 볼 수 있다. 새 시뮬레이션을 보존된 기록과 분리하려면 같은 상위 경로에 새 폴더를 만들고 이 폴더의 Python 파일을 복사해 아래 경로를 변경한다. 이미 있는 원본은 건너뛴다. Isaac Sim 자산과 이전 실험 폴더가 필요하다.
 
 ```powershell
 Set-Location D:\IsaacSim

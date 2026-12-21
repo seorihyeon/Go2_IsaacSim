@@ -1,6 +1,8 @@
 # Go2 평지 직진과 정지 · v23
 
-[3D 재생](report.html) · [0.30 m/s 미리보기](walk.webp) · [전체 수치](raw/summary.csv) · [물리 설정](raw/scene.json) · [실행 로그](raw.log)
+[실험 목록](../README.md) · [보행과 단일 턱](../../../docs/gait.md) · [공개본 검증 범위](../../../docs/testing.md)
+
+[전체 수치](raw/summary.csv) · [물리 설정](raw/scene.json) · [화면 미리보기](preview.png)
 
 2026-12-15, Isaac Sim 6.2.0에서 Go2의 자유 몸체를 CPU PhysX로 시뮬레이션했다. 접촉을 포함한 물리 적분과 토크 갱신 모두 200 Hz다. 질량은 15.019 kg이다. 기본 GroundPlane에서 +X 직진으로만 시험했다. 학습 정책, ARX, DeePC와 실기 연결은 사용하지 않았다. NVIDIA 예제의 자산과 physx_env.yaml 중 물리 속성만 읽는다.
 

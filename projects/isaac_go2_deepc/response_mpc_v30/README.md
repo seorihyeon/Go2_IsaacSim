@@ -1,8 +1,10 @@
 # Go2 측정 입력 응답을 사용한 ARX-MPC
 
+[실험 목록](../README.md) · [보행과 단일 턱](../../../docs/gait.md) · [공개본 검증 범위](../../../docs/testing.md)
+
 2026-12-16 · Isaac Sim 6.2 · CPU PhysX · 15.019 kg · 정면 단일 턱 오르기
 
-[나란히 재생](report.html) · [높이별 집계](summary.csv) · [개별 판정](trials.csv) · [동일 배치 비교](pairs.csv) · [재시험](repeat.csv) · [보정 검증](actions.csv) · [입력 응답 예측 검증](model_check.csv)
+[높이별 집계](summary.csv) · [개별 판정](trials.csv) · [동일 배치 비교](pairs.csv) · [재시험](repeat.csv) · [보정 검증](actions.csv) · [입력 응답 예측 검증](model_check.csv) · [화면 미리보기](report.png)
 
 ## 결과
 
@@ -69,4 +71,4 @@ foreach ($mode in "classic","response") {
 }
 ```
 
-[측정 응답 파일](responses.npz)에는 위상, 입력 채널, 시작 접촉력, 단위 입력당 응답이 있다. 이전 ARX 모형과 함께 사용한다. [원본 고전 주행](classic/raw)과 [원본 MPC 주행](response/raw)의 links는 물리 적분 뒤이며 u·normal·vel은 적분 직전이다. 리플레이는 25 Hz로 표본화해 링크 위치를 mm로 표시하며 판정에는 원본 200 Hz 자료를 사용한다.
+[측정 응답 파일](responses.npz)에는 위상, 입력 채널, 시작 접촉력, 단위 입력당 응답이 있다. 이전 ARX 모형과 함께 사용한다. 원본 고전 주행과 원본 MPC 주행의 links는 물리 적분 뒤이며 u·normal·vel은 적분 직전이다. 리플레이는 25 Hz로 표본화해 링크 위치를 mm로 표시하며 판정에는 원본 200 Hz 자료를 사용한다.

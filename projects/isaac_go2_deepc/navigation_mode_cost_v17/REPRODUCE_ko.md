@@ -1,5 +1,7 @@
 # Go2 모드별 MPPI 비용 시험 v17
 
+[실험 목록](../README.md) · [실내 주행](../../../docs/navigation.md) · [공개본 검증 범위](../../../docs/testing.md)
+
 ## 구현 위치와 비교 기준
 
 - v16의 기존 IMM은 모드별 몸통 속도를 매 단계 확률로 평균했다. v17은 같은 IMM 혼합과 관측 갱신으로 모드마다 얻은 조건부 속도를 같은 출발점에서 별도로 적분한다. instrumented/command_core.hpp의 Tracks와 predict에 해당한다. 명령 후보마다 같은 관측 초기화에서 시작한다.

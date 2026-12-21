@@ -1,6 +1,8 @@
 # Go2 단일 턱 오르기 · 뒷발 전방 착지 목표 실험
 
-[두 주행 나란히 재생](report.html) · [집계](summary.csv) · [본시험](trials.csv) · [재시험](repeat.csv) · [제어기](landing.py)
+[실험 목록](../README.md) · [보행과 단일 턱](../../../docs/gait.md) · [공개본 검증 범위](../../../docs/testing.md)
+
+[집계](summary.csv) · [본시험](trials.csv) · [재시험](repeat.csv) · [제어기](landing.py) · [화면 미리보기](report.png)
 
 ## 결과
 
@@ -51,7 +53,7 @@
 
 ## 자료 해석
 
-- [원본](main/)과 [재시험 원본](repeat/)은 추가 목표 cm별 폴더로 나뉜다. links[k]는 물리 적분 직후, step_force[k]·normal[k]·stage[k]·advance_m[k]는 직전 값이다. u는 MPC 출력(mm), applied는 기준 궤적 대비 총 추가 목표(mm)다. [검증 코드](audit.py)는 원본 링크와 접촉에서 지지 이벤트를 다시 계산하고, 모든 축의 applied − u와 스윙별 추가량, 지지 시 유지 여부를 확인한다.
+- 원래 실험에서는 본시험과 재시험의 원본을 추가 목표(cm)별로 구분했다. links[k]는 물리 적분 직후, step_force[k]·normal[k]·stage[k]·advance_m[k]는 직전 값이다. u는 MPC 출력(mm), applied는 기준 궤적 대비 총 추가 목표(mm)다. [검증 코드](audit.py)는 원본 링크와 접촉에서 지지 이벤트를 다시 계산하고, 모든 축의 applied − u와 스윙별 추가량, 지지 시 유지 여부를 확인한다.
 - front_s는 앞발 동시 지지 확인 시각, start_change_s는 최초 비영 추가량 시각이다. planned_x_cm과 planned_bottom_cm은 첫 대상 스윙의 예정 착지 시각(planned_s)에 측정한 발 구 중심 x와 발바닥 높이다. 실제로 하중이 실린 시점과 다를 수 있다. x=0이 모서리이며 구 전체가 넘어가려면 중심 x가 2.2 cm보다 커야 한다.
 - rear_before35는 몸통 기울기 35° 도달 또는 정지 전에 윗면 지지를 경험한 뒷발 수다. 두 발이 동시에 안정적으로 섰다는 뜻은 아니다. rear_peak_fx_N은 같은 구간에서 두 뒷발 중 큰 턱 접촉 법선력의 전후 성분 절댓값 최고치다. 마찰력과 합력은 포함하지 않는다. pre_change_mm은 처음 추가 명령을 내리기 직전까지 대응하는 0 cm 시행과 각 링크의 좌표별 최대 차이다.
 - 5개 거리는 서로 다른 접근 위상을 시험하는 조건이다. 독립적인 무작위 반복에서의 성공 확률로 해석할 수 없다. 11 cm 성공 사례를 본 뒤 4·5 cm를 재시험 대상으로 골랐다. 연속 계단, 하강, 실제 로봇, 지형 센서 추정 오차는 다루지 않았다.

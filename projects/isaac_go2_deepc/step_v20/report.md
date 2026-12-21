@@ -1,5 +1,7 @@
 # Go2 평지 정책의 단일 턱 통과 시험
 
+[실험 목록](../README.md) · [보행과 단일 턱](../../../docs/gait.md) · [공개본 검증 범위](../../../docs/testing.md)
+
 2026-12-14 · Isaac Sim 6.2.0 · CPU PhysX 200 Hz · NVIDIA go2_flat_terrain · 총 148회
 
 **정면 진입, 전진 속도 명령 0.5m/s**에서 1~15cm 오르기 33회를 모두 실패했다. 하강은 7cm에서 5회 모두 머리가 바닥에 닿지 않았고, 8cm에서는 5회 중 4회 머리 하단의 충돌 형상이 지면과 겹쳤다. 단일 턱의 물리 궤적으로 얻은 결과이며, 연속 계단이나 실물 Go2 EDU에 적용할 수 있는 허용 높이를 뜻하지 않는다.
@@ -99,4 +101,4 @@
 - [시행별 결과](trials.csv) · status는 pass 통과 후 정지, blocked 발 미통과, tip 과도한 기울기, unstable 정지 불안정, lateral 레인 이탈이다. straight는 위의 추가 기준이다. first_400ms_mps는 전진 첫 0.4초의 세계 x축 평균 속도다.
 - [머리 간격과 평지 검증](audit.csv) · head_near_ms는 1mm 이하, head_overlap_ms는 0mm 이하인 표본 수를 시간으로 환산했다.
 - [실행 조건](executed.json) · 각 행은 방향, 높이(cm), 속도 명령(cm/s), 출발 거리(cm), 초기 방향(°) 순이다. 평지는 up과 높이 0으로 표시했다.
-- [충돌 형상과 높이 측정값](physics.json) · [원본 물리 궤적](raw/) · 각 파일의 links는 시간 × 19개 링크 × 7개 값(x,y,z,qx,qy,qz,qw) 순이며 stop은 정지 명령 첫 프레임의 0 기준 인덱스다. 같은 이름의 CSV 시행 ID로 연결할 수 있다.
+- [충돌 형상과 높이 측정값](physics.json) · 원본 물리 궤적 파일에서 links는 시간 × 19개 링크 × 7개 값(x,y,z,qx,qy,qz,qw) 순이며 stop은 정지 명령 첫 프레임의 0 기준 인덱스다. 같은 이름의 CSV 시행 ID로 연결할 수 있다.

@@ -1,5 +1,7 @@
 # 혼합 명령 응답 모델·후보 개선 v13
 
+[실험 목록](../README.md) · [실내 주행](../../../docs/navigation.md) · [공개본 검증 범위](../../../docs/testing.md)
+
 2026-12-12. v10/v11/v12 원본을 보존하며 실물 Go2에는 접속하지 않는다. NVIDIA 제공 Isaac Sim Go2 flat-terrain 정책은 변경하지 않는다.
 
 ## 문제와 변경

@@ -1,8 +1,10 @@
 # Go2 발별 접촉을 이용한 ARX-MPC
 
+[실험 목록](../README.md) · [보행과 단일 턱](../../../docs/gait.md) · [공개본 검증 범위](../../../docs/testing.md)
+
 2026-12-15 · Isaac Sim 6.2 · CPU PhysX · Go2 15.019 kg · 단일 턱 오르기 · 시뮬레이션 전용
 
-[대화형 비교](report.html) · [제어기](controller.py) · [관측값 계산](features.py) · [식별](identify.py) · [모델](model.npz) · [시뮬레이터](simulate.py) · [평가](prediction.csv) · [통과 판정](trials.csv) · [보정 기록 요약](actions.csv)
+[제어기](controller.py) · [관측값 계산](features.py) · [식별](identify.py) · [모델](model.npz) · [시뮬레이터](simulate.py) · [평가](prediction.csv) · [통과 판정](trials.csv) · [보정 기록 요약](actions.csv) · [화면 미리보기](report.png)
 
 ## 결과와 적용 범위
 

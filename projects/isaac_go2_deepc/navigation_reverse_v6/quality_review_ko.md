@@ -1,5 +1,7 @@
 # Go2 후진 우선 MPPI 검토 기록
 
+[실험 목록](../README.md) · [실내 주행](../../../docs/navigation.md) · [공개본 검증 범위](../../../docs/testing.md)
+
 이번 구현은 `validate-fix-design` 스킬에 따라 읽기 전용 독립 검토를 받았습니다.
 실물 로봇에는 접근하지 않았습니다.
 

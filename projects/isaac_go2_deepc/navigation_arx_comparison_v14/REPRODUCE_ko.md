@@ -1,8 +1,10 @@
 # Go2 모델 비교 재현 절차
 
+[실험 목록](../README.md) · [실내 주행](../../../docs/navigation.md) · [공개본 검증 범위](../../../docs/testing.md)
+
 ## 보관 위치와 환경
 
-- 이 폴더의 report.html은 브라우저에서 직접 열 수 있다. 수치 원본은 results 아래의 CSV와 JSON이다.
+- [시행별 결과](results/trials.csv)와 [요약](results/summary.json)을 비교할 수 있다.
 - Windows, D:/IsaacSim/env.cmd, C:/isaacsim-6.2.0, Python 3.13, Docker Desktop 및 로컬 이미지 isaac-go2-mixed:v13을 사용했다. Nav2의 원본 계열은 ROS 2 Jazzy다. 측정용 이미지는 isaac-go2-arx:v14다.
 - 학습 이력과 데이터의 소유 폴더는 바로 옆 navigation_mixed_response_v13이다. 그 폴더의 data_protocol.json은 v10, v12에서 가져온 데이터도 가리킨다. 이번 수집은 이 폴더의 data_protocol.json과 data 아래에만 있다.
 - 실물 ROS와 연결하지 않는다. 가상 로봇은 NVIDIA의 Go2 평지 보행 정책을 그대로 쓴다.

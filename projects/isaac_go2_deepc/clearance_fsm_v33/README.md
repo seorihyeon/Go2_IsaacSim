@@ -1,6 +1,8 @@
 # Go2 단일 턱 등반 · 발 높이를 예측해 전진 시작 늦추기
 
-[두 주행 동시 재생](report.html) · [조건별 집계](summary.csv) · [시행별 판정](trials.csv) · [스윙별 예측](swings.csv) · [같은 상태의 첫 지연](pairs.csv) · [높이 변화 요약](paired_summary.csv) · [재시험](repeat.csv)
+[실험 목록](../README.md) · [보행과 단일 턱](../../../docs/gait.md) · [공개본 검증 범위](../../../docs/testing.md)
+
+[조건별 집계](summary.csv) · [시행별 판정](trials.csv) · [스윙별 예측](swings.csv) · [같은 상태의 첫 지연](pairs.csv) · [높이 변화 요약](paired_summary.csv) · [재시험](repeat.csv) · [화면 미리보기](report.png)
 
 ## 실험 결과
 
@@ -58,7 +60,7 @@
 
 ## 파일과 재현 절차
 
-- [본시험 원본](main/)과 [재시험 원본](repeat/)은 전방 추가량 cm별 폴더에 있다. links[k]는 물리 적분 직후, 나머지 제어 입력과 접촉은 적분 직전이다. advance_m은 v32의 위치 추가량, timing_m은 시점 변경으로 생긴 순간 x 차이, u는 MPC 보정(mm)이다. forecasts는 events와 같은 순서로 모서리 예상 도달 시간(s, 미도달 −1), 예상 높이(m), 지연 여부를 담는다.
+- 원래 실험에서는 본시험과 재시험의 원본을 전방 추가량(cm)별로 구분했다. links[k]는 물리 적분 직후, 나머지 제어 입력과 접촉은 적분 직전이다. advance_m은 v32의 위치 추가량, timing_m은 시점 변경으로 생긴 순간 x 차이, u는 MPC 보정(mm)이다. forecasts는 events와 같은 순서로 모서리 예상 도달 시간(s, 미도달 −1), 예상 높이(m), 지연 여부를 담는다.
 - [검증 코드](audit.py)는 자세와 속도, 기구학으로 기존 스윙을 복원하고 독립적인 지수 응답 합성으로 예상 높이를 확인한다. 모든 물리 틱에서 기존 위치 보정과 지연에 따른 x 차이를 합쳐 최종 입력과 대조한다. [스윙 CSV](swings.csv)의 edge_ms, predicted_bottom_cm은 지연 이전의 예측이고 measured_edge_ms, measured_bottom_cm은 실제 시뮬레이션 관측이다. [재시험 스윙](repeat_swings.csv)도 같은 형식이다.
 - [첫 지연 비교](measure.py)는 200 Hz 원본을 비교한다. [pairs.csv](pairs.csv)에서 original_ms와 delay_ms는 각 스윙 시작부터 모서리 도달까지 걸린 시간이다. [swings.csv](swings.csv)의 delay_ms는 제어기가 추가한 명령 지연량이다. [집계 코드](diagnostics.py)는 처음 조건이 같고 두 주행에서 모두 모서리에 도달한 사례만 비교한다. 주행별 결과는 이 조건 없이 전부 채점한다.
 - 저장 자료만 확인하려면 이 폴더에서 아래 마지막 여섯 Python 명령을 사용한다. 분석에는 일반 Python과 NumPy, 화면 검증에는 Playwright와 Edge가 필요하다. 새로 수집하려면 상위 폴더를 유지하고 이 폴더의 Python 파일과 template.html을 같은 상위 경로의 빈 새 폴더에 복사한다. D:\IsaacSim에서 $dir을 새 경로에 맞춰 실행한다. 아래 순차 실행 예시와 달리 원 실험은 프로세스 일부가 병행됐다. 접촉 이후 같은 설정에서도 시행별로 차이가 날 수 있다.
