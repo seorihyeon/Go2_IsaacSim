@@ -1,6 +1,6 @@
 from pathlib import Path
 import sys,time,json,math,traceback
-out=Path(r'D:\IsaacSim\projects\isaac_go2_deepc\unitree_v22')
+out = Path(__file__).resolve().parents[2] / "projects/isaac_go2_deepc/unitree_v22"
 wd=Path(__file__).parent
 sys.path.insert(0,str(out.parent/'navigation_room_noise_v19'))
 raw=out/'raw'

@@ -1,6 +1,6 @@
 import numpy as np,json,csv,collections,sys
 from pathlib import Path
-out=Path(r'D:\IsaacSim\projects\isaac_go2_deepc\step_v20')
+out = Path(__file__).resolve().parents[2] / "projects/isaac_go2_deepc/step_v20"
 w=Path(__file__).parent
 meta=json.loads((out/'physics.json').read_text())
 assert meta==json.loads((out/'speed_physics.json').read_text())

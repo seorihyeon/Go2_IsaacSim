@@ -1,8 +1,7 @@
 """Report frozen comparisons without treating issued commands as goal success."""
 from pathlib import Path
-import os,sys,csv,json,math,html,statistics
+import os,csv,json,math,html,statistics
 HERE=Path(__file__).resolve().parent
-sys.path.insert(0,r'D:\IsaacSim\dependencies\analysis_v7')
 os.environ['MPLCONFIGDIR']=str(HERE/'work/mplconfig')
 import matplotlib
 matplotlib.use('Agg')

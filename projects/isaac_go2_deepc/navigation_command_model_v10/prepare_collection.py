@@ -1,7 +1,7 @@
 """Goal-free, episode-separated excitation schedule before fitting response model."""
 from pathlib import Path
-import json,sys
-ROOT=Path(__file__).resolve().parent;sys.path.insert(0,r'D:\IsaacSim\dependencies\analysis_v7')
+import json
+ROOT=Path(__file__).resolve().parent
 import numpy as np
 prior_protocol=json.loads((ROOT/'data_protocol.json').read_text()) if (ROOT/'data_protocol.json').exists() else None
 episodes=[]

@@ -1,6 +1,6 @@
 from pathlib import Path
 import numpy as np, json,csv,sys,collections
-out=Path(r'D:\IsaacSim\projects\isaac_go2_deepc\step_v20')
+out = Path(__file__).resolve().parents[2] / "projects/isaac_go2_deepc/step_v20"
 meta=json.loads((out/'physics.json').read_text())
 geom=meta['geometry']
 feet=[s for s in geom['shapes'] if '_foot/' in s['path']]

@@ -1,8 +1,7 @@
 """Build Korean comparison directly from independently verified native trials."""
 from pathlib import Path
-import os,sys
+import os
 HERE=Path(__file__).resolve().parent
-sys.path.insert(0,r'D:\IsaacSim\dependencies\analysis_v7')
 os.environ['MPLCONFIGDIR']=str(HERE/'work/mplconfig')
 import csv,html,json,statistics,math
 import matplotlib

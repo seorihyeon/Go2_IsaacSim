@@ -1,7 +1,6 @@
 """Read observation-only optimizer arrays; independently reconstruct every stage."""
-import gzip,struct,sys
+import gzip,struct
 from pathlib import Path
-sys.path.insert(0,r'D:\IsaacSim\dependencies\analysis_v7')
 import numpy as np
 
 AXES=['vx','vy','wz']

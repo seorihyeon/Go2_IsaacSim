@@ -1,8 +1,8 @@
 """Freeze goal-free calibration and import development data without test replays."""
 from pathlib import Path
-import sys,json,csv,hashlib
+import json,csv,hashlib
 R=Path(__file__).resolve().parent;V=R.parent/'navigation_command_model_v10';D=R.parent/'navigation_reverse_response_diagnosis_v12'
-sys.path.insert(0,r'D:\IsaacSim\dependencies\analysis_v7');import numpy as np
+import numpy as np
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 episodes=[]
 old=json.loads((V/'data_protocol.json').read_text())

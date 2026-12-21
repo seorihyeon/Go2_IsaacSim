@@ -1,6 +1,6 @@
 from pathlib import Path
 import csv,json,collections
-out=Path(r'D:\IsaacSim\projects\isaac_go2_deepc\step_v20')
+out = Path(__file__).resolve().parents[2] / "projects/isaac_go2_deepc/step_v20"
 rows=list(csv.DictReader((out/'trials.csv').open(encoding='utf-8-sig')))
 other={r['id']:r for r in csv.DictReader((out/'audit.csv').open(encoding='utf-8-sig'))}
 def sub(dr='',hs=None,v=.5,yaw=0):

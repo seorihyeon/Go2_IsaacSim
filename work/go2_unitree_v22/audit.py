@@ -1,6 +1,6 @@
 import numpy as np,json,csv,collections,sys
 from pathlib import Path
-out=Path(r'D:\IsaacSim\projects\isaac_go2_deepc\unitree_v22')
+out = Path(__file__).resolve().parents[2] / "projects/isaac_go2_deepc/unitree_v22"
 table=out/'trials.csv'
 if 'pd' in sys.argv:
  table=out/'explicit.csv'

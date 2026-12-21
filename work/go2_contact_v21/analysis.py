@@ -1,6 +1,6 @@
 from pathlib import Path
 import numpy as np,json,csv
-out=Path('D:/IsaacSim/projects/isaac_go2_deepc/contact_v21')
+out = Path(__file__).resolve().parents[2] / "projects/isaac_go2_deepc/contact_v21"
 meta=json.loads((out/'instrument.json').read_text())
 physics=json.loads((out/'physics.json').read_text())
 m=np.array(meta['masses'])

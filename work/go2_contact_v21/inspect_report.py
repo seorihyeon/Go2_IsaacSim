@@ -1,7 +1,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 folder=Path(__file__).parent
-out=Path('D:/IsaacSim/projects/isaac_go2_deepc/contact_v21')
+out = Path(__file__).resolve().parents[2] / "projects/isaac_go2_deepc/contact_v21"
 with sync_playwright() as pw:
  browser=pw.chromium.launch(channel='msedge',headless=True,args=['--disable-gpu'])
  p=browser.new_page(viewport={'width':970,'height':1070})

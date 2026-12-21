@@ -1,6 +1,6 @@
 from pathlib import Path
-import sys,json,html,csv
-R=Path(__file__).resolve().parent;sys.path.insert(0,r'D:\IsaacSim\dependencies\analysis_v7')
+import json,html,csv
+R=Path(__file__).resolve().parent
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')

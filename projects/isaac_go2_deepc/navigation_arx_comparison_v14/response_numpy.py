@@ -1,7 +1,6 @@
 """Deployed equations, independent NumPy implementation for raw-trace auditing."""
-import json,sys,math
+import json,math
 from pathlib import Path
-sys.path.insert(0,r'D:\IsaacSim\dependencies\analysis_v7')
 import numpy as np
 R=Path(__file__).resolve().parent
 def load(policy=0):return {k:np.array(v,float) for k,v in json.loads((R/('response_model.json' if policy else 'response_model_old.json')).read_text()).items()}
