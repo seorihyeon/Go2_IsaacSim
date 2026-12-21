@@ -1,0 +1,87 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<title>Go2 · 뒷발 착지 위치와 단일 턱 등반</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#203a41;font:14px/1.55 "Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;padding:28px 24px;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-1px}h2{font-size:18px}h3{font-size:15px}a{color:#096d62}small,.muted{color:#547177;font-size:13px}
+section{margin:18px 0;background:white;border:1px solid #dbe3df;border-radius:12px;padding:18px}
+#grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;text-align:center;align-items:center;min-width:630px;margin-top:10px;font-weight:700}
+button,select{cursor:pointer;border:1px solid #c9d8d6;background:white;padding:6px 10px;border-radius:6px;color:inherit;font:inherit;font-weight:600}
+button:hover{background:#eff8f5}button.sel,#play{background:#123e48;color:white;border-color:#123e48}
+.cell{border:none;background:#f1f5f5;padding:5px;display:flex;gap:10px;align-items:center;justify-content:center}
+.cell.pass{background:#e3f4e9}.cell.sel{background:#123e48}i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#a8b8bb;margin:0 1.5px;vertical-align:middle}
+.ok{background:#00ac80}.tip{background:#ed724e}.other{background:#bb8e27}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+article{background:#f6f8f7;border:1px solid #dde5e2;border-radius:8px;overflow:hidden;min-width:0}
+.pad{padding:9px 12px}.pad b{font-size:15px}canvas{width:100%;display:block}
+#time{font:600 14px monospace}input{flex:1;min-width:130px;accent-color:#007f75}
+#distance{display:flex;gap:4px;flex-wrap:wrap}.metric{border-top:1px solid #dde5e2;padding:8px 10px;font-size:13px;display:flex;justify-content:space-between;gap:6px}
+.metric b{display:block}strong{color:#057a69}p{margin-top:6px}
+@media(max-width:780px){main{padding:12px}section{padding:12px}#pair{grid-template-columns:1fr}.cell{gap:5px}h1{font-size:22px}}
+</style>
+<main><header><div><small>ISAAC SIM 6.2　/　GO2　/　31</small><h1>뒷발 착지 목표와 단일 턱 등반</h1></div>
+<div class="muted">0.50 m/s　·　발 들기 12 cm　·　ARX-MPC 50 Hz</div></header>
+<section><div class="row"><h2>전방 이동량별 직진 통과 횟수</h2><div class="muted">출발 92 → 108 cm　<i class="ok"></i> 통과　<i></i> 막힘　<i class="tip"></i> 전도　<i class="other"></i> 기타</div></div>
+<div style="overflow:auto"><div id="grid"></div></div><p class="muted">각 칸의 숫자는 다섯 거리 중 통과한 횟수입니다. 원하는 칸을 누르고 출발 거리를 선택하세요. 별도 재시험은 제외했습니다.</p></section>
+<section><div class="row"><h2 id="choice"></h2><div id="distance"></div></div>
+<div id="pair"></div>
+<div class="row"><button id="play">재생</button><button id="back" aria-label="이전 프레임">−</button><button id="next" aria-label="다음 프레임">+</button><input type="range" min="0" id="slider" aria-label="재생 시간"><span id="time"></span><select id="rate" aria-label="재생 배속"><option value=".25">0.25배</option><option value=".5" selected>0.5배</option><option value="1">1배</option></select></div>
+<p class="muted">점선은 모서리, 곡선은 최근 0.4초의 뒷발 중심 궤적입니다. 진한 다리는 왼쪽, 옅은 다리는 오른쪽입니다. 노란 발은 수직 법선력 5 N 이상입니다.</p>
+<p class="muted">실측 링크를 옆에서 투영한 25 Hz 재생입니다. 화면의 전방 목표는 해당 시점에 FSM이 더한 값이며 실제 이동 거리와 다릅니다. 판정에는 원본 200 Hz 기록을 사용했습니다.</p>
+</section><div class="row"><span>양쪽 앞발이 턱 위를 20 ms 연속 지지한 뒤 다음 뒷발 스윙부터 적용</span><span><a href="trials.csv">시행 기록</a>　<a href="summary.csv">집계</a>　<a href="repeat.csv">재시험</a></span></div></main>
+<script>
+const db=@DATA@;
+const $=id=>document.getElementById(id), get=(h,a,d)=>db.cases[[h,a,d].join('-')];
+const color=r=>r.ok?'ok':r.status==='tip'?'tip':r.status==='blocked'?'':'other';
+const label=r=>r.ok?'통과':({tip:'전도',blocked:'막힘',unstable:'불안정',lateral:'이탈',pass:'직진 실패'})[r.status];
+const marks=r=>'<i class="'+color(r)+'"></i>';
+let H=11,A=4,D=92,pair=[],frame=0,anim=0;
+$('grid').innerHTML='<small>턱 높이</small>'+db.shifts.map(a=>'<span>'+(a?'+'+a:'0')+' cm</span>').join('')+db.heights.map(h=>'<span>'+h+' cm</span>'+db.shifts.map(a=>{
+ const rows=db.dist.map(d=>get(h,a,d)), n=rows.filter(x=>x.ok).length;
+ return '<button data-h="'+h+'" data-a="'+a+'" class="cell '+(n?'pass':'')+'" title="'+h+' cm 턱, 전방 '+a+' cm">'+n+'<span>'+rows.map(marks).join('')+'</span></button>'
+}).join('')).join('');
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.h,+b.dataset.a,D)};
+$('distance').onclick=e=>{const b=e.target.closest('button');if(b)choose(H,A,+b.dataset.d)};
+function choose(h,a,d){
+ pause();H=h;A=a;D=d;
+ document.querySelectorAll('.cell').forEach(b=>b.classList.toggle('sel',+b.dataset.h===h&&+b.dataset.a===a));
+ $('distance').innerHTML=db.dist.map(x=>'<button class="'+(x===d?'sel':'')+'" data-d="'+x+'">'+marks(get(h,a,x))+' '+x+' cm</button>').join('');
+ $('choice').textContent=h+' cm 턱 · '+d+' cm 출발';
+ pair=[0,a].map(x=>{let r=get(h,x,d);return {...r,v:new Int16Array(Uint8Array.from(atob(r.frames),c=>c.charCodeAt(0)).buffer)}});
+ $('pair').innerHTML=pair.map((r,i)=>'<article><div class="row pad"><h3>'+(i?'뒷발 목표 +'+a+' cm':'대조군 0 cm')+'</h3><span>'+marks(r)+' <b class="verdict">'+label(r)+'</b> · 최대 '+r.tilt.toFixed(1)+'°</span></div><canvas id="c'+i+'" width="1000" height="420"></canvas><div class="metric" id="m'+i+'"></div></article>').join('');
+ $('slider').max=Math.max(...pair.map(r=>r.v.length/46-1));seek(75)
+}
+function seek(t){
+ frame=Math.max(0,Math.min(+$('slider').max,t));$('slider').value=frame;$('time').textContent=(frame/25).toFixed(2)+' s';
+ pair.forEach((r,i)=>{
+ const k=Math.min(frame,r.v.length/46-1),f=r.v.subarray(46*k,46*k+46),ctx=$('c'+i).getContext('2d');
+ ctx.setTransform(2,0,0,2,0,0);
+ const focus=Math.abs(f[34])<490?0:f[34]-Math.sign(f[34])*490;
+ const X=x=>250+(x-focus)*.28,Z=z=>194-z*.28,edge=X(0),top=Z(H*10);
+ ctx.fillStyle='#f8faf9';ctx.fillRect(0,0,500,210);ctx.fillStyle='#dce7e6';ctx.fillRect(0,194,500,18);ctx.fillStyle='#c9dcdb';ctx.fillRect(edge,top,1500,210-top);
+ function line(x,y,u,v,w,col){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke()}
+ ctx.setLineDash([3,5]);line(edge,28,edge,top,1,'#679995');ctx.setLineDash([]);
+ for(let x=-2000;x<=2000;x+=100){let z=x<0?194:top;line(X(x),z,X(x),z+6,1,'#97aead')}
+ const xy=(j,s=f)=>[X(s[2*j]),Z(s[2*j+1])],link=(a,b,w,c)=>line(...xy(a),...xy(b),w,c);
+ for(let j of [14,15])for(let n=Math.max(1,k-9);n<=k;n++)line(...xy(j,r.v.subarray((n-1)*46)),...xy(j,r.v.subarray(n*46)),2,j===14?'#ef8a40':'#449cd4');
+ for(let j of [1,3,0,2]){
+  let c=j%2?'#9eb9c4':i?'#08786c':'#365570';
+  if(j===0){link(0,2,24,c);link(17,16,17,c)}
+  link(j,j+4,8,c);link(j+4,j+8,7,c);link(j+8,j+12,5,c);
+  ctx.beginPath();ctx.arc(...xy(12+j),6,0,2*Math.PI);ctx.fillStyle=f[38+j]>=5?'#ffbb42':'white';ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=2;ctx.stroke()
+ }
+ ctx.font='12px Malgun Gothic';ctx.fillStyle='#264651';ctx.fillText(['평지','접근','앞발 등반','앞발 지지','뒷발 등반','기본 보행 복귀'][f[45]]+(frame>k?' · 기록 끝':''),12,18);
+ ctx.textAlign='right';ctx.fillText('뒷발 전방 목표  '+f[36]+' / '+f[37]+' mm',487,18);ctx.textAlign='left';
+ const vals=[(f[44]/10).toFixed(1)+'°',(f[28]/10).toFixed(1)+' / '+(f[30]/10).toFixed(1)+' cm',f[42]+' / '+f[43]+' N'];
+ $('m'+i).innerHTML=['기울기','뒷발 중심 x (좌 / 우)','턱 법선력 |Fx| (좌 / 우)'].map((v,j)=>'<div>'+v+'<b>'+vals[j]+'</b></div>').join('')
+ })
+}
+function pause(){cancelAnimationFrame(anim);anim=0;$('play').textContent='재생'}
+$('play').onclick=()=>{if(anim)return pause();if(frame>=+$('slider').max)seek(0);let start=performance.now(),rem=0;$('play').textContent='일시 정지';
+ function tick(now){rem+=(now-start)*+$('rate').value;start=now;if(rem>=40){seek(frame+Math.floor(rem/40));rem%=40}if(frame>=+$('slider').max)pause();else anim=requestAnimationFrame(tick)}
+ anim=requestAnimationFrame(tick)};
+$('slider').oninput=()=>{pause();seek(+$('slider').value)};
+$('back').onclick=()=>{pause();seek(frame-1)};$('next').onclick=()=>{pause();seek(frame+1)};
+choose(H,A,D)
+</script></html>

@@ -1,0 +1,72 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go2 · 발별 보정 실험</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#182f3c;font:14px/1.6 'Malgun Gothic',sans-serif;font-variant-numeric:tabular-nums}main{max-width:1100px;margin:auto;padding:32px 20px}h1,h2{margin:0;letter-spacing:-.8px}h1{font-size:29px}h2{font-size:19px}p,footer{font-size:13px;color:#516774;margin:6px 0 9px}header b{font:700 12px monospace;color:#087969;letter-spacing:1.8px}
+section{background:white;border:1px solid #d8e2e3;padding:20px;border-radius:12px;margin-top:17px}header{margin-bottom:18px}.flex,.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.bar{justify-content:flex-start;color:white;background:#143848;border-radius:10px;padding:14px 18px;gap:22px}select{border:1px solid #bdcbcd;color:#163445;border-radius:6px;background:white;font-size:14px;padding:6px 10px;margin-left:5px}table{border-collapse:collapse;width:100%;text-align:right}td,th{padding:8px 9px;border-bottom:1px solid #edf1f1;white-space:nowrap}th,td:first-child{text-align:right;font-weight:bold;font-size:13px}th{background:#f4f8f8;color:#45616b}th:first-child,td:first-child{text-align:left}td i{display:inline-block;color:#637783;font-style:normal;font-size:12px;min-width:40px}td strong{display:inline-block;min-width:76px;text-align:right;padding:3px 9px;border-radius:4px}.legend{font-size:12px;color:#576a78}.legend b{background:#d6f1ec;padding:3px 7px;color:#09574b}.legend em{font-style:normal;background:#ffe6d6;color:#813911;padding:3px 7px}.scroll{overflow-x:auto}footer{margin:16px 0}a{color:#0b6e68}#trace{display:grid;grid-template-columns:1fr 1fr;gap:20px}svg{width:100%}text{fill:#526879;font:12px sans-serif}#readings{font-weight:bold;padding:7px 0}#score td:nth-child(2){font-weight:bold}#which{max-width:100%}
+@media(max-width:760px){main{padding:14px 8px}section{padding:12px}h1{font-size:22px}#trace{display:block}.bar{gap:8px}th,td{font-size:12px;padding:6px 5px}}
+</style><main>
+<header><b>GO2　 /　 ISAAC SIM　 /　 29</b><h1>같은 상태에서 발별 보정 방향을 바꾸면</h1><p>보행 명령 0.50 m/s　·　12 cm 스윙　·　발 하나의 한 축만 100 ms 보정　·　고전 제어기 유지</p></header>
+<div class="bar">
+<label>보정 방향<select id="axis"><option value="z">Z · 상하</option><option value="x">X · 전후</option><option value="y">Y · 좌우</option></select></label>
+<label>경과 시간<select id="ms"></select></label>
+<label>관찰값<select id="metric"><option value="local_gain">고관절 기준 변위</option><option value="world_gain">월드 기준 변위</option><option value="force_gain">수직 법선력</option><option value="pitch_gain">몸통 피치</option><option value="vx_gain">전진 속도</option><option value="B_gain">기존 모델의 고관절 기준 예측</option></select></label>
+</div>
+<section><div class="flex"><h2 id="title"></h2><span class="legend"><b>양의 반응</b>　<em>음의 반응</em></span></div>
+<p>양·음 보정의 측정값 차이를 두 명령의 간격으로 나눈 값입니다. 각 칸은 중앙값과 보정 쌍 수를 표시합니다.</p>
+<div class="scroll"><table id="heat"></table></div>
+<p>공통 보행 시점 4개를 비교했습니다. 수직 법선력 5 N부터 지지로 분류하며 전후 법선력의 절댓값이 5 N 이상이면 모서리로 우선 분류합니다. 모서리 행은 추가 충돌 실험도 포함합니다.</p>
+</section>
+<section><div class="flex"><h2>발별 양·음 보정 비교</h2><div><label>발<select id="leg"></select></label>　<label>턱<select id="height"></select></label></div></div>
+<p>각 행은 같은 출발 거리와 보행 시점에서 무보정 주행을 뺀 값입니다. 발 변위는 몸통 축을 따라 고관절을 기준으로 측정했습니다.</p>
+<label>출발 거리 · 보행 시점<select id="which"></select></label>
+<div id="readings"></div>
+<div class="scroll"><table id="pair"></table></div>
+<div id="trace"></div>
+<div class="legend"><span style="color:#047865">━━ 양의 보정</span>　<span style="color:#b74b17">━━ 음의 보정</span>　점선은 무보정 기준입니다. 그래프의 가로축은 보정 시작 후 경과 시간(ms)입니다.</div>
+</section>
+<section><h2>보정 효과를 얼마나 잘 예측했나</h2>
+<p>8·10·11 cm에서 네 발 12개 좌표의 반응 오차를 계산했습니다. 다섯 출발 거리 중 하나씩 평가용으로 빼고 나머지 거리에서 평균 반응을 추정했습니다. 낮을수록 정확합니다.</p>
+<div class="scroll"><table id="score"></table></div>
+<p>마지막 두 방법은 턱 높이와 절대 시점을 사용하지 않습니다. 법선력 비교는 같은 위상에서 네 발의 힘이 가장 비슷한 4개 표본을 씁니다. 전체 자세 예측 오차와 통과율을 측정하는 실험은 포함하지 않았습니다.</p>
+</section><footer><a href="README.md">실험 방법</a>　·　<a href="response.csv">발별 결과</a>　·　<a href="matched.csv">같은 시점의 평지 대비 변화</a>　·　<a href="audit.csv">상태 일치 검사</a></footer></main>
+<script>
+const [keys,data,models]=@DATA@,rows=data.map(a=>Object.fromEntries(keys.map((k,i)=>[k,a[i]]))),$=s=>document.getElementById(s);
+const hs=[0,8,10,11],legs=['FL','FR','RL','RR'],states={free:'비지지',lower:'바닥 지지',upper:'턱 위 지지',edge:'모서리 접촉'};
+const table=(head,body)=>'<tr>'+head.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+const opts=(id,a,labels)=>$(id).innerHTML=a.map((x,i)=>'<option value="'+x+'">'+labels[i]+'</option>').join('');
+const med=a=>{a.sort((x,y)=>x-y);return(a[Math.floor(a.length/2)]+a[Math.floor((a.length-1)/2)])/2};
+opts('ms',[20,40,60,80,100],[20,40,60,80,100].map(v=>v+' ms'));opts('leg',legs,['왼앞 FL','오른앞 FR','왼뒤 RL','오른뒤 RR']);opts('height',hs,['평지','8 cm','10 cm','11 cm']);$('height').value=10;
+function render(){
+ const axis=$('axis').value,ms=+$('ms').value,m=$('metric').value;
+ const selected=rows.filter(r=>r.axis===axis&&r.ms===ms);
+ const unit=({force_gain:'N/mm',pitch_gain:'°/mm',vx_gain:'(m/s)/mm'})[m]||'mm/mm';
+ $('title').textContent='목표 1 mm당 반응 · '+unit;
+ const cells=Object.keys(states).map(s=>hs.map(h=>selected.filter(r=>r.cm===h&&r.state===s&&(r.core||s==='edge')).map(r=>r[m])));
+ const mx=Math.max(.00001,...cells.flat().map(a=>a.length?Math.abs(med(a)):0));
+ $('heat').innerHTML=table(['초기 상태','평지','8 cm','10 cm','11 cm'],cells.map((row,i)=>[Object.values(states)[i],...row.map(a=>{
+ if(!a.length)return '—';const v=med(a);return '<strong style="background:rgba('+(v>=0?'36,172,150,':'235,128,64,')+(.04+.26*Math.abs(v)/mx)+')">'+v.toFixed(m==='vx_gain'?5:3)+'</strong><i>n='+a.length+'</i>'})]));
+ let part=selected.filter(r=>r.cm===+$('height').value&&r.leg===$('leg').value);
+ const prev=$('which').value;opts('which',part.map(r=>r.start+'_'+r.tick),part.map(r=>r.start+' cm · '+((r.tick-400)/200).toFixed(2)+' s · '+states[r.state]));
+ const choices=Array.from($('which').options,o=>o.value);
+ if(choices.includes(prev))$('which').value=prev;else if(choices.includes('100_972'))$('which').value='100_972';
+ detail();
+ const names={no_input:'보정 효과 0으로 가정',v28:'기존 평지 ARX',flat_pairs:'평지 보정 실험 평균',pooled:'모든 지형 통합',split:'평지와 턱 구분',height:'턱 높이별 구분',phase:'보행 위상만 사용',force:'보행 위상과 네 발의 법선력 사용'};
+ $('score').innerHTML=table(['추정 방법','양·음 반응 차이의 절반','무보정 대비 양·음 각각','비교 쌍'],models.filter(r=>+r.ms===ms).map(r=>[names[r.model],(+r.odd_rmse_mm).toFixed(3)+' mm',(+r.both_rmse_mm).toFixed(3)+' mm',r.n]));
+}
+function detail(){
+ let group=rows.filter(r=>r.axis===$('axis').value&&r.cm===+$('height').value&&r.leg===$('leg').value&&r.start+'_'+r.tick===$('which').value);
+ let r=group.find(x=>x.ms===+$('ms').value);
+ if(!r)return;
+ $('readings').textContent='시작 시점　'+states[r.state]+'　·　수직 '+r.Fz_N.toFixed(1)+' N　·　전후 '+r.Fx_N.toFixed(1)+' N';
+ $('pair').innerHTML=table(['명령','발 변위 변화','수직 하중 변화'],['plus','minus'].map((s,i)=>[(i?'−':'+')+r.mm.toFixed(3)+' mm',r[s+'_local_mm'].toFixed(3)+' mm',r[s+'_Fz_N'].toFixed(2)+' N']));
+ $('trace').innerHTML=['local_mm','Fz_N'].map((field,i)=>{
+ let pts=['plus','minus'].map(s=>[0,...group.map(v=>v[s+'_'+field])]);
+ let max=Math.max(.01,...pts.flat().map(Math.abs)),X=j=>59+j*77,Y=v=>91-60*v/max;
+ let svg='<svg viewBox="0 0 478 192"><text x="5" y="17">'+(i?'수직 하중 변화 (N)':'발 변위 변화 (mm)')+'</text>';
+ for(let f of [-1,0,1])svg+='<path stroke="#c0cbd1" stroke-dasharray="4 3" d="M59 '+Y(max*f)+'H444"/><text x="52" text-anchor="end" y="'+(Y(max*f)+4)+'">'+(f*max).toFixed(2)+'</text>';
+ for(let j=0;j<=5;j++)svg+='<text x="'+X(j)+'" y="175" text-anchor="middle">'+j*20+'</text>';
+ pts.forEach((a,l)=>{let col=l?'#b74b17':'#047865';svg+='<polyline stroke="'+col+'" fill="none" stroke-width="2.5" points="'+a.map((v,j)=>X(j)+','+Y(v)).join(' ')+'"/><circle r="4" fill="'+col+'" cx="'+X(r.ms/20)+'" cy="'+Y(a[r.ms/20])+'"/>'});
+ return svg+'</svg>'}).join('')
+}
+for(let id of ['axis','ms','height','metric','leg'])$(id).onchange=render;$('which').onchange=detail;render()
+</script></html>

@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-10",
+  "stage": "frozen final1/final2 before12 native trials",
+  "scenarios": [
+    "wide120",
+    "medium100",
+    "tight080",
+    "detour070",
+    "blocked060",
+    "slalom"
+  ],
+  "final_repetitions_planned": 2,
+  "geometry": "6 procedural chairs and2 desks,4cm chair legs; gate widths controlled separately from slalom",
+  "sensor": "721beams4heights=.12/.32/.46/.62m; self-filtered nearest physical ray hits; conservative per-bearing minimum projection",
+  "sensor_limit": "not every height, thin object or occluded object is guaranteed observable; ideal self filtering differs from an actual mounted lidar",
+  "localization": "exact planar simulator pose; no sensor noise",
+  "physics_hz": 200,
+  "control_hz": 10,
+  "goal_xy": [
+    10,
+    0
+  ],
+  "goal_heading": "unconstrained arrival",
+  "xy_goal_tolerance": 0.25,
+  "external_goal_distance_limit": 0.35,
+  "proxy": [
+    1.0,
+    0.64
+  ],
+  "padding_m": 0.08,
+  "proxy_height_band_m": [
+    0.05,
+    0.65
+  ],
+  "real_robot": false,
+  "deepc_used": false,
+  "contact_force_measured": false,
+  "time_scope": "physics pauses during computation; simulated time not real-time latency",
+  "classification": "arrived / actual208 no-route stopped / planner timeout / controller failure / proxy overlap / fall / timeout; failures preserved",
+  "freeze_files": [
+    "layout.py",
+    "scanner.py",
+    "runtime_geometry.py",
+    "run_navigation.py",
+    "nav_server.py",
+    "nav2.yaml",
+    "navigate.xml",
+    "nav_launch.py",
+    "pipeline.py",
+    "settings.py",
+    "clock_math.py",
+    "Dockerfile",
+    "benchmark.py"
+  ],
+  "nominal_bt_rate_controller_hz": 2,
+  "rate_note": "actual path publication times are logged; configured timer frequency is not a real-time throughput guarantee",
+  "frozen_control_files": {
+    "layout.py": "6556c0288f2ab2b3eef6ae08ba0f045ad74be6570100496c95370e483fe302c3",
+    "scanner.py": "ca0f134718d32ba2044f09fd720daa82f84e02855cd77892709616f6faa58ba6",
+    "runtime_geometry.py": "976e14ad31ace1d8ba33578c2212f7b3e91166c41335eefd5f853c9690907466",
+    "run_navigation.py": "c891180b4d7432f0e51d2bfeb8f9c003afa95230c1858bf6983539010caa8044",
+    "nav_server.py": "eb2a3430e13037397e205142524c03c642be1c9b53561e91d9966e691cfb93e6",
+    "nav2.yaml": "74652ad9b738ed2b231cb01dc4f2b6de70d7479d9304cd034eb8488736546127",
+    "navigate.xml": "bd8abc31263a7ff7be360e2c95a88ee7d1b957e4441c070629b2e054393bce08",
+    "nav_launch.py": "2a350588bc01c077ad22fdb3a9a23dc1ff6378184b36ff4e87b2a627a154b5bb",
+    "pipeline.py": "0f568912e75b535fd562ed15ea189c2de3359e86c635486d2c4c82f359f03fda",
+    "settings.py": "9e2fdd5013110c5409acf181dc6486acba384f5e8a4b7b0fa201377aa5e27fc8",
+    "clock_math.py": "2430f234c5ece251d7a4d36bc0d0706b1a79794cc1be65dff43053ef8ac4a0b9",
+    "Dockerfile": "b53aeae801feb9b1610e535f5663873784e98484cc6dba7cd3999539ab414b91",
+    "benchmark.py": "5e6ed1b2116d4c9f9cf403bf02557e9e8f87da2d449f74576c0f985d0335af75"
+  },
+  "analysis_sha256": "08b2e0faf5cac08797df8ad5735f79a0df74b752493d453fe60870841ce184a7",
+  "development_evidence": [
+    "dev1_wide120: arrived43.7s, proxy min gap.201m",
+    "dev1_slalom: arrived51.4s, x3 y=-1.599m, x6 y=1.467m, no proxy overlap"
+  ]
+}

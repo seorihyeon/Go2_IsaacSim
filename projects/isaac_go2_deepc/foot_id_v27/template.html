@@ -1,0 +1,86 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go2 · 발별 입력과 ARX 예측</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#162e3e;font:14px/1.55 "Segoe UI","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:28px 24px 52px}h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:-1.3px}h2{font-size:17px;letter-spacing:-.5px}.muted,footer{font-size:13px;color:#526878}small,a{color:#006b61}small{font-size:12px;font-weight:700;letter-spacing:1.8px}
+header,.bar,.tools,.legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.bar{justify-content:space-between}
+article,section{background:white;border:1px solid #d7e1e5;border-radius:12px;padding:16px 21px;margin-top:15px}
+.top{background:#deefec;border-left:4px solid #00776d;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+.top strong{display:block;color:#005b55;font-size:26px;letter-spacing:-.8px}.top div:last-child strong{color:#9c4317}
+select,button{color:inherit;background:white;border:1px solid #bdcdd1;padding:6px 10px;border-radius:6px;font:inherit;cursor:pointer}
+button:hover{background:#f1f7f6}button.on{background:#006c62;color:white;border-color:#006c62}
+.legend{margin:12px 0 3px;gap:18px;font-size:13px}.legend span:before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;background:currentColor}
+svg{display:block;width:100%;overflow:visible;font-size:12px;fill:#4c6270}#chart{margin:10px 0}input{accent-color:#006c62;flex:1;min-width:135px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{min-width:0}table{width:100%;border-collapse:collapse;text-align:right;margin:9px 0}td,th{padding:7px 6px;border-bottom:1px solid #e4ebef}th{font-weight:600;font-size:12px;color:#4f6472}th:first-child,td:first-child{text-align:left}tr.pick{background:#e6f5f1;font-weight:700}tr.warn{background:#fff0df;color:#8d431b}td.em{font-weight:700;color:#006e63}
+footer{margin:18px 0}footer p{margin-top:9px}#value{font-weight:600;font-size:13px}#domain{height:auto;margin-top:8px}.tools{gap:6px}
+@media(max-width:800px){main{padding:14px}.columns{grid-template-columns:1fr}.top{grid-template-columns:1fr 1fr;gap:10px}.top div:first-child{grid-column:1/-1}.top strong{font-size:23px}article,section{padding:12px}h1{font-size:24px}table{font-size:13px}}
+</style>
+<main><header><div><small>GO2　 /　 ISAAC SIM　 ·　 27</small><h1>발별 위치 입력과 보행 예측</h1>
+<p class="muted">평지 직진 0.50 m/s 명령 · 발 들기 12 cm · 전진 집중 · 물리 200 Hz · 보정 및 예측 50 Hz</p></div>
+<div class="tools" id="horizons"></div></header>
+<section class="top">
+<div>평지 · 발 좌표 예측 오차<strong id="main"></strong><span class="muted">발 4개 × 3축 · 평가 3회 통합 RMSE</span></div>
+<div>보정 입력을 모르는 AR 모델<strong id="base"></strong><span class="muted" id="diff"></span></div>
+<div>10 cm 턱 · 평지 모델 적용<strong id="step"></strong><span class="muted">이전 실험 5개 거리 · 지형 정보 없음</span></div>
+</section>
+<section>
+<div class="bar"><h2>예측 오차의 시간 변화</h2><div class="tools"><select id="trial" aria-label="평가 주행"></select><select id="channel" aria-label="관측 채널"></select></div></div>
+<div class="bar"><div class="legend"><span style="color:#08796b">위상별 ARX</span><span style="color:#c16a26">위상별 AR</span><span id="control" style="color:#496da4">발 보정 입력</span></div><span id="value"></span></div>
+<svg id="chart" viewBox="0 0 1040 265" role="img" aria-label="시간에 따른 두 모델의 예측 오차와 계획 입력"></svg>
+<div class="tools"><span>표시 구간</span><input type="range" id="range" min="0" max="500" value="100" step="5" aria-label="구간 시작"><span id="window"></span></div>
+<p class="muted" id="caption"></p></section>
+<div class="columns">
+<article><h2>평지 평가 · 발 좌표 RMSE (mm)</h2><table><thead><tr><th>예측 시간</th><th>위상 평균</th><th>위상별 AR</th><th>단일 ARX</th><th>위상별 ARX</th></tr></thead><tbody id="err"></tbody></table>
+<p class="muted">위상별 AR은 과거 관측을, 위상별 ARX는 과거 관측과 보정 입력 계획을 사용합니다. 단일 ARX는 주기 평균을 뺀 뒤 모든 위상에 같은 계수를 적용합니다.</p></article>
+<article><h2>기존 턱 실험에 적용한 평지 모델</h2><svg id="domain" viewBox="0 0 475 163" role="img" aria-label="높이별 발 위치 예측 오차"></svg>
+<p class="muted">발 보정 입력이 없는 이전 35회 기록입니다. 각 높이에서 전진 시작 2.40~3.40초의 동일한 시점을 기준으로 예측했습니다. 위의 평지 평가는 별도로 보정 입력을 가한 주행입니다.</p></article>
+</div>
+<footer><b>읽는 법</b><p>발 위치는 고관절을 원점으로 몸통 축에서 측정한 발 충돌 구의 중심입니다. 그래프의 오차는 예측값에서 측정값을 뺀 값입니다. 목표 위치를 얼마나 잘 따라갔는지는 별개입니다. 각 예측 시점부터 미래의 관측을 사용하지 않고 보정 계획만 넣어 재귀 예측했습니다.</p>
+<p>모델은 평지 보행 데이터를 사용했습니다. 턱에서는 몸통 높이와 자세가 식별 범위를 벗어납니다. 결과는 오프라인 예측이며 모델이 로봇을 제어하지 않습니다.</p>
+<p><a href="README.md">실험 방법 및 좌표계</a>　·　<a href="scores.csv">평가 주행별 오차</a>　·　<a href="channels.csv">채널별 오차</a>　·　<a href="transfer.csv">턱별 오차</a>　·　<a href="trials.csv">주행 기록</a></p></footer></main>
+<script>
+const d=/*DATA*/,$=id=>document.getElementById(id),colors=['#08796b','#c16a26','#496da4'],horizons=[20,60,100,200];
+let h=100;
+const rms=a=>Math.sqrt(a.reduce((s,x)=>s+x*x,0)/a.length);
+const pooled=(model,t,data=d.scores)=>rms(data.filter(a=>a.model===model&&+a.horizon_ms===t).map(a=>+a.feet_mm));
+const f=x=>x.toFixed(2);
+const line=(a,b,c,e)=>'<path d="M'+a+' '+b+' L'+c+' '+e+'" stroke="#d6e1e4"/>';
+const text=(x,y,label,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+label+'</text>';
+const trial=$('trial'),ch=$('channel');
+trial.innerHTML=Object.keys(d.tests).map((id,i)=>'<option value="'+id+'">평가 '+(i+1)+'</option>').join('');
+const labels=['왼쪽 앞','오른쪽 앞','왼쪽 뒤','오른쪽 뒤'].flatMap(leg=>['X','Y','Z'].map(a=>leg+' · '+a)).concat(['몸통 롤','몸통 피치','몸통 높이','전진 속도']);
+ch.innerHTML=labels.map((a,i)=>'<option value="'+i+'">'+a+'</option>').join('');ch.value=8;
+function chart(){
+ const r=d.tests[trial.value],col=+ch.value,unit=col===15?'m/s':col===12||col===13?'°':'mm';
+ const start=+ $('range').value,step=h/20,arr=[[],[],[]];
+ for(let k=start;k<=start+100;k++){
+ const i=k-step-d.origins[0];
+ if(i<0||i>=d.origins.length)continue;
+ [d.selected,'ar'].forEach((key,j)=>arr[j].push([k,r[key][h][i][col]-r.y[k][col]]));
+ if(col<12)arr[2].push([k,r.u[k-1][col]]);
+ }
+ const max=Math.max(.001,...arr.flat().map(a=>Math.abs(a[1])))*1.08, digits=max<.1?3:2;
+ const x=k=>70+9.45*(k-start),y=v=>118-v/max*106;
+ let html='';
+ for(let i=-2;i<=2;i++){const val=max*i/2;html+=line(70,y(val),1015,y(val))+text(59,y(val)+4,val.toFixed(digits),'end')}
+ for(let i=0;i<=5;i++){const k=start+20*i;html+=line(x(k),12,x(k),225)+text(x(k),248,(k*.02).toFixed(1)+'s')}
+ for(const j of [2,1,0])if(arr[j].length)html+='<polyline stroke="'+colors[j]+'" stroke-width="'+(j===2?1.6:2.2)+'" '+(j===2?'stroke-dasharray="6 3"':'')+' fill="none" points="'+arr[j].map(([k,v])=>x(k)+','+y(v)).join(' ')+'"/>';
+ $('chart').innerHTML=html;
+ $('value').innerText='구간 RMSE　'+arr.slice(0,2).map(g=>rms(g.map(a=>a[1])).toFixed(digits)).join(' / ')+' '+unit;
+ $('control').hidden=col>=12;
+ $('window').innerText=(start*.02).toFixed(1)+' ~ '+(start*.02+2).toFixed(1)+' s';
+ $('caption').innerText='가로축은 식별 구간 시작 후 시간, 세로축은 '+unit+' 단위입니다. '+(col<12?'점선은 해당 좌표의 측정 직전 20 ms에 적용한 보정량입니다. ':'')+'예측 이력이 부족한 양 끝 구간은 비워 둡니다.';
+}
+function update(){
+ $('horizons').innerHTML=horizons.map(t=>'<button class="'+(t===h?'on':'')+'" data-h="'+t+'">'+t+' ms</button>').join('');
+ for(let b of $('horizons').children)b.onclick=()=>{h=+b.dataset.h;update()};
+ const a=pooled(d.selected,h),b=pooled('ar',h);
+ $('main').innerText=f(a)+' mm';$('base').innerText=f(b)+' mm';$('diff').innerText='입력 사용 시 오차 '+((1-a/b)*100).toFixed(1)+'% 감소';
+ $('err').innerHTML=horizons.map(t=>'<tr class="'+(t===h?'pick':'')+'"><td>'+t+' ms</td>'+['phase','ar','global_arx',d.selected].map(m=>'<td>'+f(pooled(m,t))+'</td>').join('')+'</tr>').join('');
+ const heights=[0,6,7,8,9,10,11],v=heights.map(c=>pooled(d.selected,h,d.transfer.filter(r=>+r.cm===c)));
+ $('step').innerText=f(v[5])+' mm';
+ $('domain').innerHTML=line(8,125,467,125)+v.map((a,i)=>{const x=35+i*67,y=125-100*a/Math.max(...v);return '<rect x="'+(x-18)+'" y="'+y+'" width="36" height="'+(125-y)+'" rx="3" fill="'+(!i?colors[0]:i===5?'#b35b23':'#e6a777')+'"/>'+text(x,y-6,f(a))+text(x,148,i?heights[i]+' cm':'평지')}).join('');
+ chart()
+}
+trial.onchange=ch.onchange=$('range').oninput=chart;update();
+</script></html>

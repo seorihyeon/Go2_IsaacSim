@@ -1,0 +1,74 @@
+{
+  "status": "complete",
+  "trials": 35,
+  "model_gate": true,
+  "stable_near_resolution": false,
+  "all_source_snapshots_and_image_verified": true,
+  "all_native_ack_physics_audits": true,
+  "parents_full_manifest_preserved": [
+    {
+      "parent": "navigation_proposal_prior_v11",
+      "files": 5667,
+      "bytes": 6299916336,
+      "changed": []
+    },
+    {
+      "parent": "navigation_reverse_response_diagnosis_v12",
+      "files": 156,
+      "bytes": 68368578,
+      "changed": []
+    }
+  ],
+  "local_report_links": 88,
+  "missing_links": [],
+  "figures_visually_inspected": [
+    "final_error.png",
+    "near_progress.png",
+    "command_body.png"
+  ],
+  "limitations": [
+    "Optimizer seeds only;fixed physical plant",
+    "Best changes output selection and skips SG",
+    "Final25 last point,not stopping interval guarantee",
+    "Compute excludes gzip writes;not real-time validation",
+    "Anchors not all empirically demonstrated;model guard is approximate"
+  ],
+  "totals": {
+    "optimizer_frames": 2552,
+    "physics_samples": 89310,
+    "footprint_overlap_physics_samples": 0,
+    "envelope_violation_physics_samples": 14,
+    "fallen_physics_samples": 0,
+    "normal_rate_violation_samples": 0,
+    "physical_amplitude_violation_samples": 0,
+    "emergency_or_terminal_rate_exceptions": 35
+  },
+  "by_mode": {
+    "original": {
+      "n": 7,
+      "operational_success": 2,
+      "final25": 0
+    },
+    "prior": {
+      "n": 7,
+      "operational_success": 1,
+      "final25": 0
+    },
+    "refit": {
+      "n": 7,
+      "operational_success": 6,
+      "final25": 6
+    },
+    "structured": {
+      "n": 7,
+      "operational_success": 7,
+      "final25": 7
+    },
+    "best": {
+      "n": 7,
+      "operational_success": 7,
+      "final25": 6
+    }
+  },
+  "final_independent_review": "accepted_no_remaining_blocker"
+}

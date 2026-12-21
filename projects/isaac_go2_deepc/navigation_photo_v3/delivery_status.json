@@ -1,0 +1,11 @@
+{
+  "experiment_complete": true,
+  "native_final_trials": 6,
+  "raw_audit": "results/release_audit.json",
+  "local_figures_visually_inspected": true,
+  "relative_report_links_verified": 62,
+  "browser_html_preview_verified": false,
+  "browser_preview_blocker": "Browser URL policy denied file: protocol; no workaround attempted",
+  "canonical_project": "D:\\IsaacSim\\projects\\isaac_go2_deepc\\navigation_photo_v3",
+  "review_copy_scope": "read-only local report/data copy; execute D canonical sources"
+}

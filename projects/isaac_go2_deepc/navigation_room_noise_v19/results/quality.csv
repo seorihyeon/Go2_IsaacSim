@@ -1,0 +1,8 @@
+﻿name,controller_params_match,first_bank_match,source_match,optimizer_frames,candidate_max_difference,zero_step_exceptions
+room9871_piece_refit_room_baseline,True,True,True,512,2.9802322387695312e-08,"{""fresh:1"": 1}"
+room9871_piece_refit_room_pulled_chairs,True,True,True,544,2.9802322387695312e-08,"{""fresh:1"": 1}"
+room9871_piece_refit_room_blocked_main,True,True,True,555,2.9802322387695312e-08,"{""fresh:1"": 1}"
+room9872_piece_refit_room_baseline,True,True,True,514,2.9802322387695312e-08,"{""fresh:1"": 1}"
+room9872_piece_refit_room_pulled_chairs,True,True,True,266,2.9802322387695312e-08,"{""fresh:4"": 4, ""forced_stopping_tail"": 1}"
+room9872_piece_refit_room_blocked_main,True,True,True,560,2.9802322387695312e-08,"{""fresh:4"": 2, ""fresh:1"": 1}"
+hold9873_piece_refit_room_baseline,True,True,True,574,2.9802322387695312e-08,"{""fresh:5"": 2, ""fresh:4"": 1, ""fresh:1"": 1}"

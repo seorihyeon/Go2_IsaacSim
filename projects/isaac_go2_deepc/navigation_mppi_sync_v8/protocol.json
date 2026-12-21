@@ -1,0 +1,273 @@
+{
+  "date": "2026-12-11",
+  "development_seed": 8030,
+  "held_out_seeds": [
+    8141,
+    8142,
+    8143
+  ],
+  "trials": [
+    {
+      "label": "eval8141",
+      "seed": 8141,
+      "mission": "reverse_near",
+      "mode": "original",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8141",
+      "seed": 8141,
+      "mission": "reverse_near",
+      "mode": "mean",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8141",
+      "seed": 8141,
+      "mission": "reverse_near",
+      "mode": "best",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8141",
+      "seed": 8141,
+      "mission": "reverse_goal",
+      "mode": "original",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8141",
+      "seed": 8141,
+      "mission": "reverse_goal",
+      "mode": "mean",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8141",
+      "seed": 8141,
+      "mission": "reverse_goal",
+      "mode": "best",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8142",
+      "seed": 8142,
+      "mission": "reverse_near",
+      "mode": "original",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8142",
+      "seed": 8142,
+      "mission": "reverse_near",
+      "mode": "mean",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8142",
+      "seed": 8142,
+      "mission": "reverse_near",
+      "mode": "best",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8142",
+      "seed": 8142,
+      "mission": "reverse_goal",
+      "mode": "original",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8142",
+      "seed": 8142,
+      "mission": "reverse_goal",
+      "mode": "mean",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8142",
+      "seed": 8142,
+      "mission": "reverse_goal",
+      "mode": "best",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8143",
+      "seed": 8143,
+      "mission": "reverse_near",
+      "mode": "original",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8143",
+      "seed": 8143,
+      "mission": "reverse_near",
+      "mode": "mean",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8143",
+      "seed": 8143,
+      "mission": "reverse_near",
+      "mode": "best",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8143",
+      "seed": 8143,
+      "mission": "reverse_goal",
+      "mode": "original",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8143",
+      "seed": 8143,
+      "mission": "reverse_goal",
+      "mode": "mean",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "eval8143",
+      "seed": 8143,
+      "mission": "reverse_goal",
+      "mode": "best",
+      "scenario": "baseline",
+      "cohort": "rear_main"
+    },
+    {
+      "label": "reg8141",
+      "seed": 8141,
+      "mission": "lateral_goal",
+      "mode": "original",
+      "scenario": "baseline",
+      "cohort": "lateral_regression"
+    },
+    {
+      "label": "reg8141",
+      "seed": 8141,
+      "mission": "lateral_goal",
+      "mode": "mean",
+      "scenario": "baseline",
+      "cohort": "lateral_regression"
+    },
+    {
+      "label": "reg8141",
+      "seed": 8141,
+      "mission": "lateral_goal",
+      "mode": "best",
+      "scenario": "baseline",
+      "cohort": "lateral_regression"
+    }
+  ],
+  "image_id": "sha256:e791fc68146c356ea194204424f72674fc3d34902cb12ed96a1690c35b284107",
+  "frozen_source_sha256": {
+    "analyze.py": "f991ea3147b79259b5d4ba427b44828f84f68866595f511ae26c07c14f6dbb32",
+    "audit_parent.py": "ea370df842899f4e82b0ffdc6a277969df8e4f69fa4e272c5112b8b32126e2f0",
+    "batch.py": "e846474ddb34bad79653bd0d2185c9af5dd41bf378aeaec9e884be0a00458dd1",
+    "check_mutations.py": "071d7a011ccca5bfa0342c2aa37942e89d753c9b7c8f966726e8dafdc5087aa4",
+    "check_selection_core.cpp": "d341d6ee1b0ba8bcb936dbf4f0153bd16bbd6f1fa4b5d52cc5eb030c6bc19a41",
+    "check_trace_sink.cpp": "daf92bba67c5f0847e0e490da6264ec2d49a6a6074adf631e17f7ecba6ca9779",
+    "clock_math.py": "1dfaaafc1f321f621d6297c5feea16b98d01137f5e66e1351c3436192dc57d19",
+    "CMakeLists.txt": "b091e2b75c8c4db2ade7b29bc4148b8441f44646b3c1de88153d45a444d27981",
+    "configuration.py": "1c53052ab54b63c082317fe1ccf84e90164f0bcf6860ddc14778415d783d0382",
+    "contract_generated.hpp": "42de58d6775897da22687627583078353fd32c736c10185eb55a577c4f487574",
+    "control.py": "0f8957dafb5f987ee4cdfe0e6f73e4865bc44c80f7256c2f46f6e12e64494b29",
+    "controller_contract.json": "80fc60785af0370382fa49bc0a89537468acdcf91947c364117c935b08c8b214",
+    "Dockerfile": "ba06cc5fc82664ba09f35115e4a8e9ee0b4164571cc7e15ea5fc5519b5b31c8a",
+    "finalize_report.py": "3aaf22ef85beddfc132a5d9e20b6573df930a660efceb03269d9ac895a9d9517",
+    "footprint.py": "df84f6be7e43a6dcb6569ffe503d6cdc7c10c0d7bceb8745998172d06da88e5e",
+    "freeze.py": "d8cd03d274a837e912f1ba7e76a6234ec838c233e2708a7375d021b6e5f1dab3",
+    "freeze_protocol.py": "da54e3e79995b395ade8f7ccf1a4b6918ba0f2a9eab55fd4673912adc3b546ae",
+    "generate_contract.py": "72cb762c28d86e77b86d218a1662acd3c98f2c055557d43026548439c9bd8a72",
+    "geometry_profiles.json": "73b12f1d53947f4dd531309e1533cbb0e1795f65b0e34b596ba1aab14cb83812",
+    "instrument.py": "23395c88e5956d0d0cc033b19b5b6c84b7fd258fa9f54f25d221351247a5cdc2",
+    "instrument_trace.py": "1887bbe9381e288adbb134a0aa66884db5683b11b7b0b4aadd221a05b1c92327",
+    "layout.py": "dd72fa1a80d89e247e7e388efc8fad75bc41604a1c0ea6040cabfb5bb2f3d5c7",
+    "make_report.py": "be5942258286e4258b64baba063c1206e0d57af79dbd3be6a5423a21e622ddee",
+    "missions.py": "82bfe3a02f634cd24d64bace3375914d79e728348052d322cb872482fd741e5d",
+    "nav2.yaml": "9df7f4c91f41eeac6cc45ea21641fa1fb8532f091a822961f9299613659969b8",
+    "navigate.xml": "bd8abc31263a7ff7be360e2c95a88ee7d1b957e4441c070629b2e054393bce08",
+    "nav_launch.py": "0ef8938a1ea86aec1261cb95611f6ed994ff3f41b446b2baa1c3bf20a59e21de",
+    "nav_server.py": "405abc3db1bc51194ddf677a624a0ddf7d516cf36d67d6646cf025cda502176e",
+    "pipeline.py": "b41afe9e70973608227a1ffb96424e09401d632bed6f855d5ff51396ee9e7538",
+    "post_audit.py": "1c0a7e8f2a9200746e572bf40e340f4c6a13b1b4d49476038764b576c59463ae",
+    "python.cmd": "5c9f77b006d01187e0738c242b93e90ada8a352ef7fc747bc67a72de98f8f023",
+    "release_audit.py": "88511af665bb01855a61f4d7ec2c8c0e41cefb2f03e5cc574b67a46c8da1dab3",
+    "robot_envelope.py": "19452242c4b495c9820573f2641846854f30c81c21eec8e67d52d6815170a74a",
+    "runtime_geometry.py": "ed0385715542133eb23de632df201c10fbd31f3d3a47e15f087f6e33cc489b55",
+    "run_hidden.py": "61d8e8949fefea6a0b7f8ecb9b2b2a7cf1a1e306ab9bb91cbcf71feef136ed99",
+    "run_navigation.py": "8c8e7a4d370229c9d6ae3840ac7fbb96adde195cacceb6e4ca5159cac4c1ac8e",
+    "scanner.py": "1691f93273546659ba22581c2b2eb2a4db86fa320bcb9dbc23b3e27d563efa3e",
+    "selection_core.hpp": "f670bc5caaa45ea0e3ca3dbb8e788ba1986f397b210e7c49f53f7b3f956bc8b5",
+    "selection_runtime.hpp": "54a65d120c5b046fd9363a4295e8a888c94408396c272b879b4b6627d409caa0",
+    "settings.py": "60b3af2e17e22d221d8ed27b11ecf0fb5f11404c52ad9e65ee8efbcc9a210235",
+    "start_nav.sh": "a9642b2aba5bc27ffbe8d07784a509f196b46e1fe5e3c8ad829602e9ef44acc1",
+    "stopping.py": "636e861a31c8a0c79bb49a44ab12eeb450609fadd6535c78bbd10964fdf2e898",
+    "sync_gate.hpp": "a9cb6b2ff7679a331ef67577fa6dd7a67e27cc10ecbf7a7ab2b7a35b49c49fd1",
+    "trace_io.py": "ec52791a97fa93b7ca9ae4be1fbd187f238167fd9be9de23e932331edda143b3",
+    "trace_sink.hpp": "9f6b73aea7c357aa49f8f43ada55ea35c5f1e83da328f65762e3cca0880df26c",
+    "upstream_manifest.json": "d9be99972e848c42b6c3668a1d5b8dc45f7b42c23f0021a6b65ce6f88e149ce1",
+    "verify_robot_geometry.py": "c747f5647a33d802710fcae832c2b26f737bc4de51296e20ba7420b8401d3360",
+    "verify_v8.py": "8ed384c5395e753750e340f6021dcbf97731111f2dbff4e25c10155618b7302d",
+    "wire_probe.py": "109b5596a2bf80f11fbc1732e1366d0ebe4edb9d5264ed1721979b9dbd226c59",
+    "instrumented/contract_generated.hpp": "42de58d6775897da22687627583078353fd32c736c10185eb55a577c4f487574",
+    "instrumented/controller.cpp": "2ed0047d4bcb31d732a895d486b768c9d234fa50419fed59c29ac320056fbf54",
+    "instrumented/critic_manager.cpp": "5e398fa4bcc1b0f27b677eae095f2bc15333b5d5961e2bf0571dc96060a4996f",
+    "instrumented/noise_generator.cpp": "eaa3a9f4875f4b897c9a42a0099c9e3b90cda4075894d171e2664a06e6a44de8",
+    "instrumented/optimizer.cpp": "5a2473c71674a9dd327e172a6ce9930bde48bc718ff9b2ae2b2f0692301e98af",
+    "instrumented/parameters_handler.cpp": "642ddc87fdd103dd8427adf20e24800c43c7ef3477e2f1a5d6c2a2114dddfca6",
+    "instrumented/path_handler.cpp": "4beec7d363648388420eab0ca5002b550c790bd90222182ece87bd3612d621fe",
+    "instrumented/selection_core.hpp": "f670bc5caaa45ea0e3ca3dbb8e788ba1986f397b210e7c49f53f7b3f956bc8b5",
+    "instrumented/selection_runtime.hpp": "54a65d120c5b046fd9363a4295e8a888c94408396c272b879b4b6627d409caa0",
+    "instrumented/sync_gate.hpp": "a9cb6b2ff7679a331ef67577fa6dd7a67e27cc10ecbf7a7ab2b7a35b49c49fd1",
+    "instrumented/trace_sink.hpp": "9f6b73aea7c357aa49f8f43ada55ea35c5f1e83da328f65762e3cca0880df26c",
+    "instrumented/trajectory_visualizer.cpp": "67521d5dbe15f879d4082076c34bd432736848a5239ef475900839e1164ec0f3"
+  },
+  "effective_yaml_sha256": {
+    "original": "9d9ca59e495579de8c3e09db3ca9114344123c83010295c5ab07f32bfae6331a",
+    "mean": "9d9ca59e495579de8c3e09db3ca9114344123c83010295c5ab07f32bfae6331a",
+    "best": "9d9ca59e495579de8c3e09db3ca9114344123c83010295c5ab07f32bfae6331a"
+  },
+  "rules": [
+    "No coefficient tuning after held-out evaluation starts",
+    "One raw 2000-candidate bank per accepted observation; no hidden fallback retries",
+    "No valid raw candidate means zero, with explicit count",
+    "Common amplitude, executed rate and predictive padded footprint guard",
+    "Original reference includes common guard; mean versus best isolates selection on identical feasible subset, without SG",
+    "Static scene and exact simulator pose; no real robot access; publication stamp is not proof of latest scan processing",
+    "Seeds change optimizer Gaussian noise, not physics parameters; compare exact same-frame shadows separately from closed-loop trials",
+    "Emergency and terminal zero rate exceptions reported separately; no claim of hard slew safety on emergency zero"
+  ],
+  "measurement_amendment": {
+    "reason": "Thread-local trace id collided after Nav2 FollowPath worker restart; use process-wide atomic record id and exclusive file creation.",
+    "excluded_attempts": 6,
+    "excluded_index": "work/measurement_before_trace_fix/index.json",
+    "previous_protocol": "work/protocol_before_trace_fix.json",
+    "changed_existing_files": [
+      "freeze_protocol.py",
+      "trace_sink.hpp",
+      "instrumented/trace_sink.hpp"
+    ],
+    "control_math_and_constraints_unchanged": true,
+    "all_21_conditions_remeasured": true,
+    "earlier_8141_observations_seen": true,
+    "no_control_tuning_after_earlier_observations": true
+  }
+}

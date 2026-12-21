@@ -1,0 +1,4 @@
+﻿run,state,navigation_s,last_m,stall_s,longest_s,physics_frames
+render_interruption,aborted,15.8,0.356650210917962,11,11,3990
+render_interruption2,active,3.1,0.28781864129981444,1,1,1220
+complete,aborted,15.8,0.356650210917962,11,11,3990

@@ -1,0 +1,122 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<title>Go2 · 지형 기반 단일 턱 등반</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#203a41;font:14px/1.55 "Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;padding:28px 24px;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-1px}h2{font-size:18px}h3{font-size:15px}a{color:#096d62}small,.muted{color:#547177;font-size:13px}
+section{margin:18px 0;background:white;border:1px solid #dbe3df;border-radius:12px;padding:18px}
+#grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;text-align:center;align-items:center;min-width:900px;margin-top:10px;font-weight:700}
+button,select{cursor:pointer;border:1px solid #c9d8d6;background:white;padding:6px 10px;border-radius:6px;color:inherit;font:inherit;font-weight:600}
+button:hover{background:#eff8f5}button.sel,#play{background:#123e48;color:white;border-color:#123e48}
+.cell .before{font-weight:400;opacity:.77}.cell{border:none;background:#f1f5f5;padding:5px;display:flex;gap:5px;align-items:center;justify-content:center}
+.cell.pass{background:#e3f4e9}.cell.sel{background:#123e48}i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#a8b8bb;margin:0 1.5px;vertical-align:middle}
+.ok{background:#00ac80}.tip{background:#ed724e}.other{background:#bb8e27}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+article{background:#f6f8f7;border:1px solid #dde5e2;border-radius:8px;overflow:hidden;min-width:0}
+.pad{padding:9px 12px}.pad b{font-size:15px}canvas{width:100%;display:block}
+#time{font:600 14px monospace}input{flex:1;min-width:130px;accent-color:#007f75}
+#distance{display:flex;gap:4px;flex-wrap:wrap}.metric{border-top:1px solid #dde5e2;padding:8px 10px;font-size:13px;display:flex;justify-content:space-between;gap:6px}
+.metric b{display:block}strong{color:#057a69}p{margin-top:6px}
+@media(max-width:780px){main{padding:12px}section{padding:12px}#pair{grid-template-columns:1fr}.cell{gap:5px}h1{font-size:22px}}
+#decision{margin-top:12px;background:#ecf5f3;padding:8px;border-radius:5px;font-size:13px}#events{margin-top:6px;justify-content:flex-start;gap:4px}#events button{font-size:12px;padding:5px 8px}
+</style>
+<main><header><div><small>ISAAC SIM 6.2　/　GO2　/　34</small><h1>ViTAL과 Focchi 방식의 단일 턱 등반</h1></div>
+<div class="muted">0.50 m/s　·　발 들기 12 cm　·　ARX-MPC 50 Hz</div></header>
+<section><div class="row"><h2>턱 높이와 뒷발 전방 추가량별 직진 통과 횟수</h2><div class="muted">출발 92 → 108 cm　<i class="ok"></i> 통과　<i></i> 막힘　<i class="tip"></i> 전도　<i class="other"></i> 기타</div></div>
+<div style="overflow:auto"><div id="grid"></div></div><p class="muted">숫자는 기존 v33 → 이식 v34 순으로 통과 횟수를 나타냅니다. 색 점은 이식 제어기의 거리별 결과입니다. 원하는 칸을 누르고 출발 거리를 선택하세요. 재시험과 16 cm 추가 시험은 표에서 제외했습니다.</p></section>
+<section><div class="row"><h2 id="choice"></h2><div id="distance"></div></div>
+<div class="row" style="margin-top:10px"><div><button id="example">11 cm · 전 조건 통과</button> <button id="limit">15 cm · 한계 주행</button></div><button id="compare">같은 조건 재시험 비교</button></div>
+<div id="pair"></div>
+<div class="row"><button id="play">재생</button><button id="back" aria-label="이전 프레임">−</button><button id="next" aria-label="다음 프레임">+</button><input type="range" min="0" id="slider" aria-label="재생 시간"><span id="time"></span><select id="rate" aria-label="재생 배속"><option value=".25">0.25배</option><option value=".5" selected>0.5배</option><option value="1">1배</option></select></div>
+<div id="decision"></div><div id="events" class="row"></div><div id="detail"></div><p class="muted">버튼은 모서리 부근의 스윙 시작 시점입니다. 후보가 0개면 모서리와의 간격만 만족하는 대체 착지를 사용합니다. 버튼을 누르면 해당 스윙이 시작되고 80 ms 뒤에 가장 가까운 프레임으로 이동합니다.</p><p class="muted">점선은 모서리, 곡선은 최근 0.4초의 뒷발 중심 궤적입니다. 진한 다리는 왼쪽, 옅은 다리는 오른쪽입니다. 노란 발은 수직 법선력 5 N 이상입니다.</p>
+<p class="muted">시뮬레이션에서 기록한 링크를 옆에서 투영한 25 Hz 재생입니다. 전방 추가량은 v34의 착지점 탐색 중심에 적용되는 값입니다. 최종 목표는 모서리와 다리 간섭, 발 궤적과 가동 범위에 따라 달라집니다. 판정에는 원본 200 Hz 기록을 사용했습니다.</p>
+</section><div class="row"><span>세계 좌표 기준으로 모서리 x = 0 cm · 발 반경 2.2 cm</span><span><a href="README.md">실험 설명</a>　<a href="extension_summary.csv">16 cm</a>　<a href="swings.csv">스윙 기록</a>　<a href="trials.csv">시행 기록</a>　<a href="summary.csv">집계</a>　<a href="repeat.csv">재시험</a></span></div></main>
+<script>
+const db=@DATA@;
+const $=id=>document.getElementById(id), get=(h,a,d)=>db.cases[[h,a,d].join('-')];
+const color=r=>r.ok?'ok':r.status==='tip'?'tip':r.status==='blocked'?'':'other';
+const label=r=>r.ok?'통과':({tip:'전도',blocked:'막힘',unstable:'불안정',lateral:'이탈',pass:'직진 실패'})[r.status];
+const marks=r=>'<i class="'+color(r)+'"></i>';
+let H=11,A=0,D=100,pair=[],frame=0,anim=0;
+$('grid').innerHTML='<small>턱 높이</small>'+db.shifts.map(a=>'<span>'+(a?'+'+a:'0')+' cm</span>').join('')+db.heights.map(h=>'<span>'+h+' cm</span>'+db.shifts.map(a=>{
+ const rows=db.dist.map(d=>get(h,a,d)), n=rows.filter(x=>x.ok).length;
+ return '<button data-h="'+h+'" data-a="'+a+'" class="cell '+(n?'pass':'')+'" title="'+h+' cm 턱, 전방 '+a+' cm">'+'<span class="before">'+rows.filter(x=>x.fixed.ok).length+' →</span><b>'+n+'</b><span>'+rows.map(marks).join('')+'</span></button>'
+}).join('')).join('');
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.h,+b.dataset.a,D)};
+$('distance').onclick=e=>{const b=e.target.closest('button');if(b)choose(H,A,+b.dataset.d)};
+$('limit').onclick=()=>{choose(15,1,108);seek(83)};
+$('example').onclick=()=>{choose(11,0,100);seek(82)};
+function choose(h,a,d,repeat=false){
+ pause();H=h;A=a;D=d;
+ document.querySelectorAll('.cell').forEach(b=>b.classList.toggle('sel',+b.dataset.h===h&&+b.dataset.a===a));
+ $('distance').innerHTML=db.dist.map(x=>'<button class="'+(x===d?'sel':'')+'" data-d="'+x+'">'+marks(get(h,a,x))+' '+x+' cm</button>').join('');
+ $('choice').textContent=h+' cm 턱 · '+d+' cm 출발';
+ const rec=get(h,a,d);
+ $('compare').hidden=!rec.repeat;
+ $('compare').textContent=repeat?'기존 방식과 비교':'같은 조건 재시험 비교';
+ $('compare').onclick=()=>choose(h,a,d,!repeat);
+ const titles=repeat?['v34 본시험','v34 재시험']:['v33 기존','v34 이식'];
+ pair=(repeat?[rec,rec.repeat]:[rec.fixed,rec]).map(r=>{return {...r,v:new Int16Array(Uint8Array.from(atob(r.frames),c=>c.charCodeAt(0)).buffer)}});
+ $('pair').innerHTML=pair.map((r,i)=>'<article><div class="row pad"><h3>'+(titles[i]+' +'+a+' cm')+'</h3><span>'+marks(r)+' <b class="verdict">'+label(r)+'</b> · 최대 '+r.tilt.toFixed(1)+'°</span></div><canvas id="c'+i+'" width="1000" height="420"></canvas><div class="metric" id="m'+i+'"></div></article>').join('');
+ $('events').innerHTML=pair[1].events.map((e,j)=>'<button data-j="'+j+'">'+e.t.toFixed(2)+' s · '+e.leg+(e.n===0?' · 대체 착지':'')+'</button>').join('');
+ $('slider').max=Math.max(...pair.map(r=>r.v.length/46-1));seek(75)
+}
+$('events').onclick=e=>{const b=e.target.closest('button');if(b){pause();seek(Math.round((pair[1].events[+b.dataset.j].t+.08)*25))}};
+function drawDetail(e){
+ const div=$('detail');if(!e){div.innerHTML='';return}
+ const v=e.graphs.flat().map(p=>p[1]);
+ const max=Math.max(18,Math.ceil(Math.max(...v)+1)), min=Math.min(0,Math.floor(Math.min(...v)));
+ const X=i=>40+30*i,Y=z=>142-118*(z-min)/(max-min);
+ let svg='<svg viewBox="0 0 1000 176" style="width:100%;display:block"><g font-size="13" fill="#526a73">';
+ for(const z of [min,H,max])svg+='<path d="M40 '+Y(z)+' H945" stroke="'+(z===H?'#d87247':'#d6e1df')+'" stroke-dasharray="5 4"/><text x="6" y="'+(Y(z)+5)+'">'+z+'</text>';
+ for(let i=0;i<=30;i+=5)svg+='<text x="'+X(i)+'" y="164" text-anchor="middle">'+(i*5)+'</text>';
+ const colors=['#375774','#00836e'];
+ e.graphs.forEach((pts,j)=>{
+   if(!pts.length)return;
+   const c=colors[j];svg+='<polyline stroke="'+c+'" fill="none" stroke-width="3" points="'+pts.map((p,i)=>X(i)+','+Y(p[1])).join(' ')+'"/>';
+   if(pts[0][0]>=-2.2)return;
+   let k=pts.findIndex((p,i)=>i>0&&p[0]>=-2.2&&p[0]>pts[i-1][0]);
+   if(k<1)return;
+   let a=pts[k-1],b=pts[k],t=Math.max(0,(-2.2-a[0])/(b[0]-a[0])),x=X(k-1+t),y=Y(a[1]+t*(b[1]-a[1]));
+   svg+='<circle stroke="'+c+'" stroke-width="3" fill="white" cx="'+x+'" cy="'+y+'" r="'+(j?3:6)+'"/>'
+ });
+ div.innerHTML='<p><b>발바닥 높이 (cm)</b>　<span style="color:#375774">● 왼쪽 주행</span>　<strong>● 오른쪽 주행</strong>　<span style="color:#be5029">-- 턱 높이</span></p>'+svg+'<text x="947" y="164">ms</text></g></svg><small>가로축은 오른쪽 주행의 스윙 시작부터 경과한 시간입니다. 두 주행에서 같은 발을 같은 시각에 비교합니다. 원은 발 앞쪽이 모서리 수직면에 처음 도달한 지점입니다.</small>'
+}
+function seek(t){
+ frame=Math.max(0,Math.min(+$('slider').max,t));$('slider').value=frame;$('time').textContent=(frame/25).toFixed(2)+' s';
+ const events=pair[1].events, current=events.findLastIndex(e=>e.t<=frame/25+.00001), e=events[current];
+ $('decision').textContent=e?'오른쪽 주행　'+e.t.toFixed(2)+'초 '+e.leg+'　·　후보 '+e.n+'/17　·　목표 x '+e.x.toFixed(1)+' cm　·　정점 위치 k/N '+e.a.toFixed(2)+'　·　모서리 도달 시 발바닥 여유 '+(e.gap===null?'도달 미확인':e.gap.toFixed(2)+' cm'):(events.length?'첫 접근 스윙 전':'모서리 근처 스윙 없음');
+ drawDetail(e);
+ document.querySelectorAll('#events button').forEach((b,j)=>b.classList.toggle('sel',j===current));
+ pair.forEach((r,i)=>{
+ const k=Math.min(frame,r.v.length/46-1),f=r.v.subarray(46*k,46*k+46),ctx=$('c'+i).getContext('2d');
+ ctx.setTransform(2,0,0,2,0,0);
+ const focus=Math.abs(f[34])<490?0:f[34]-Math.sign(f[34])*490;
+ const X=x=>250+(x-focus)*.28,Z=z=>194-z*.28,edge=X(0),top=Z(H*10);
+ ctx.fillStyle='#f8faf9';ctx.fillRect(0,0,500,210);ctx.fillStyle='#dce7e6';ctx.fillRect(0,194,500,18);ctx.fillStyle='#c9dcdb';ctx.fillRect(edge,top,1500,210-top);
+ function line(x,y,u,v,w,col){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke()}
+ ctx.setLineDash([3,5]);line(edge,28,edge,top,1,'#679995');ctx.setLineDash([]);
+ for(let x=-2000;x<=2000;x+=100){let z=x<0?194:top;line(X(x),z,X(x),z+6,1,'#97aead')}
+ const xy=(j,s=f)=>[X(s[2*j]),Z(s[2*j+1])],link=(a,b,w,c)=>line(...xy(a),...xy(b),w,c);
+ for(let j of [14,15])for(let n=Math.max(1,k-9);n<=k;n++)line(...xy(j,r.v.subarray((n-1)*46)),...xy(j,r.v.subarray(n*46)),2,j===14?'#ef8a40':'#449cd4');
+ for(let j of [1,3,0,2]){
+  let c=j%2?'#9eb9c4':i?'#08786c':'#365570';
+  if(j===0){link(0,2,24,c);link(17,16,17,c)}
+  link(j,j+4,8,c);link(j+4,j+8,7,c);link(j+8,j+12,5,c);
+  ctx.beginPath();ctx.arc(...xy(12+j),6,0,2*Math.PI);ctx.fillStyle=f[38+j]>=5?'#ffbb42':'white';ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=2;ctx.stroke()
+ }
+ ctx.font='12px Malgun Gothic';ctx.fillStyle='#264651';ctx.fillText(('몸통 x  '+(f[34]/10).toFixed(1)+' cm')+(frame>k?' · 기록 끝':''),12,18);
+ ctx.textAlign='right';ctx.fillText('몸통 z  '+(f[35]/10).toFixed(1)+' cm',487,18);ctx.textAlign='left';
+ const vals=[(f[44]/10).toFixed(1)+'°',(f[28]/10).toFixed(1)+' / '+(f[30]/10).toFixed(1)+' cm',f[42]+' / '+f[43]+' N'];
+ $('m'+i).innerHTML=['기울기','뒷발 중심 x (좌 / 우)','턱 법선력 |Fx| (좌 / 우)'].map((v,j)=>'<div>'+v+'<b>'+vals[j]+'</b></div>').join('')
+ })
+}
+function pause(){cancelAnimationFrame(anim);anim=0;$('play').textContent='재생'}
+$('play').onclick=()=>{if(anim)return pause();if(frame>=+$('slider').max)seek(0);let start=performance.now(),rem=0;$('play').textContent='일시 정지';
+ function tick(now){rem+=(now-start)*+$('rate').value;start=now;if(rem>=40){seek(frame+Math.floor(rem/40));rem%=40}if(frame>=+$('slider').max)pause();else anim=requestAnimationFrame(tick)}
+ anim=requestAnimationFrame(tick)};
+$('slider').oninput=()=>{pause();seek(+$('slider').value)};
+$('back').onclick=()=>{pause();seek(frame-1)};$('next').onclick=()=>{pause();seek(frame+1)};
+choose(H,A,D);seek(82)
+</script></html>

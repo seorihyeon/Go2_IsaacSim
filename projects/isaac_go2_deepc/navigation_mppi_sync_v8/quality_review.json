@@ -1,0 +1,229 @@
+{
+  "status": "passed",
+  "trials": 21,
+  "optimizer_frames": 3899,
+  "frozen_files": 61,
+  "local_report_links": 89,
+  "normal_applied_rate_violations": 0,
+  "duplicate_optimizer_frames": 0,
+  "runtime_image_id": "sha256:e791fc68146c356ea194204424f72674fc3d34902cb12ed96a1690c35b284107",
+  "post_audit": {
+    "reason": "Independent reviewer found that last issued command may be unexecuted on a physical guard break; audit actual applied sequence through forced zero tail.",
+    "runtime_unchanged": true,
+    "protocol_sha256": "c5ecbf945bdea71b46dac2336fb7201543e05c02020d0e74e51e0453b1668853",
+    "script_sha256": "1c0a7e8f2a9200746e572bf40e340f4c6a13b1b4d49476038764b576c59463ae",
+    "hand_check": "FORCED_TAIL_AND_UNEXECUTED_LAST_COMMAND_HAND_CHECK_PASS",
+    "trials": [
+      {
+        "directory": "eval8141_original_reverse_near_baseline",
+        "issued_rate_violations": 1,
+        "actual_rate_violations": 1,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8141_mean_reverse_near_baseline",
+        "issued_rate_violations": 1,
+        "actual_rate_violations": 1,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8141_best_reverse_near_baseline",
+        "issued_rate_violations": 3,
+        "actual_rate_violations": 3,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8141_original_reverse_goal_baseline",
+        "issued_rate_violations": 1,
+        "actual_rate_violations": 1,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8141_mean_reverse_goal_baseline",
+        "issued_rate_violations": 8,
+        "actual_rate_violations": 8,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8141_best_reverse_goal_baseline",
+        "issued_rate_violations": 5,
+        "actual_rate_violations": 5,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8142_original_reverse_near_baseline",
+        "issued_rate_violations": 1,
+        "actual_rate_violations": 1,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8142_mean_reverse_near_baseline",
+        "issued_rate_violations": 1,
+        "actual_rate_violations": 1,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8142_best_reverse_near_baseline",
+        "issued_rate_violations": 1,
+        "actual_rate_violations": 1,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8142_original_reverse_goal_baseline",
+        "issued_rate_violations": 1,
+        "actual_rate_violations": 1,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8142_mean_reverse_goal_baseline",
+        "issued_rate_violations": 7,
+        "actual_rate_violations": 7,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8142_best_reverse_goal_baseline",
+        "issued_rate_violations": 6,
+        "actual_rate_violations": 6,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8143_original_reverse_near_baseline",
+        "issued_rate_violations": 1,
+        "actual_rate_violations": 1,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8143_mean_reverse_near_baseline",
+        "issued_rate_violations": 2,
+        "actual_rate_violations": 2,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8143_best_reverse_near_baseline",
+        "issued_rate_violations": 4,
+        "actual_rate_violations": 4,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8143_original_reverse_goal_baseline",
+        "issued_rate_violations": 1,
+        "actual_rate_violations": 1,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8143_mean_reverse_goal_baseline",
+        "issued_rate_violations": 8,
+        "actual_rate_violations": 8,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "eval8143_best_reverse_goal_baseline",
+        "issued_rate_violations": 2,
+        "actual_rate_violations": 2,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "reg8141_original_lateral_goal_baseline",
+        "issued_rate_violations": 1,
+        "actual_rate_violations": 1,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "directory": "reg8141_mean_lateral_goal_baseline",
+        "issued_rate_violations": 4,
+        "actual_rate_violations": 5,
+        "last_issued_command": [
+          -0.019605564,
+          0.085209295,
+          -0.17603573
+        ]
+      },
+      {
+        "directory": "reg8141_best_lateral_goal_baseline",
+        "issued_rate_violations": 7,
+        "actual_rate_violations": 7,
+        "last_issued_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+}

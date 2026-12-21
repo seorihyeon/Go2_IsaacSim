@@ -1,0 +1,49 @@
+{
+  "checked_date": "2026-12-10",
+  "sources": [
+    {
+      "title": "NVIDIA Robot Policy Examples",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/robot_simulation/ext_isaacsim_robot_policy_example.html"
+    },
+    {
+      "title": "Nav2 Jazzy Navfn",
+      "url": "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/planners_plugins/configuring_navfn/"
+    },
+    {
+      "title": "Nav2 Jazzy RPP",
+      "url": "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/controller_plugins/configuring_regulated_pp/"
+    },
+    {
+      "title": "Nav2 Jazzy tuning guide",
+      "url": "https://docs.nav2.org/jazzy/configuration_and_development/tuning_guide/"
+    },
+    {
+      "title": "Installed version SimpleGoalChecker source",
+      "url": "https://raw.githubusercontent.com/ros-navigation/navigation2/1.3.14/nav2_controller/plugins/simple_goal_checker.cpp"
+    },
+    {
+      "title": "Installed version RPP source",
+      "url": "https://raw.githubusercontent.com/ros-navigation/navigation2/1.3.14/nav2_regulated_pure_pursuit_controller/src/regulated_pure_pursuit_controller.cpp"
+    }
+  ],
+  "local_api_contracts": [
+    {
+      "path": "C:\\isaacsim-6.2.0\\exts\\isaacsim.robot.policy.examples\\docs\\Overview.md",
+      "sha256": "eb2e521f0fe4da2cc5d3980c5c3f6ba0df274aa75f81cdf9a41da59293fabd6f"
+    },
+    {
+      "path": "C:\\isaacsim-6.2.0\\exts\\isaacsim.robot.policy.examples\\isaacsim\\robot\\policy\\examples\\bundled\\go2.py",
+      "sha256": "2fea2b55a4ebfb4801309a52836434cdd8f115d0a08cd8c67403fc27f50565a3"
+    },
+    {
+      "path": "C:\\isaacsim-6.2.0\\standalone_examples\\api\\isaacsim.robot.policy.examples\\go2_standalone.py",
+      "sha256": "c6514bc8ca7ecedf625d37b18f61d58429e294a71625d3ef0e00f5e1785264f9"
+    },
+    {
+      "path": "C:\\isaacsim-6.2.0\\exts\\isaacsim.core.rendering_manager\\isaacsim\\core\\rendering_manager\\impl\\viewport_manager.py",
+      "sha256": "46e6542e8e0a988af9b6ff59adae9a8ece3121e6fc4932fd2410c2a11b78480b"
+    }
+  ],
+  "bt_ports": "Installed 1.3.14 headers support error_code_id but not error_msg on ComputePathToPose and FollowPath",
+  "api_rule": "Match installed source/contracts rather than blindly copy rolling docs"
+}

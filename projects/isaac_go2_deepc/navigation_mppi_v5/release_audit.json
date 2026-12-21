@@ -1,0 +1,11 @@
+{
+  "verified": true,
+  "trials": 16,
+  "additional_autonomous_probes": 2,
+  "native_trials_including_development": 22,
+  "unique_trial_directories": 16,
+  "checked_local_report_links": 61,
+  "parent_sources_unchanged": 19,
+  "all_source_freezes_matched": true,
+  "all_live_mppi_models_omni": true
+}

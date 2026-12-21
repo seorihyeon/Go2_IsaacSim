@@ -1,0 +1,86 @@
+{
+  "selected": "periodic_arx",
+  "settings": {
+    "ar": {
+      "kind": "ar",
+      "order": 4,
+      "alpha": 0.0003,
+      "radius": 0.452226861431524,
+      "dev_rmse": 0.4618073149360618
+    },
+    "global_arx": {
+      "kind": "global_arx",
+      "order": 4,
+      "alpha": 0.0003,
+      "radius": 0.3443428752461463,
+      "dev_rmse": 0.5881334777950942
+    },
+    "periodic_arx": {
+      "kind": "periodic_arx",
+      "order": 4,
+      "alpha": 0.0003,
+      "radius": 0.5883373686765964,
+      "dev_rmse": 0.24430893779455173
+    }
+  },
+  "fit": [
+    "fit0",
+    "fit1",
+    "fit2",
+    "fit3",
+    "fit4",
+    "fit5",
+    "fit6",
+    "fit7"
+  ],
+  "dev": [
+    "dev0",
+    "dev1"
+  ],
+  "period": 20,
+  "dt_s": 0.02,
+  "u": [
+    "delta_FL_x_mm",
+    "delta_FL_y_mm",
+    "delta_FL_z_mm",
+    "delta_FR_x_mm",
+    "delta_FR_y_mm",
+    "delta_FR_z_mm",
+    "delta_RL_x_mm",
+    "delta_RL_y_mm",
+    "delta_RL_z_mm",
+    "delta_RR_x_mm",
+    "delta_RR_y_mm",
+    "delta_RR_z_mm"
+  ],
+  "y": [
+    "FL_x_mm",
+    "FL_y_mm",
+    "FL_z_mm",
+    "FR_x_mm",
+    "FR_y_mm",
+    "FR_z_mm",
+    "RL_x_mm",
+    "RL_y_mm",
+    "RL_z_mm",
+    "RR_x_mm",
+    "RR_y_mm",
+    "RR_z_mm",
+    "roll_deg",
+    "pitch_deg",
+    "z_mm",
+    "vx_mps"
+  ],
+  "legs": [
+    "FL",
+    "FR",
+    "RL",
+    "RR"
+  ],
+  "horizons_ms": [
+    20,
+    60,
+    100,
+    200
+  ]
+}

@@ -1,0 +1,129 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go2 · 5단 계단 등반</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f6;color:#183847;font:14px/1.5 "Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:22px}
+h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-1px}h2{font-size:18px}
+small,.note{color:#526d79;font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+section{background:white;border:1px solid #dce4e5;border-radius:12px;margin-top:16px;padding:17px}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #ccd9dd;padding:4px 10px;border-radius:6px;cursor:pointer}
+button:hover{outline:1px solid #52798d}button.sel,#play{background:#183847;color:white}
+#play{min-width:83px}#slider{flex:1;min-width:100px;accent-color:#007968}#time{min-width:52px;font-family:monospace}
+#viewer{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px;align-items:center;margin:12px 0}
+aside{background:#f4f7f9;padding:13px;border-radius:8px}
+canvas{width:100%;display:block;border-radius:8px}
+#grid{display:grid;grid-template-columns:65px repeat(7,minmax(83px,1fr)) 74px 92px;min-width:862px;gap:4px;text-align:center;align-items:center;font-size:13px;margin-top:12px}
+.cell{background:#f0f4f5;padding:3px 0;border:none;font-weight:bold}
+.cell.good{background:#d3efe7}.cell.mixed{background:#e6f4f0}.cell.sel{background:#183847}
+i{display:inline-block;width:7px;height:7px;margin:0 1.6px;border-radius:50%;background:#97acb7;vertical-align:middle}
+.pass{background:#00a17a}.tip{background:#e87043}.blocked{background:#bc8b23}
+#facts{margin-top:9px}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:right}
+th:first-child,td:first-child{text-align:left}th,td{padding:5px 0;border-bottom:1px solid #dce4e5}
+#dist{display:flex;gap:4px;flex-wrap:wrap}#dist button{padding:4px 7px;font-size:13px}
+strong{color:#00755f}#key{font-weight:600}
+@media(max-width:790px){#viewer{grid-template-columns:1fr}main,section{padding:10px}h1{font-size:22px}}
+</style>
+<main>
+<header class="row"><div><h1>Go2의 5단 계단 등반</h1><p class="note">Isaac Sim 6.2 · 디딤판 28 cm · 목표 속도 0.50 m/s · 발 들기 상한 12 cm</p></div>
+<div id="key"></div></header>
+<section>
+<div class="row"><h2 id="choice"></h2><div class="row"><select id="run" aria-label="실험 회차"><option value="main">본시험</option><option value="repeat">재시험</option></select><div id="dist"></div></div></div>
+<div id="viewer">
+<canvas id="scene" width="1560" height="604" aria-label="실제 관절 위치로 재구성한 계단 등반 측면도"></canvas>
+<aside>
+<div class="row"><b id="result"></b><small id="mode"></small></div>
+<table><thead><tr><th>발</th><th>최고 단</th><th>수직력</th></tr></thead><tbody id="feet"></tbody></table>
+<div id="facts"></div>
+</aside></div>
+<div class="row"><button id="play">재생</button><button id="back" aria-label="이전 프레임">◀</button><button id="next" aria-label="다음 프레임">▶</button><span id="time"></span>
+<input type="range" min="0" id="slider" aria-label="전진 시작부터 경과 시간">
+<select id="speed" aria-label="재생 속도"><option value=".25">0.25배</option><option value=".5" selected>0.5배</option><option value="1">1배</option></select></div>
+<p class="note" style="margin-top:10px">측면 투영 · 진한 선은 왼쪽 다리, 옅은 선은 오른쪽 다리입니다. 발에 수직력 5 N 이상이 걸리면 노란색으로 표시합니다. 최고 단은 20 ms 연속 지지가 확인된 가장 높은 단입니다. 궤적은 25 Hz로 표시하고 판정은 200 Hz로 계산했습니다.</p>
+</section>
+<section>
+<div class="row"><h2>단높이와 뒷발 전방 추가량별 완주 횟수</h2><span class="note"><i class="pass"></i> 완주　<i class="tip"></i> 전도　<i class="blocked"></i> 미통과　<i></i> 기타</span></div>
+<p class="note">열은 조건부로 적용하는 뒷발 추가량입니다. 각 칸의 점은 왼쪽부터 출발 거리 92, 96, 100, 104, 108 cm입니다. 칸을 누르면 해당 주행을 볼 수 있습니다.</p>
+<div style="overflow-x:auto"><div id="grid"></div></div>
+<p class="note" style="margin-top:12px">재시험 열은 같은 조건의 별도 실행입니다. 5단 통과 후 네 발이 모두 마지막 모서리를 넘고, 정지 자세와 직진성 기준을 만족해야 완주로 판정합니다.</p>
+</section>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id), distances=[92,96,100,104,108], shifts=[0,1,2,3,4,5,6];
+const heights=[...new Set(Object.keys(data.main).map(k=>+k.split('-')[0]))].sort((a,b)=>a-b);
+let H=heights[0],A=0,D=100,run='main',frames,r,k=0,playing=false,last=0;
+const id=(h,a,d)=>[h,a,d].join('-'), group=(h,a,run)=>distances.map(d=>data[run][id(h,a,d)]);
+const dots=t=>t.ok?'pass':t.status==='pass'?'other':t.status;
+const dot=t=>'<i class="'+dots(t)+'"></i>',count=ts=>ts.filter(t=>t.ok).length;
+const rows=heights.map(h=>{
+ const cells=shifts.map(a=>{
+   const ts=group(h,a,'main'),n=count(ts);
+   return '<button class="cell '+(n===5?'good':n?'mixed':'')+'" data-h="'+h+'" data-a="'+a+'" aria-label="'+h+' cm 계단, 추가 '+a+' cm, '+n+'회 완주">'+n+'　'+ts.map(dot).join('')+'</button>';
+ });
+ const total=shifts.flatMap(a=>group(h,a,'main')),rep=shifts.flatMap(a=>group(h,a,'repeat')).filter(Boolean);
+ return '<b>'+h+' cm</b>'+cells.join('')+'<b>'+count(total)+' / '+total.length+'</b><span>'+(rep.length?count(rep)+' / '+rep.length:'—')+'</span>';
+});
+$('grid').innerHTML=['단높이',...shifts.map(a=>'+'+a+' cm'),'본시험','재시험'].map(t=>'<b>'+t+'</b>').join('')+rows.join('');
+const best=heights.filter(h=>shifts.some(a=>count(group(h,a,'main')))).at(-1);
+$('key').textContent='본시험 '+Object.keys(data.main).length+'회 · 재시험 '+Object.keys(data.repeat).length+'회'+(best?' · 최고 완주 '+best+' cm':'');
+function pause(){playing=false;$('play').textContent='재생'}
+function choose(h,a,d,b='main'){
+ pause();H=h;A=a;D=d;run=data[b][id(H,A,D)]?b:'main';
+ $('run').value=run;$('run').disabled=!data.repeat[id(H,A,D)];
+ r=data[run][id(H,A,D)];
+ frames=new Int16Array(Uint8Array.from(atob(r.frames),s=>s.charCodeAt(0)).buffer);
+ $('slider').max=frames.length/46-1;
+ $('choice').textContent=H+' cm × 5단　·　뒷발 +'+A+' cm　·　'+D+' cm 출발';
+ $('result').textContent=r.ok?'완주':({tip:'전도',blocked:'미통과',unstable:'정지 불안정',lateral:'경로 이탈'}[r.status]||'직진 기준 미달');
+ $('result').style.color=r.ok?'#00755f':'#ad401b';
+ $('dist').innerHTML=distances.map((d,i)=>'<button class="'+(d===D?'sel':'')+'" data-d="'+d+'">'+dot(group(H,A,run)[i])+' '+d+'</button>').join('');
+ document.querySelectorAll('.cell').forEach(t=>t.classList.toggle('sel',+t.dataset.h===H&&+t.dataset.a===A));
+ seek(Math.min(85,Math.floor(r.drive*25)));
+}
+$('grid').onclick=e=>{const t=e.target.closest('button');if(t)choose(+t.dataset.h,+t.dataset.a,D)};
+$('dist').onclick=e=>{const t=e.target.closest('button');if(t)choose(H,A,+t.dataset.d,run)};
+$('run').onchange=e=>choose(H,A,D,e.target.value);
+function seek(frame){
+ k=Math.min(+$('slider').max,Math.max(0,frame));$('slider').value=k;
+ const f=frames.subarray(46*k,46*k+46),time=f[45]*.005;
+ $('time').textContent=time.toFixed(3)+' s';$('mode').textContent=time<r.drive?'전진 중':'정지 명령 후';
+ $('feet').innerHTML=['왼쪽 앞','오른쪽 앞','왼쪽 뒤','오른쪽 뒤'].map((leg,j)=>'<tr><td>'+leg+'</td><td>'+f[40+j]+'단</td><td>'+f[36+j]+' N</td></tr>').join('');
+ $('facts').innerHTML='기울기 <b>'+(f[44]/10).toFixed(1)+'°</b>　최대 '+r.tilt.toFixed(1)+'°<br>몸통 x '+(f[34]/10).toFixed(1)+' cm · z '+(f[35]/10).toFixed(1)+' cm';
+ const ctx=$('scene').getContext('2d');ctx.setTransform(2,0,0,2,0,0);
+ const mid=Math.max(390,Math.min(700,f[34])),focus=Math.abs(f[34]-mid)>1380?f[34]-Math.sign(f[34]-mid)*1380:mid;
+ const X=x=>390+(x-focus)*.202,Z=z=>272-z*.202;
+ const line=(x,y,u,v,w,c)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke()};
+ ctx.fillStyle='#f5f8fa';ctx.fillRect(0,0,780,302);
+ ctx.font='13px Malgun Gothic';ctx.textAlign='left';ctx.fillStyle='#49677c';ctx.fillText('단높이 '+H+' cm   /   누적 '+(H*5)+' cm',14,22);
+ ctx.fillStyle='#dbe5e9';ctx.fillRect(0,272,780,30);
+ for(let j=0;j<5;j++){
+  let x=X(j*280),y=Z((j+1)*H*10);
+  ctx.fillStyle=j%2?'#c8d9de':'#d1e0e4';ctx.fillRect(x,y,Math.max(0,780-x),302-y);
+  line(x,y,x,y+H*2.02,1.4,'#618392');line(x,y,j===4?780:x+56.56,y,1.4,'#618392');
+  ctx.fillStyle='#345563';ctx.fillText((j+1)+'단',x+15,y+19);
+ }
+ const xy=(j,s=f)=>[X(s[2*j]),Z(s[2*j+1])],link=(a,b,w,c)=>line(...xy(a),...xy(b),w,c);
+ for(let j of [14,15])for(let n=Math.max(1,k-9);n<=k;n++)line(...xy(j,frames.subarray((n-1)*46)),...xy(j,frames.subarray(n*46)),1.8,j===14?'#e97a42':'#449cd4');
+ for(let j of [1,3,0,2]){
+   const c=j%2?'#8eafc2':'#12675f';
+   if(j===0){link(0,2,23,'#183847');link(17,16,16,'#183847')}
+   link(j,j+4,8,c);link(j+4,j+8,6,c);link(j+8,j+12,4,c);
+   ctx.beginPath();ctx.arc(...xy(12+j),4.5,0,2*Math.PI);ctx.fillStyle=f[36+j]>=5?'#ffbf39':'white';ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=1.6;ctx.stroke()
+ }
+}
+$('slider').oninput=e=>{pause();seek(+e.target.value)};
+$('back').onclick=()=>{pause();seek(k-1)};$('next').onclick=()=>{pause();seek(k+1)};
+function tick(t){
+ if(!playing)return;
+ const step=40/+$('speed').value,n=Math.floor((t-last)/step);
+ if(n>0){last+=n*step;seek(k+n)}
+ if(k>=+$('slider').max)pause();else requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{if(playing)return pause();if(k>=+$('slider').max)seek(0);playing=true;$('play').textContent='일시정지';last=performance.now();requestAnimationFrame(tick)};
+if(best){H=best;A=shifts.find(a=>count(group(H,a,'main'))===Math.max(...shifts.map(s=>count(group(H,s,'main')))));if(!data.main[id(H,A,D)].ok)D=distances.find(d=>data.main[id(H,A,d)].ok)}
+choose(H,A,D);
+</script></html>

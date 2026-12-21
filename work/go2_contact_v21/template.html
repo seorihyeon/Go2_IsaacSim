@@ -1,0 +1,84 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go2 · 발을 끌면서 어떻게 전진할까?</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f7fa;color:#172a40;font:16px/1.65 "Malgun Gothic",system-ui,sans-serif;margin:0;word-break:keep-all;font-variant-numeric:tabular-nums}main{max-width:1010px;padding:38px 24px 60px;margin:auto}small,footer,.sub{color:#506279;font-size:14px}
+h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.045em;margin:6px 0 14px;line-height:1.3}h2{font-size:21px;margin:30px 0 8px;letter-spacing:-.025em}
+article{background:white;border:1px solid #dae1e8;border-radius:14px;margin:22px 0;padding:20px 24px}article h2{margin:0}p{margin:8px 0 14px}a{color:#165eb5}button,select{padding:7px 12px;border-radius:7px;border:1px solid #bdccda;color:inherit;background:white;font:inherit;cursor:pointer}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}.plot{display:block;width:100%;touch-action:pan-y;cursor:crosshair}input{display:block;width:100%;accent-color:#304e70}output{font-weight:700}
+table{border-collapse:collapse;width:100%;margin:12px 0}td,th{padding:7px 9px;text-align:right;border-bottom:1px solid #dde4ea}th{font-size:14px;background:#f2f6fa}td:first-child,th:first-child{text-align:left}.t{color:#00756d}.o{color:#b34b17}.legend{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0;font-weight:bold;font-size:14px}.positive{color:#006e61}.negative{color:#b34912}.links{display:flex;flex-wrap:wrap;gap:8px 18px}summary{cursor:pointer;font-weight:bold}details{border-top:1px solid #d3dce6;padding:14px 0}.key{font-size:13px;letter-spacing:.08em;font-weight:700;color:#076a67}
+@media(max-width:610px){main{padding:20px 12px}article{padding:14px 9px}td,th{font-size:12px;padding:5px 3px}button,select{font-size:13px;padding:6px}body{font-size:14px}.legend{gap:5px 12px}h2{font-size:18px}}
+</style></head><body><main>
+<div class="key">GO2 &nbsp; / &nbsp; ISAAC SIM 6.2 &nbsp; / &nbsp; 2026.12.15</div>
+<h1>발을 끌면서 어떻게 전진할까?</h1>
+<p>평지에서 0.5 m/s를 명령한 5회 모두 네 발에 하중이 남았다. 바닥에 거의 고정된 발에는 평균 <b class="t">+7.5 N</b>의 전진력이, 빠르게 미끄러진 발에는 평균 <b class="o">−12.0 N</b>의 저항이 작용했다. 지지하는 시간이 더 길어 전진이 가능했다.</p>
+<article>
+<div class="row"><h2>두 대각선의 역할 교대</h2><select id="pair" aria-label="비교할 대각선 발"><option value="0">왼앞 · 오른뒤와 오른앞 · 왼뒤</option><option value="1">왼앞과 오른앞</option><option value="2">왼뒤와 오른뒤</option></select></div>
+<div class="sub">1 m 출발 · 0.5 m/s 명령 · 5 ms 간격 · 대각선은 두 발의 평균</div>
+<div class="legend"><span class="t" id="l0"></span><span class="o" id="l1"></span></div>
+<svg id="chart" class="plot" aria-label="발의 수평 속력과 수직항력 및 전후 마찰력 기록" role="img"></svg>
+<div class="row"><output id="clock"></output><div><button id="first">0.885초</button> <button id="second">1.035초</button></div></div>
+<input type="range" id="pos" min="0" max="299" value="16" aria-label="전진 명령 후 시각">
+<table><thead><tr><th>발</th><th>속력<br>m/s</th><th>수직항력<br>N</th><th>전후 마찰<br>N</th><th>좌우 마찰<br>N</th></tr></thead><tbody id="values"></tbody></table>
+<div class="sub" id="net"></div><div class="sub">지면이 로봇에 가한 힘이다. 전진 방향과 왼쪽이 양수다. 속력은 발 구의 최하단에서 회전을 반영한 수평 속력이다.</div>
+</article>
+<h2>처음에는 가속하고 이후에는 속도를 유지했다</h2>
+<p>1 m 출발 사례에서 각 발의 속력으로 표본을 나누고 전후 마찰력에 0.005초를 곱해 합했다. 같은 발이 한 주기 안에서 세 구간을 오간다. 양수는 전진 운동량을 늘리고 음수는 줄인다.</p>
+<table><thead><tr><th>발의 수평 속력</th><th>처음 0.8초<br>N·s</th><th>이후 1.5초<br>N·s</th><th>이후 발 표본 수</th></tr></thead><tbody>
+<tr><td>0.1 m/s 이하</td><td>+13.39</td><td>+27.54</td><td>739</td></tr>
+<tr><td>두 경계 사이</td><td>−0.71</td><td>−5.59</td><td>89</td></tr>
+<tr><td>0.5 m/s 이상</td><td>−4.99</td><td>−22.28</td><td>372</td></tr>
+<tr><td><b>합계</b></td><td><b>+7.69</b></td><td><b>−0.33</b></td><td>1,200</td></tr></tbody></table>
+<p>처음 0.8초 동안 질량중심의 전진 속도는 0.009에서 0.521 m/s로 증가했다. 이후 1.5초에는 0.499 m/s까지 조금 줄었다. 그동안 몸통은 약 0.776 m 전진했다. 빠른 발이 지면을 밀어 추진력을 얻는다는 설명은 측정된 힘의 방향과 맞지 않는다.</p>
+<h2>발을 끄는 데 드는 동력</h2>
+<p>주행 분석 구간에서 관절의 순 기계출력은 평균 약 28 W였다. 마찰이 로봇에 한 일의 시간당 평균은 약 −24 W였다. 마찰 손실이 큰 동작이다. 관절 토크와 각도 변화, 마찰 작용점의 힘과 속도로 추정한 값이고 배터리 전력이나 실물 효율을 측정하지 않았다.</p>
+<h2>조건별 비교</h2>
+<table><thead><tr><th>속도 명령<br>m/s</th><th>횟수</th><th>낮은 속력<br>평균 하중 N</th><th>높은 속력<br>평균 하중 N</th><th>마찰 손실<br>W</th></tr></thead>
+<tbody><tr><td>0.3</td><td>1</td><td>42.4</td><td>25.2</td><td>15.6</td></tr><tr><td>0.5</td><td>5</td><td>43.9</td><td>24.6</td><td>24.1</td></tr><tr><td>0.7</td><td>1</td><td>45.9</td><td>24.2</td><td>33.6</td></tr></tbody></table>
+<p class="sub">0.5 m/s에서 출발 거리를 92~108 cm로 변경했다. 각 시행의 저속 하중은 43.928~43.936 N, 고속 하중은 24.569~24.613 N이었다. 같은 평지와 정책에서 얻은 값이다. 나머지 두 속도는 한 번씩만 측정했다. 특히 0.7 m/s에서는 일부 프레임에 힘 검산 오차가 있어 참고용으로만 제시한다.</p>
+<details open><summary>실험 조건과 검산</summary>
+<p>Isaac Sim 6.2.0의 go2_flat_terrain, CPU PhysX, 기존 GroundPlane과 200 Hz 물리 주기를 그대로 사용했다. 네 발에 접촉 보고를 추가해 평지와 발 사이의 법선 및 접선 충격량을 0.005초로 나눈 평균 힘을 기록했다. 일곱 번 모두 이전 동일 조건의 19개 링크 위치와 자세가 저장된 모든 프레임에서 정확히 같았다.</p>
+<p>발 속력 구분은 분석용이다. 0.5 m/s 명령 후 0.8~2.3초에 최저 수직항력은 4.07 N이었다. 5회 중 고속으로 분류된 총 1,864개 발 표본 모두 전후 마찰력이 음수였다. 0.3과 0.7 m/s에서 주행을 시작하고 0.8초까지는 각각 10개와 6개의 발 표본에서 하중이 0이었다. 0.7 m/s는 정지 명령이 빨라 비교 구간이 1.475초다.</p>
+<p>물리 엔진이 보고한 19개 링크의 질량과 질량중심 속도로 전체 운동량을 구했다. 접촉력 합과 중력을 더한 뒤 운동량 변화율과 비교했다. 0.5 m/s 전진 구간의 축별 최대 차이는 0.0016 N 미만이었다. 0.7 m/s 전진 구간에서 최대 0.55 N, 0.5 m/s 한 사례의 정지 명령 이후 한 프레임에서 최대 5.53 N 차이가 있었다. 해당 원인은 확인되지 않았다. 정지 구간은 위 분석에서 제외했다.</p>
+<p>발 속력은 구형 충돌체 최하단의 운동을 링크 선속도와 각속도로 계산했다. 마찰 일률은 각 마찰 작용점에서 힘과 해당 지점의 속도를 내적한 근삿값이다. 물리 스텝의 평균 힘과 종료 시점의 속도를 사용하므로 에너지 보존 검산이나 모터 전력 측정으로 사용할 수 없다.</p>
+</details>
+<details><summary>데이터 열과 파일 설명</summary><p>forces.csv는 전진 명령을 주기 시작한 스텝부터 정지 명령 이후 1.5초까지를 담았다. time_s는 첫 전진 명령부터 스텝 종료까지의 시간이다. FL·FR·RL·RR은 왼앞·오른앞·왼뒤·오른뒤다. Fz는 수직항력이고 Fx·Fy는 전후·좌우 마찰력이다. gap_mm는 바닥과 발 구 사이의 간격이다. 음수는 수치적 겹침을 뜻한다. raw에는 초기 안정화 2초를 포함했다. n과 t는 바닥과 발의 법선력 및 마찰력 벡터이고 anchors는 각 마찰 작용점의 위치와 힘이며 counts는 발별 유효 작용점 수다. stop은 정지 구간이 시작되는 배열 인덱스다.</p></details>
+<footer class="links"><a href="forces.csv">발별 힘과 속도 CSV</a><a href="summary.csv">시행별 검산</a><a href="groups.csv">속력별 충격량</a><a href="raw/">원본 NPZ</a><a href="instrument.json">질량과 센서</a></footer>
+</main>
+<script>
+const q=id=>document.getElementById(id),D=DATA21;
+const chart=q('chart'),pos=q('pos'),pair=q('pair'),feet=['왼앞','오른앞','왼뒤','오른뒤'];
+const colors=['#00756d','#b34b17'],specs=[['발 속력 (m/s)',9,0,3],['수직항력 (N)',1,0,70],['전후 마찰력 (N)',5,-35,35]];
+const signed=n=>(n>0?'+':'')+n.toFixed(1);
+function draw(){
+ const W=chart.clientWidth,L=36,R=W-22,h=92,H=(h+32)*3+18,x=i=>L+(R-L)*i/299;
+ chart.setAttribute('height',H);
+ const groups=[[[0,3],[1,2]],[[0],[1]],[[2],[3]]][+pair.value];
+ groups.forEach((g,i)=>q('l'+i).textContent=(i?'┄ ':'━ ')+g.map(j=>feet[j]).join(' + '));
+ let svg='';
+ const line=(x1,y1,x2,y2,color)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'"/>';
+ const txt=(a,b,t,anchor)=>'<text font-size="12" fill="#425670" x="'+a+'" y="'+b+'" text-anchor="'+anchor+'">'+t+'</text>';
+ specs.forEach(([title,col,min,max],z)=>{
+ const top=21+z*(h+32),y=num=>top+h-h*(num-min)/(max-min);
+ svg+=txt(L,top-9,title,"start");
+ for(const v of [min,(max+min)/2,max])svg+=line(L,y(v),R,y(v),v===0?'#9eabba':'#e2e9f0')+txt(L-6,y(v)+4,v,'end');
+ groups.forEach((g,k)=>{
+ let list=D.map((r,i)=>x(i).toFixed(1)+','+y(g.reduce((s,j)=>s+r[col+j],0)/g.length).toFixed(1)).join(' ');
+ svg+='<polyline fill="none" stroke="'+colors[k]+'" points="'+list+'" stroke-width="2" '+(k?'stroke-dasharray="5 3"':'')+'/>';
+ });
+ });
+ for(let i=0;i<=300;i+=W>520?50:100)svg+=txt(x(Math.min(299,i)),H-6,(.8+i/200).toFixed(2)+'s','middle');
+ chart.innerHTML=svg+'<line id="cursor" y1="20" y2="'+(H-28)+'" stroke="#243349" stroke-width="1.6"/>';
+ update();
+}
+function update(){
+ const i=Number(pos.value),d=D[i],x=36+(chart.clientWidth-58)*i/299;
+ for(let k of ['x1','x2'])q('cursor').setAttribute(k,x);
+ q('clock').textContent='전진 명령 후 '+d[0].toFixed(3)+'초';
+ q('values').innerHTML=feet.map((n,j)=>'<tr><td>'+n+'</td><td>'+d[j+9].toFixed(2)+'</td><td>'+d[j+1].toFixed(1)+'</td><td class="'+(d[j+5]>0?'positive':'negative')+'">'+signed(d[j+5])+'</td><td>'+signed(d[j+13])+'</td></tr>').join('');
+ q('net').textContent='네 발의 전후 마찰력 합 '+signed(d.slice(5,9).reduce((a,b)=>a+b,0))+' N';
+}
+function pick(e){pos.value=Math.round(299*(e.clientX-chart.getBoundingClientRect().left-36)/(chart.clientWidth-58));update()}
+chart.onpointerdown=pick;chart.onpointermove=e=>{if(e.buttons===1)pick(e)};
+q('first').onclick=()=>{pos.value=16;update()};q('second').onclick=()=>{pos.value=46;update()};
+pos.oninput=update;pair.onchange=draw;new ResizeObserver(draw).observe(chart);draw();
+</script></body></html>

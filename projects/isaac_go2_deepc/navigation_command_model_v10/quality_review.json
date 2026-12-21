@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "trials": 21,
+  "local_report_links": 72,
+  "missing_report_links": [],
+  "frozen_runtime_unchanged": true,
+  "independent_design_review": "evidence/design_review.json",
+  "all_21_raw_outcome_audits": true,
+  "whole_image_source_parity": true,
+  "paired_initial_noise_hashes": true,
+  "figures_visually_inspected": [
+    "heldout_prediction.png",
+    "final_errors.png",
+    "command_and_body_velocity.png",
+    "closedloop_prediction.png",
+    "reverse_goal.png"
+  ],
+  "limitations": [
+    "No real Go2 access",
+    "Exact simulator localization and static room",
+    "3 optimizer seeds,not randomized physical plants",
+    "Physics pauses during compute",
+    "New proposal is heuristic softmax,not exact MPPI distribution correction",
+    "Overlapping model windows are correlated"
+  ]
+}

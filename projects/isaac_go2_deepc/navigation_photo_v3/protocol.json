@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-10",
+  "stage": "frozen before final trials",
+  "photo_scale": "estimated room and object dimensions, no photogrammetry or measured scale",
+  "reference_photo_sha256": "115d1e205fcf15714131aa266ba394a771b969904a706f18d52d6b85d3ea6a74",
+  "cases": [
+    "baseline",
+    "pulled_chairs",
+    "blocked_main"
+  ],
+  "repetitions_planned": 2,
+  "bounds": [
+    -1.0,
+    12.8,
+    -3.7,
+    3.7
+  ],
+  "start": [
+    0.0,
+    2.2
+  ],
+  "goal": [
+    11.65,
+    -2.75
+  ],
+  "conditions_timing": "all geometry changes occur before startup; no dynamic movement or online fault in this experiment",
+  "nominal_primary_gap_m": {
+    "baseline": 1.19,
+    "pulled_chairs": 0.89,
+    "blocked_main": "cart .8x1.1m in primary opening"
+  },
+  "chair_change": "FrontChair1 toward aisle -.15m; CommunalChair2_0 toward aisle +.15m",
+  "tables": 5,
+  "chairs": 23,
+  "proxy": [
+    1.0,
+    0.64
+  ],
+  "padding_m": 0.08,
+  "height_band": [
+    0.05,
+    0.85
+  ],
+  "height_policy": "operational clearance excludes under-table travel; not actual Go2 body height",
+  "sensor_heights": [
+    0.12,
+    0.16,
+    0.32,
+    0.46,
+    0.62,
+    0.75
+  ],
+  "sensor_beams": 721,
+  "physics_hz": 200,
+  "control_hz": 10,
+  "max_forward_command_m_s": 0.3,
+  "max_yaw_command_rad_s": 0.7,
+  "localization": "exact planar simulated base pose",
+  "optics": "physical solid glass wall collider and known boundary; no glass lidar optical failure model",
+  "physics_waits_during_computation": true,
+  "real_robot_access": false,
+  "deepc_used": false,
+  "success": "raw actual distance<=.35 and Nav2 success across11samples span1s, zero commands and drift<.05m, no200Hz proxy overlap/fall",
+  "failure_handling": "preserve all; separate208/207/205/controller error, no silent retries/tuning",
+  "freeze_files": [
+    "layout.py",
+    "scanner.py",
+    "runtime_geometry.py",
+    "run_navigation.py",
+    "nav_server.py",
+    "nav2.yaml",
+    "navigate.xml",
+    "nav_launch.py",
+    "pipeline.py",
+    "settings.py",
+    "clock_math.py",
+    "benchmark.py"
+  ],
+  "development_result": "dev1 baseline arrived via central aisle; raw verified, no control retuning",
+  "frozen_control_files": {
+    "layout.py": "dd72fa1a80d89e247e7e388efc8fad75bc41604a1c0ea6040cabfb5bb2f3d5c7",
+    "scanner.py": "ca0f134718d32ba2044f09fd720daa82f84e02855cd77892709616f6faa58ba6",
+    "runtime_geometry.py": "976e14ad31ace1d8ba33578c2212f7b3e91166c41335eefd5f853c9690907466",
+    "run_navigation.py": "9714c8816f6ee8cb15b087fec72f306ffc9b53202ce89842ea058927efbce5a2",
+    "nav_server.py": "83e254d5408da9c416e4ace147ab1193f42f564ba60ce089cca98b2b842b68b5",
+    "nav2.yaml": "74652ad9b738ed2b231cb01dc4f2b6de70d7479d9304cd034eb8488736546127",
+    "navigate.xml": "bd8abc31263a7ff7be360e2c95a88ee7d1b957e4441c070629b2e054393bce08",
+    "nav_launch.py": "2a350588bc01c077ad22fdb3a9a23dc1ff6378184b36ff4e87b2a627a154b5bb",
+    "pipeline.py": "3ab8ee8cc4f91ecb2914a3c50bdbf74c426991a0ea848c16ff161ad1f2fe6655",
+    "settings.py": "4fb2685b6d01cd9ca0567b95ed9aa490a19ab060cbad4e03fa7eb80d3d990343",
+    "clock_math.py": "2430f234c5ece251d7a4d36bc0d0706b1a79794cc1be65dff43053ef8ac4a0b9",
+    "benchmark.py": "5e6ed1b2116d4c9f9cf403bf02557e9e8f87da2d449f74576c0f985d0335af75"
+  },
+  "analysis_sha256": "2eb3fef69776f0bac16fc91d1c2417059182e3876b07749af43bab9ee48d4bdf"
+}

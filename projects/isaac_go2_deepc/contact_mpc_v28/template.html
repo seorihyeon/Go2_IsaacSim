@@ -1,0 +1,53 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go2 · 발별 접촉을 이용한 ARX-MPC</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142939;background:#f2f5f7;font:15px/1.55 'Malgun Gothic',sans-serif;font-variant-numeric:tabular-nums}main{max-width:1130px;padding:32px 22px;margin:auto}h1{letter-spacing:-1.3px;margin:4px 0;font-size:29px}h2{font-size:19px;margin:0 0 12px}small,footer,p{color:#506378;font-size:13px;line-height:1.7;margin:6px 0}header b{color:#13786a;letter-spacing:1.8px;font:700 12px monospace}
+section{margin:20px 0;background:white;padding:22px;border:1px solid #d7e1e6;border-radius:12px}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}.grid section{margin-bottom:0}
+table{width:100%;text-align:right;border-collapse:collapse}td,th{padding:8px 4px;border-bottom:1px solid #e6ecf0;white-space:nowrap}th,td:first-child{font-weight:600;color:#516577;font-size:13px}td:first-child,th:first-child{text-align:left}td:last-child{font-weight:bold;color:#087766}th{background:#f8fafb}
+.controls,.legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.legend{justify-content:flex-start;gap:18px;margin:17px 0 8px}label{font-size:13px;font-weight:bold}select{border-radius:6px;border:1px solid #b9c9d3;background:white;padding:7px;color:#163550;font-size:14px}
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:15px 0}svg{width:100%;display:block}text{fill:#637686;font:12px sans-serif}input{width:100%;accent-color:#078570}#time{color:#046e61}#read{font-size:13px}a{color:#0c635c}#outcomes{overflow:auto}b{font-weight:700}
+@media(max-width:830px){.grid,.plots{display:block}.plots>div{margin:15px 0}section{padding:14px}main{padding:15px 10px}h1{font-size:23px}td,th{font-size:12px}}
+</style>
+<main><header><b>GO2　 /　 ISAAC SIM　 /　 28</b><h1>발별 접촉을 이용한 ARX-MPC</h1>
+<p>단일 턱 오르기 · 직진 명령 0.50 m/s · 발 들기 12 cm · 보행 제어 200 Hz · 예측 제어 50 Hz</p></header>
+<div class="grid"><section><h2>직진 통과와 넘어짐</h2><table id="summary"></table><p>각 칸은 통과 횟수 / 5회이며 괄호는 넘어진 횟수입니다. 접촉 후 보정은 첫 비교 후 조정했습니다. 11·12 cm에서 고전 제어보다 더 자주 넘어졌습니다.</p></section>
+<section><h2>100 ms 뒤 발 좌표 오차</h2><table id="error"></table><p>단위 mm · 평지 3회, 턱 높이별 2회에 대한 12개 좌표의 RMSE입니다. 예측 평가와 통과 실험은 서로 다른 주행입니다.</p></section></div>
+<section><div class="controls"><h2 style="margin:0">보행 기록 비교</h2><div><label>턱 높이　<select id="height"></select></label>　<label>출발 거리　<select id="distance"></select></label></div></div>
+<div id="outcomes"></div><div class="legend" id="legend"></div><div class="plots" id="plots"></div>
+<div class="controls"><b id="time"></b><label>발별 기록　<select id="mode"><option value="2">접촉 후 보정</option><option value="1">상시 보정</option><option value="0">고전 제어</option></select></label></div>
+<input type="range" id="tick" aria-label="보행 시간" min="0" value="85"><div id="read"></div>
+<p>가로축은 보행 시작 후 시간(초)입니다. 각 선은 주행 종료 시점까지 표시합니다. 최대 기울기는 정지 후 1.5초까지 포함합니다. 수평력은 접촉 법선력의 전후 성분이며 마찰력은 제외했습니다.</p>
+</section>
+<footer>수직 법선력이 5 N 이상인 발을 지지발로 판정합니다. 접촉 후 보정은 수평 법선력 또는 지지발 높이 차를 감지한 뒤 작동합니다. <a href="README.md">실험 방법</a> · <a href="trials.csv">개별 판정</a> · <a href="actions.csv">보정 기록</a></footer></main>
+<script>
+const runs=@RUNS@,summary=@SUMMARY@,pred=@PRED@;
+const $=id=>document.getElementById(id),colors=['#455a74','#c26727','#018475'],names=['고전 제어','상시 보정','접촉 후 보정'],hs=[0,8,10,11,12];
+const label=h=>h?h+' cm':'평지',table=(head,rows)=>'<tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+$('summary').innerHTML=table(['턱 높이',...names],hs.map(h=>[label(h),...summary.filter(x=>+x.cm===h).map(x=>x.straight+' / '+x.n+(+x.tips?' <span style="color:#ad4424">('+x.tips+')</span>':''))]));
+$('error').innerHTML=table(['턱 높이','평지 모델','혼합 모델'],hs.slice(0,-1).map(h=>[label(h),...['v27','mixed'].map(m=>{let a=pred.filter(x=>+x.cm===h&&x.model===m&&+x.ms===100);return Math.sqrt(a.reduce((s,r)=>s+r.feet_mm**2,0)/a.length).toFixed(2)})]));
+for(const [id,vals] of [['height',hs],['distance',[92,96,100,104,108]]])$(id).innerHTML=vals.map(x=>'<option value="'+x+'">'+label(x)+'</option>').join('');
+$('height').value='10';$('distance').value='100';
+$('legend').innerHTML=names.map((s,i)=>'<b style="color:'+colors[i]+'">━ '+s+'</b>').join('');
+let group,n;
+function render(){
+ group=runs[$('height').value+'-'+$('distance').value];n=Math.max(...group.map(r=>r.data.length))-1;
+ $('outcomes').innerHTML='<table>'+table(['제어기','판정','첫 보정','최대 기울기'],group.map((r,i)=>[names[i],r.straight?'통과':({tip:'넘어짐',blocked:'막힘',unstable:'불안정',lateral:'이탈'})[r.status]||'직진 실패',r.first===null?'없음':r.first.toFixed(2)+' s',r.peak.toFixed(1)+'°']))+'</table>';
+ $('tick').max=n;$('plots').innerHTML=['몸통 전진 위치 (cm) · 턱 모서리 0','몸통 기울기 (°)','발 보정량 최댓값 (mm)','발별 수평 법선력 최댓값 (N)'].map((title,j)=>{
+ const values=group.flatMap(r=>r.data.map(s=>s[j])),lo=Math.min(0,Math.floor(Math.min(...values)/10)*10),hi=j===2?3:Math.max(10,Math.ceil(Math.max(...values)/10)*10);
+ const X=k=>43+412*k/n,Y=v=>126-110*(v-lo)/(hi-lo);
+ let svg='<svg viewBox="0 0 470 155">';
+ for(let v of [lo,(hi+lo)/2,hi])svg+='<path stroke="#dae3ea" d="M43 '+Y(v)+'H455"/><text x="36" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>';
+ for(let k=0;k<=n;k+=50)svg+='<text x="'+X(k)+'" y="145" text-anchor="middle">'+(1+k/50)+'</text>';
+ group.forEach((r,i)=>svg+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="2" points="'+r.data.map((s,k)=>X(k)+','+Y(s[j])).join(' ')+'"/>');
+ return '<div><b>'+title+'</b>'+svg+'<path class="marker" stroke="#202b38" stroke-dasharray="3 3" d="M0 10V130"/></svg></div>'}).join('');
+ update()
+}
+function update(){
+ let k=+$('tick').value,r=group[+$('mode').value].data[k];
+ $('time').textContent='보행 시작 후 '+(1+k/50).toFixed(2)+'초';
+ document.querySelectorAll('.marker').forEach(x=>x.setAttribute('transform','translate('+(43+412*k/n)+',0)'));
+ $('read').innerHTML=r?'<table>'+table(['측정값','왼앞','오른앞','왼뒤','오른뒤'],[['수직 법선력 (N)',...r.slice(4,8).map(x=>x.toFixed(1))],['상하 보정 (mm)',...r.slice(8).map(x=>x.toFixed(2))]])+'</table>':'이 제어기의 주행이 끝난 시점입니다.'
+}
+$('height').onchange=$('distance').onchange=render;$('mode').onchange=$('tick').oninput=update;render()
+</script></html>

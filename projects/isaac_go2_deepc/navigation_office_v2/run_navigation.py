@@ -1,0 +1,274 @@
+"""Go2 PhysX + physical scene raycasts + isolated Nav2; no real robot API."""
+from pathlib import Path
+import argparse
+import csv
+import json
+import math
+import socket
+import time
+import traceback
+from settings import BRIDGE_PORT
+from layout import SCENARIOS, BOUNDS, GOAL, build_layout, safety_rectangles
+from scanner import Scanner, audit
+import gzip
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--scenario', choices=SCENARIOS+['probe'], required=True)
+parser.add_argument('--seed', type=int, default=0)
+parser.add_argument('--output', type=Path, required=True)
+parser.add_argument('--gui', action='store_true')
+args, kit_args = parser.parse_known_args()
+args.output.mkdir(parents=True, exist_ok=False)
+from isaacsim import SimulationApp
+app = SimulationApp({'headless': not args.gui, 'width': 1280, 'height': 720,
+                     'renderer': 'RaytracedLighting', 'extra_args': kit_args})
+robot = None
+rows = []
+scans = []
+physics_rows = []
+record = {'scenario': args.scenario, 'seed': args.seed, 'status': 'error',
+          'goal_contract': 'position only; final heading unconstrained',
+          'real_robot_access': False, 'localization': 'exact simulated planar base pose',
+          'scanner': '721 rays x four heights .12/.32/.46/.62m, closest non-robot physical hit, nearest-height 2D projection',
+          'compute_scope': 'physics pauses during navigation adapter computation'}
+start_wall = time.monotonic()
+try:
+    import numpy as np
+    import omni.replicator.core as rep
+    import omni.usd
+    from omni.physx import get_physx_scene_query_interface
+    from pxr import UsdGeom, UsdPhysics, Gf
+    import isaacsim.core.experimental.utils.app as app_utils
+    import isaacsim.core.experimental.utils.stage as stage_utils
+    from isaacsim.core.experimental.objects import GroundPlane, DomeLight
+    from isaacsim.core.simulation_manager import SimulationManager
+    from isaacsim.core.rendering_manager import RenderingManager
+    from isaacsim.robot.policy.examples import RobotPolicyRunner, get_go2_spec
+    from PIL import Image
+    from runtime_geometry import ProxyMonitor
+    stage_utils.create_new_stage()
+    stage_utils.set_stage_up_axis('Z')
+    stage_utils.set_stage_units(meters_per_unit=1.)
+    GroundPlane('/World/Ground')
+    DomeLight('/World/Light').set_intensities(1400)
+    stage = omni.usd.get_context().get_stage()
+
+    def box(name, center, size, color, collide=True):
+        prim = UsdGeom.Cube.Define(stage, '/World/' + name)
+        prim.CreateSizeAttr(1.)
+        translation = prim.AddTranslateOp()
+        translation.Set(Gf.Vec3d(*center))
+        prim.AddScaleOp().Set(Gf.Vec3f(*size))
+        prim.CreateDisplayColorAttr([Gf.Vec3f(*color)])
+        if collide: UsdPhysics.CollisionAPI.Apply(prim.GetPrim())
+        return translation
+
+    components = build_layout(args.scenario)
+    for component in components:
+        box(component['name'], component['center'], component['size'], component['color'])
+    rectangles = safety_rectangles(components)
+    monitor = ProxyMonitor(rectangles)
+    (args.output/'scene_geometry.json').write_text(json.dumps({'components':components,
+        'bounds':BOUNDS, 'robot_proxy':[1.,.64], 'projection_height_band':[.05,.65],
+        'central_gate_width_m': __import__('layout').GAPS.get(args.scenario)},indent=2)+'\n',encoding='utf-8')
+    box('Goal', [10., 0., .015], [.5, .5, .03], [.1, .8, .25], False)
+    planned_curve = UsdGeom.BasisCurves.Define(stage, '/World/PlannedPath')
+    actual_curve = UsdGeom.BasisCurves.Define(stage, '/World/ActualPath')
+    for curve, color in [(planned_curve, [.15, .55, 1.]), (actual_curve, [1., .1, .1])]:
+        curve.CreateTypeAttr('linear')
+        curve.CreateWidthsAttr([.035])
+        curve.SetWidthsInterpolation(UsdGeom.Tokens.constant)
+        curve.CreateDisplayColorAttr([Gf.Vec3f(*color)])
+    spec = get_go2_spec()
+    robot = RobotPolicyRunner(spec, prim_path='/World/Go2', position=[0, 0, .5])
+    robot.spawn()
+    SimulationManager.setup_simulation(dt=robot.physics_dt, device='cpu')
+    RenderingManager.set_dt(.02)
+    app_utils.play()
+    app.update()
+    robot.restart_from_default_state([0., 0., 0.])
+
+    def pose():
+        p, q = robot.articulation.get_world_poses()
+        p, q = np.asarray(p.numpy())[0], np.asarray(q.numpy())[0]
+        w, x, y, z = map(float, q)
+        yaw = math.atan2(2 * (w*z + x*y), 1 - 2*(y*y + z*z))
+        roll = math.atan2(2*(w*x+y*z), 1-2*(x*x+y*y))
+        pitch = math.asin(max(-1., min(1., 2*(w*y-z*x))))
+        return np.array([p[0], p[1], yaw]), float(p[2]), roll, pitch
+
+    for _ in range(round(2 / robot.physics_dt)):
+        SimulationManager.step()
+        robot.step(robot.physics_dt, np.zeros(3, dtype=np.float32))
+    query = get_physx_scene_query_interface()
+    scanner = Scanner(query)
+    probe_pose = pose()[0]
+    sensor_audit = audit(scanner, probe_pose, components)
+    (args.output/'sensor_audit.json').write_text(json.dumps(sensor_audit,indent=2)+'\n',encoding='utf-8')
+    movie_camera = rep.create.camera(position=(6., -5., 18.), look_at=(6., 0., 0.))
+    if args.gui:
+        from isaacsim.core.rendering_manager import ViewportManager
+        ViewportManager.set_camera_view(ViewportManager.get_camera(),
+                                        eye=[6.,-5.,18.], target=[6.,0.,0.])
+    movie_product = rep.create.render_product(movie_camera, (960, 540))
+    movie_rgb = rep.AnnotatorRegistry.get_annotator('rgb')
+    movie_rgb.attach([movie_product])
+    rep.orchestrator.set_capture_on_play(True)
+    movie_frames = []
+
+    if args.scenario != 'probe':
+        transport = socket.create_connection(('127.0.0.1', BRIDGE_PORT), timeout=10)
+        transport.settimeout(10)
+        stream = transport.makefile('rwb')
+
+        def exchange(data):
+            stream.write((json.dumps(data, allow_nan=False)+'\n').encode())
+            stream.flush()
+            line = stream.readline()
+            if not line: raise RuntimeError('Navigation adapter disconnected')
+            return json.loads(line)
+
+        # Trial identifier only: no randomized robot, map or sensor parameters.
+        command = np.zeros(3, dtype=np.float32)
+        previous, _, _, _ = pose()
+        goal_sent = False
+        goal_time = None
+        arrived_hold = 0
+        aborted_hold = 0
+        dt = .1
+        status = 'timeout'
+        for k in range(1200):
+            t = (k + 1) * dt
+            applied_command = command.copy()
+            for j in range(round(dt / robot.physics_dt)):
+                SimulationManager.step()
+                robot.step(robot.physics_dt, command)
+                subpose, subheight, subroll, subpitch = pose()
+                physics_rows.append(dict(t=k*dt+(j+1)*robot.physics_dt,x=subpose[0],y=subpose[1],
+                                         yaw=subpose[2],height=subheight,roll=subroll,pitch=subpitch,
+                                         clearance=monitor.gap(subpose)))
+                if j % 4 == 0: RenderingManager.render()
+            current, height, roll, pitch = pose()
+            delta = current - previous
+            delta[2] = (delta[2] + math.pi) % (2*math.pi) - math.pi
+            ca, sa = math.cos(current[2]), math.sin(current[2])
+            velocity = [(ca*delta[0]+sa*delta[1])/dt,
+                        (-sa*delta[0]+ca*delta[1])/dt, delta[2]/dt]
+            sensor_start=time.perf_counter()
+            observation = scanner.capture(current)
+            scan_ms=(time.perf_counter()-sensor_start)*1000
+            observation.update(t=t,pose=current.tolist())
+            scans.append(observation)
+            ranges = observation['fused']
+            reply = exchange({'type':'step','t':t,'pose':current.tolist(),
+                              'velocity':velocity,'scan':ranges,'angle_min':observation['angle_min']})
+            if not goal_sent and reply['ready'] and t >= 3:
+                reply = exchange({'type':'goal','xy':[10.,0.]})
+                goal_sent = True
+                goal_time = t
+                print('NAV_GOAL_SENT', t, flush=True)
+            if len(reply['path']) >= 2:
+                points = [Gf.Vec3f(float(x), float(y), .025) for x,y in reply['path']]
+                planned_curve.GetPointsAttr().Set(points)
+                planned_curve.CreateCurveVertexCountsAttr([len(points)])
+            command = np.asarray(reply['command'], dtype=np.float32)
+            command[0] = np.clip(command[0], -.1, .30)
+            command[1] = 0.
+            if abs(command[2]) > .7:
+                command *= .7 / abs(command[2])  # preserve the controller's turn curvature
+            gap = min(r['clearance'] for r in physics_rows[-round(dt/robot.physics_dt):])
+            distance = float(np.linalg.norm(current[:2] - [10.,0.]))
+            row = dict(t=t,x=current[0],y=current[1],yaw=current[2],height=height,
+                       roll=roll,pitch=pitch,vx=velocity[0],vy=velocity[1],wz=velocity[2],
+                       command_vx=command[0],command_wz=command[2],clearance=gap,
+                       applied_vx=applied_command[0],applied_wz=applied_command[2],
+                       goal_distance=distance,state=reply['state'],path_count=reply['path_count'],
+                       navigation_error_code=reply['error_code'],
+                       scan_wall_ms=scan_ms)
+            rows.append(row)
+            if k % 10 == 0:
+                image_data = movie_rgb.get_data()
+                image_data = np.asarray(image_data['data'] if isinstance(image_data,dict) else image_data)
+                if image_data.ndim == 3 and image_data.shape[:2] == (540,960) and image_data[...,:3].std() > 1:
+                    movie_frames.append(Image.fromarray(image_data[...,:3].astype('uint8')))
+            if len(rows) >= 2:
+                points = [Gf.Vec3f(float(r['x']), float(r['y']), .045) for r in rows[::3]]
+                if len(points) >= 2:
+                    actual_curve.GetPointsAttr().Set(points)
+                    actual_curve.CreateCurveVertexCountsAttr([len(points)])
+            if k % 50 == 0: print('NAV_PROGRESS', args.scenario, round(t,1),
+                                   current.tolist(), reply['state'], reply['path_count'], flush=True)
+            if abs(roll) > .8 or abs(pitch) > .8 or height < .10:
+                status='fallen';break
+            if gap < 0.:
+                status='footprint_overlap';break
+            arrived_hold = arrived_hold + 1 if goal_sent and reply['state'] == 'succeeded' and distance <= .35 else 0
+            aborted_hold = aborted_hold + 1 if goal_sent and reply['state'] in ['aborted','rejected'] else 0
+            if arrived_hold >= 11:  # First-to-last observed span is 1.0s at 10Hz.
+                status='arrived';break
+            if aborted_hold >= 20:
+                status='navigation_failed'
+                if reply['state'] == 'aborted' and reply['error_code'] == 208:
+                    status='no_route'
+                break
+            if not goal_sent and t > 25: raise RuntimeError('Nav2 action server not ready')
+            previous = current
+        command[:] = 0.
+        for _ in range(round(1 / robot.physics_dt)):
+            SimulationManager.step()
+            robot.step(robot.physics_dt, command)
+        exchange({'type':'save','name':args.output.name})
+        stream.close()
+        transport.close()
+    else:
+        command=np.zeros(3,dtype=np.float32)
+    camera = rep.create.camera(position=(6., -5., 18.), look_at=(6., 0., 0.))
+    product = rep.create.render_product(camera, (1280, 720))
+    rgb = rep.AnnotatorRegistry.get_annotator('rgb')
+    rgb.attach([product])
+    rep.orchestrator.set_capture_on_play(True)
+    for _ in range(30):
+        SimulationManager.step()
+        robot.step(robot.physics_dt, command)
+        RenderingManager.render()
+    pixels = rgb.get_data()
+    pixels = np.asarray(pixels['data'] if isinstance(pixels,dict) else pixels)
+    Image.fromarray(pixels[...,:3].astype('uint8')).save(args.output/'scene.png')
+    if movie_frames:
+        movie_frames[0].save(args.output/'navigation.gif',save_all=True,
+                             append_images=movie_frames[1:],duration=1000,loop=0)
+    stage.GetRootLayer().Export(str(args.output/'scene_snapshot.usda'))
+    if rows:
+        record.update(status=status, goal_sent=goal_sent, goal_time=goal_time,
+                      duration_s=rows[-1]['t'], final_distance_m=rows[-1]['goal_distance'],
+                      minimum_footprint_clearance_m=min(r['clearance'] for r in rows),
+                      max_abs_roll_rad=max(abs(r['roll']) for r in rows),
+                      max_abs_pitch_rad=max(abs(r['pitch']) for r in rows),
+                      path_publications=rows[-1]['path_count'],
+                      max_abs_lateral_m=max(abs(r['y']) for r in rows),
+                      physical_steps=len(rows)*round(dt/robot.physics_dt),
+                      navigation_error_code=reply['error_code'], navigation_error_message=reply['error_message'],
+                      repeated_seed_note='seed is a trial identifier; no randomized physics parameters')
+    else:
+        record.update(status='probe_pass',goal_sent=False)
+    (args.output/'hit_paths.json').write_text(json.dumps(scanner.path_list),encoding='utf-8')
+except BaseException:
+    record['error'] = traceback.format_exc()
+    raise
+finally:
+    if rows:
+        with (args.output/'trace.csv').open('w',newline='',encoding='utf-8') as f:
+            writer=csv.DictWriter(f,fieldnames=rows[0].keys());writer.writeheader();writer.writerows(rows)
+        with gzip.open(args.output/'scans.jsonl.gz','wt',encoding='utf-8') as f:
+            for observation in scans:
+                f.write(json.dumps(observation)+'\n')
+    if physics_rows:
+        with (args.output/'physics_trace.csv').open('w',newline='',encoding='utf-8') as f:
+            writer=csv.DictWriter(f,fieldnames=physics_rows[0].keys());writer.writeheader();writer.writerows(physics_rows)
+    record['wall_seconds']=time.monotonic()-start_wall
+    (args.output/'result.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
+    print('GO2_NAV_RESULT',json.dumps(record),flush=True)
+    if robot is not None:
+        try:robot.close()
+        except Exception:pass
+    app.close()

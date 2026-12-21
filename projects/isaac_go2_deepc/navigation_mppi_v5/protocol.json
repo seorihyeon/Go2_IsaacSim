@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-10",
+  "stage": "frozen before evaluation",
+  "project": "navigation_mppi_v5",
+  "trials": [
+    {
+      "label": "final1",
+      "mode": "baseline",
+      "scenario": "baseline",
+      "mission": "room"
+    },
+    {
+      "label": "final1",
+      "mode": "mppi",
+      "scenario": "baseline",
+      "mission": "room"
+    },
+    {
+      "label": "final1",
+      "mode": "baseline",
+      "scenario": "pulled_chairs",
+      "mission": "room"
+    },
+    {
+      "label": "final1",
+      "mode": "mppi",
+      "scenario": "pulled_chairs",
+      "mission": "room"
+    },
+    {
+      "label": "final1",
+      "mode": "baseline",
+      "scenario": "blocked_main",
+      "mission": "room"
+    },
+    {
+      "label": "final1",
+      "mode": "mppi",
+      "scenario": "blocked_main",
+      "mission": "room"
+    },
+    {
+      "label": "final1",
+      "mode": "baseline",
+      "scenario": "pulled_chairs",
+      "mission": "gate_aligned"
+    },
+    {
+      "label": "final1",
+      "mode": "mppi",
+      "scenario": "pulled_chairs",
+      "mission": "gate_aligned"
+    },
+    {
+      "label": "final2",
+      "mode": "mppi",
+      "scenario": "baseline",
+      "mission": "room"
+    },
+    {
+      "label": "final2",
+      "mode": "baseline",
+      "scenario": "baseline",
+      "mission": "room"
+    },
+    {
+      "label": "final2",
+      "mode": "mppi",
+      "scenario": "pulled_chairs",
+      "mission": "room"
+    },
+    {
+      "label": "final2",
+      "mode": "baseline",
+      "scenario": "pulled_chairs",
+      "mission": "room"
+    },
+    {
+      "label": "final2",
+      "mode": "mppi",
+      "scenario": "blocked_main",
+      "mission": "room"
+    },
+    {
+      "label": "final2",
+      "mode": "baseline",
+      "scenario": "blocked_main",
+      "mission": "room"
+    },
+    {
+      "label": "final2",
+      "mode": "mppi",
+      "scenario": "pulled_chairs",
+      "mission": "gate_aligned"
+    },
+    {
+      "label": "final2",
+      "mode": "baseline",
+      "scenario": "pulled_chairs",
+      "mission": "gate_aligned"
+    }
+  ],
+  "frozen_source_sha256": {
+    "configuration.py": "353a4e498ea2806c400ea890f5185900ad3ab74571b7dc8a17f4aaf9a13af4cd",
+    "control.py": "00dd02965c5ee281105a51b9c41a56debacfd213f2b61000cd457d9f60256475",
+    "run_navigation.py": "1e564c7c31a6dcff4797c356ebea520e1e7bf206cd0dbcc5af6ac89def288006",
+    "nav_server.py": "300fe29994c30ed9f2437d68405f480158b915992782d3e062ab121d9b90e0db",
+    "nav_launch.py": "0ef8938a1ea86aec1261cb95611f6ed994ff3f41b446b2baa1c3bf20a59e21de",
+    "nav2.yaml": "9df7f4c91f41eeac6cc45ea21641fa1fb8532f091a822961f9299613659969b8",
+    "navigate.xml": "bd8abc31263a7ff7be360e2c95a88ee7d1b957e4441c070629b2e054393bce08",
+    "footprint.py": "df84f6be7e43a6dcb6569ffe503d6cdc7c10c0d7bceb8745998172d06da88e5e",
+    "geometry_profiles.json": "73b12f1d53947f4dd531309e1533cbb0e1795f65b0e34b596ba1aab14cb83812",
+    "runtime_geometry.py": "ed0385715542133eb23de632df201c10fbd31f3d3a47e15f087f6e33cc489b55",
+    "robot_envelope.py": "19452242c4b495c9820573f2641846854f30c81c21eec8e67d52d6815170a74a",
+    "scanner.py": "1691f93273546659ba22581c2b2eb2a4db86fa320bcb9dbc23b3e27d563efa3e",
+    "layout.py": "dd72fa1a80d89e247e7e388efc8fad75bc41604a1c0ea6040cabfb5bb2f3d5c7",
+    "missions.py": "cc983432b7c977be3bdb2072703e22453aa02623cee1db1f309caa6ce7f8191d",
+    "clock_math.py": "1dfaaafc1f321f621d6297c5feea16b98d01137f5e66e1351c3436192dc57d19",
+    "run_hidden.py": "61d8e8949fefea6a0b7f8ecb9b2b2a7cf1a1e306ab9bb91cbcf71feef136ed99",
+    "python.cmd": "5c9f77b006d01187e0738c242b93e90ada8a352ef7fc747bc67a72de98f8f023",
+    "start_nav.sh": "47fc8536bb0bef9081c20484821520015f4c8236ca89b67fd3b15f45c3104e96",
+    "analyze.py": "f651a20cd01ced12293b2e20604d47dbbe749bb729b2cb8f0df87575b390df6d",
+    "verify_robot_geometry.py": "c747f5647a33d802710fcae832c2b26f737bc4de51296e20ba7420b8401d3360",
+    "verify_trial.py": "330f22dac96da74c1aeb4b30149fb5d7cfe7b4f212e5148a0f60126a2e7a19e6",
+    "pipeline.py": "e80349a68e926f0d408e00f038056cd0012f95f4ab1bd8a370d233e0bf7592cc",
+    "settings.py": "1f2b3a255a0c40bfb10554630df42ec4420dccd49de8ebcc04dced51683ac09f",
+    "freeze.py": "6b25b35bf6932d72fd1e857f1c91e94064b13c97d1f21e4b39ff91bd8735490a",
+    "batch.py": "1b61dd3ed8dc128ea71ff89ca0d6d279830a783c230daadd542701b10a0447b6"
+  },
+  "effective_nav2_sha256": {
+    "baseline": "d37cf656770a2bc17f3120ea6d6ace1ceb00e51395611f323a6c92f51d15a462",
+    "mppi": "9844b65ec918eba772fa518c1fdf737e932619e964bd1cfa37bd3e42b4cf4f42"
+  },
+  "settings": {
+    "physics_hz": 200,
+    "nav_hz": 10,
+    "wall_adapter_wait_s": 0.1,
+    "budget_s": 120,
+    "bounds": [
+      -0.53,
+      0.38,
+      -0.37,
+      0.39
+    ],
+    "padding_m": 0.03,
+    "forward_mps": 0.3,
+    "reverse_mps": -0.1,
+    "lateral_mps": 0.2,
+    "planar_norm_mps": 0.3,
+    "yaw_radps": 0.7
+  },
+  "pilot_history": [
+    {
+      "label": "pilot1",
+      "outcome": "progress_failure_105",
+      "temperature": 0.3,
+      "path_follow_weight": 5,
+      "path_align_weight": 10
+    },
+    {
+      "label": "pilot2",
+      "outcome": "room_baseline_arrived",
+      "temperature": 0.1,
+      "path_follow_weight": 20,
+      "path_align_weight": 3
+    }
+  ],
+  "scope": "native Isaac simulation, no real robot connection",
+  "repeat_note": "two repetitions; not new randomized physics seeds; MPPI noise not fixed seed",
+  "shared_changes_vs_v4": [
+    "adapter wait40ms->100ms both",
+    "all stopping/capture frames logged",
+    "full costmap publishing both"
+  ],
+  "interpretation": "planner+controller+allowed-motion bundle, not isolated MPPI causation",
+  "infrastructure_note": "First evaluation snapshot rejected due LF/CRLF effective-config hash mismatch before any native trial; snapshot preserved. Effective YAML now written as explicit UTF8 bytes.",
+  "preflight_native_trial": "eval1_baseline_room_baseline preserved, not part of final16; float32 CSV representation max discrepancy2.39e-8 in validator, control unchanged",
+  "validator_precision_note": "10Hz float32 CSV shortest decimals vs200Hz Python float64 serialization; measured max2.3842e-8; tolerance3e-8m/s or rad/s. No physical/control change."
+}

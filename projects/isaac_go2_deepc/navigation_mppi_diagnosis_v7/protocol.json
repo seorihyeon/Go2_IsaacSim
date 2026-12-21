@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-11",
+  "trials": [
+    {
+      "label": "diag1",
+      "mode": "existing",
+      "scenario": "baseline",
+      "mission": "reverse_near"
+    },
+    {
+      "label": "diag1",
+      "mode": "reverse",
+      "scenario": "baseline",
+      "mission": "reverse_near"
+    },
+    {
+      "label": "diag1",
+      "mode": "preference",
+      "scenario": "baseline",
+      "mission": "reverse_near"
+    },
+    {
+      "label": "diag1",
+      "mode": "existing",
+      "scenario": "baseline",
+      "mission": "reverse_goal"
+    },
+    {
+      "label": "diag1",
+      "mode": "reverse",
+      "scenario": "baseline",
+      "mission": "reverse_goal"
+    },
+    {
+      "label": "diag1",
+      "mode": "preference",
+      "scenario": "baseline",
+      "mission": "reverse_goal"
+    },
+    {
+      "label": "diag2",
+      "mode": "preference",
+      "scenario": "baseline",
+      "mission": "reverse_near"
+    },
+    {
+      "label": "diag2",
+      "mode": "reverse",
+      "scenario": "baseline",
+      "mission": "reverse_near"
+    },
+    {
+      "label": "diag2",
+      "mode": "existing",
+      "scenario": "baseline",
+      "mission": "reverse_near"
+    },
+    {
+      "label": "diag2",
+      "mode": "preference",
+      "scenario": "baseline",
+      "mission": "reverse_goal"
+    },
+    {
+      "label": "diag2",
+      "mode": "reverse",
+      "scenario": "baseline",
+      "mission": "reverse_goal"
+    },
+    {
+      "label": "diag2",
+      "mode": "existing",
+      "scenario": "baseline",
+      "mission": "reverse_goal"
+    }
+  ],
+  "image": "isaac-go2-trace:v7",
+  "image_id": "sha256:4b046ff7b9d7b66101c2cefe5bba407414c03c36f3dd8416acc97f5322293068",
+  "frozen_source_sha256": {
+    "configuration.py": "99b46faedc698555e9b2821d5eca3cae157eda4d32a056c95ac429326162b529",
+    "control.py": "beee540a87617e07c9cd9ec1850c6ff9b2bd3a114ca50cca163698dc2debd91a",
+    "controller_contract.json": "2107bf436db158070bbc98c93c83a583d1ed13729c9f06713a659555e5e91976",
+    "pipeline.py": "a78848572959cf44f822f8e9c45a550c401b82cce1a82b8b375d486ff634d0ba",
+    "nav_server.py": "0c2d23e04dae1fac869f94e5982d04d46300a02ff39cddd5729e487baafa79b7",
+    "nav_launch.py": "0ef8938a1ea86aec1261cb95611f6ed994ff3f41b446b2baa1c3bf20a59e21de",
+    "run_navigation.py": "e4cd78f24d0b7a4104b88b3cd39c37acbcf77421dd0ab7108c89fde67609607d",
+    "run_branch.py": "ba597c93a6c784fe463ad1cc9b28bb347239fa0ca761e328ecea7162b8b1d1b9",
+    "run_hidden.py": "61d8e8949fefea6a0b7f8ecb9b2b2a7cf1a1e306ab9bb91cbcf71feef136ed99",
+    "python.cmd": "5c9f77b006d01187e0738c242b93e90ada8a352ef7fc747bc67a72de98f8f023",
+    "settings.py": "edf21ac8f45ff42d3d56b1af2ee378fff23a50459b8e694b514e8e64953b8bdb",
+    "footprint.py": "df84f6be7e43a6dcb6569ffe503d6cdc7c10c0d7bceb8745998172d06da88e5e",
+    "geometry_profiles.json": "73b12f1d53947f4dd531309e1533cbb0e1795f65b0e34b596ba1aab14cb83812",
+    "robot_envelope.py": "19452242c4b495c9820573f2641846854f30c81c21eec8e67d52d6815170a74a",
+    "runtime_geometry.py": "ed0385715542133eb23de632df201c10fbd31f3d3a47e15f087f6e33cc489b55",
+    "scanner.py": "1691f93273546659ba22581c2b2eb2a4db86fa320bcb9dbc23b3e27d563efa3e",
+    "layout.py": "dd72fa1a80d89e247e7e388efc8fad75bc41604a1c0ea6040cabfb5bb2f3d5c7",
+    "missions.py": "82bfe3a02f634cd24d64bace3375914d79e728348052d322cb872482fd741e5d",
+    "nav2.yaml": "9df7f4c91f41eeac6cc45ea21641fa1fb8532f091a822961f9299613659969b8",
+    "navigate.xml": "bd8abc31263a7ff7be360e2c95a88ee7d1b957e4441c070629b2e054393bce08",
+    "trace_sink.hpp": "235e9939e3dd9d35294b2eb24f6e551f9885a558e3f7c6b32d0e09564a85564b",
+    "instrument.py": "1887bbe9381e288adbb134a0aa66884db5683b11b7b0b4aadd221a05b1c92327",
+    "trace_io.py": "ec52791a97fa93b7ca9ae4be1fbd187f238167fd9be9de23e932331edda143b3",
+    "analyze_optimizer.py": "35c6e5c4e53c4f527a5ea5d92b3ca5858166edd5e2fa1534acc46e9018b35ffc",
+    "CMakeLists.txt": "71c9cdd81863bef9117eb96316913cc7bc2f3647908671a979322da8fea57cee",
+    "Dockerfile": "acc0ea78dc27be63403ace449f0306252db9dac337a97e408ebef67406c0ea49",
+    "critic/check_core.cpp": "3ab7a7a9cac1545c99cf0655e8dba431a78a433bd9bcf37fade34dedacce705c",
+    "critic/CMakeLists.txt": "ce7208fbff97c96be427cba4942803fc95ce86ceb4e3e84339502b4bfd15ab41",
+    "critic/critics.xml": "b14e94d012897f146f430c0a94728c7298f90eec245d1a8dd76d05dbd4edd615",
+    "critic/go2_goal_motion.cpp": "f4a42805854df48e76546ab78a5529487fa0392e3c87faf01a8c469f1625ae60",
+    "critic/goal_motion_core.hpp": "61dfb45b705582e4232582c872e55c886a3e3f88c158933f43249a8080d265ef",
+    "critic/package.xml": "ad681fdf109081f600658b88f9a5f3705e421c2361a8252bc891c6178c6e9138",
+    "instrumented/controller.cpp": "4a666ff612d085b6be1558ef3a99520dc282169f4d206584131c39e287e58869",
+    "instrumented/critic_manager.cpp": "5e398fa4bcc1b0f27b677eae095f2bc15333b5d5961e2bf0571dc96060a4996f",
+    "instrumented/noise_generator.cpp": "5d7e3899a56c6c0d49a0b6433e39d61affef7dcfd15b23911219bc14bd05224b",
+    "instrumented/optimizer.cpp": "5bdc9061116ce430b28f24c80e56281d3f9bc3f7370f4e7e9749ff48d72d7c80",
+    "instrumented/parameters_handler.cpp": "642ddc87fdd103dd8427adf20e24800c43c7ef3477e2f1a5d6c2a2114dddfca6",
+    "instrumented/path_handler.cpp": "4beec7d363648388420eab0ca5002b550c790bd90222182ece87bd3612d621fe",
+    "instrumented/trace_sink.hpp": "235e9939e3dd9d35294b2eb24f6e551f9885a558e3f7c6b32d0e09564a85564b",
+    "instrumented/trajectory_visualizer.cpp": "67521d5dbe15f879d4082076c34bd432736848a5239ef475900839e1164ec0f3",
+    "upstream/controller.cpp": "4a666ff612d085b6be1558ef3a99520dc282169f4d206584131c39e287e58869",
+    "upstream/critic_manager.cpp": "20c79d182dfdd7b507c91b0af53b732c48caf1fc467017d8e9056b6aa62f35d9",
+    "upstream/noise_generator.cpp": "5d7e3899a56c6c0d49a0b6433e39d61affef7dcfd15b23911219bc14bd05224b",
+    "upstream/optimizer.cpp": "b5a1a28e92e249126c8150cccec8a690f1fe3770459dff10ca82a251ea89e1d4",
+    "upstream/optimizer.hpp": "0ddab21414c6edf8cdb47724af3ee250603f64b40e53e6923569a1228445416a",
+    "upstream/parameters_handler.cpp": "642ddc87fdd103dd8427adf20e24800c43c7ef3477e2f1a5d6c2a2114dddfca6",
+    "upstream/path_handler.cpp": "4beec7d363648388420eab0ca5002b550c790bd90222182ece87bd3612d621fe",
+    "upstream/trajectory_visualizer.cpp": "67521d5dbe15f879d4082076c34bd432736848a5239ef475900839e1164ec0f3",
+    "upstream/utils.hpp": "6c6d0e8af68dfbf4e120b528721fb5692d84519a78c87579bbf2eded505c8a9e"
+  },
+  "effective_nav2_sha256": {
+    "existing": "5b2f13bf84583962f453f3a021c0008f7dadbfc163c8ed600416cf47e6892a32",
+    "reverse": "57b7cd0c89ca881e1d558f4620bbd3c3b21e78f57f95ae1af8b9861e41de0483",
+    "preference": "d5313be45eac450785647a1c7a2f3670a45a186395b3071d15533b0559b6263a"
+  },
+  "scope": "Native Go2 provided policy only, identical v6 geometry/constraints, noiseless exact pose, no hardware/realtime claim",
+  "branch_selection": "For each mode/mission, first repetition. First uniquely matched command row after1s |observed vx|<.015 and distance>.26 with weighted vx>-.12 and at least one valid strong rear candidate prefix. Pick maximum-weight candidate among eligible; no outcome-based selection.",
+  "candidate_selection": "Executed offset1; 10 controls (1s). Bounds vx[-.15,.3],vy+/- .2,wz+/-.7,norm<=.3. Firstvx<=-.12,absfirstvy<=.05,absfirstwz<=.1; meanprefixvx<=-.10,allprefixabsvy<=.10,abswz<=.3. Fullhorizon validity separately counted. Last candidate control not propagated in model, excluded from replay prefix.",
+  "branches": [
+    "recorded actual closed-loop next10 applied controls",
+    "frozen final filtered mean next10 controls",
+    "highest-weight eligible original candidate next10 controls"
+  ],
+  "branch_duration_s": 1.0,
+  "stop_duration_s": 2.0,
+  "replay_acceptance": "Same full19link pose history for prefix; last1s position max error<=1e-4m,quaternion components<=1e-3,last.1s linear-velocity difference<=.005m/s. If not matched, no causal claim.",
+  "branch_motion": "Net initial-body backward displacement>.025m over1s considered detectable initial response; not4s steady calibration. Fixed bounds/obstacle overlap/fall and stoppingmax all reported.",
+  "pilot": "One instrumented reverse_near pilot; used only to validate recording/reconstruction, excluded from12 final diagnostics"
+}

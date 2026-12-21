@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-12",
+  "development_seed": 8650,
+  "held_out_seeds": [
+    8731,
+    8732,
+    8733
+  ],
+  "trials": [
+    {
+      "label": "eval8731",
+      "seed": 8731,
+      "mission": "reverse_near",
+      "mode": "original",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8731",
+      "seed": 8731,
+      "mission": "reverse_near",
+      "mode": "identified",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8731",
+      "seed": 8731,
+      "mission": "reverse_near",
+      "mode": "prior",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8731",
+      "seed": 8731,
+      "mission": "reverse_goal",
+      "mode": "original",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8731",
+      "seed": 8731,
+      "mission": "reverse_goal",
+      "mode": "identified",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8731",
+      "seed": 8731,
+      "mission": "reverse_goal",
+      "mode": "prior",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8732",
+      "seed": 8732,
+      "mission": "reverse_near",
+      "mode": "original",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8732",
+      "seed": 8732,
+      "mission": "reverse_near",
+      "mode": "identified",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8732",
+      "seed": 8732,
+      "mission": "reverse_near",
+      "mode": "prior",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8732",
+      "seed": 8732,
+      "mission": "reverse_goal",
+      "mode": "original",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8732",
+      "seed": 8732,
+      "mission": "reverse_goal",
+      "mode": "identified",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8732",
+      "seed": 8732,
+      "mission": "reverse_goal",
+      "mode": "prior",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8733",
+      "seed": 8733,
+      "mission": "reverse_near",
+      "mode": "original",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8733",
+      "seed": 8733,
+      "mission": "reverse_near",
+      "mode": "identified",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8733",
+      "seed": 8733,
+      "mission": "reverse_near",
+      "mode": "prior",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8733",
+      "seed": 8733,
+      "mission": "reverse_goal",
+      "mode": "original",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8733",
+      "seed": 8733,
+      "mission": "reverse_goal",
+      "mode": "identified",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "eval8733",
+      "seed": 8733,
+      "mission": "reverse_goal",
+      "mode": "prior",
+      "scenario": "baseline",
+      "cohort": "rear"
+    },
+    {
+      "label": "reg8731",
+      "seed": 8731,
+      "mission": "lateral_goal",
+      "mode": "original",
+      "scenario": "baseline",
+      "cohort": "lateral"
+    },
+    {
+      "label": "reg8731",
+      "seed": 8731,
+      "mission": "lateral_goal",
+      "mode": "identified",
+      "scenario": "baseline",
+      "cohort": "lateral"
+    },
+    {
+      "label": "reg8731",
+      "seed": 8731,
+      "mission": "lateral_goal",
+      "mode": "prior",
+      "scenario": "baseline",
+      "cohort": "lateral"
+    }
+  ],
+  "image_id": "sha256:ca3566987aa1a1aae0ba79ca0e93e4d1b5c500d10480cf413cba6a1470b17dc1",
+  "frozen_source_sha256": {
+    "CMakeLists.txt": "b091e2b75c8c4db2ade7b29bc4148b8441f44646b3c1de88153d45a444d27981",
+    "Dockerfile": "b32e245fe0c4bbff9b886c36f90f43c81b9259b74d042608ecbb34f733951d0f",
+    "python.cmd": "5c9f77b006d01187e0738c242b93e90ada8a352ef7fc747bc67a72de98f8f023",
+    "run_hidden.py": "61d8e8949fefea6a0b7f8ecb9b2b2a7cf1a1e306ab9bb91cbcf71feef136ed99",
+    "pipeline.py": "0ab5c7aa3dd1b4533abfc29f4deb8ca8c838e882e58d4a0cfe254bc35f7d82ef",
+    "freeze.py": "d8cd03d274a837e912f1ba7e76a6234ec838c233e2708a7375d021b6e5f1dab3",
+    "configuration.py": "1c53052ab54b63c082317fe1ccf84e90164f0bcf6860ddc14778415d783d0382",
+    "control.py": "0d80319693362158607969145849a8ee5ce72124824ba63ef942d83e33a7e003",
+    "controller_contract.json": "ad9cfad554c53984c6f23f2cef1d8884dfdc4b2d9318f181044ec01b0da20362",
+    "contract_generated.hpp": "42de58d6775897da22687627583078353fd32c736c10185eb55a577c4f487574",
+    "command_core.hpp": "f8d914b3bc3ca942da0b1239449b52b7e4683c81313ca3e8d4250119afb62f0c",
+    "selection_core.hpp": "f670bc5caaa45ea0e3ca3dbb8e788ba1986f397b210e7c49f53f7b3f956bc8b5",
+    "selection_runtime.hpp": "f311cfde2763ad59102aa62fa9de3be9e71400724cbf6d3d9630d42d5f025c63",
+    "sync_gate.hpp": "7e5b1cf528f133deadba69979984d1924751b58525dc066c927bcda69ca2b8c3",
+    "trace_sink.hpp": "9f6b73aea7c357aa49f8f43ada55ea35c5f1e83da328f65762e3cca0880df26c",
+    "proposal_score.hpp": "d8ecd26d2f85e8cff6933a0d8dfbe852d549d28f175b547f179023e96a0c1c71",
+    "score_contract.hpp": "6a57682f466a14c9afcceb78bc394fe2e2eb0621a3348f83434b23d08cfe0ae9",
+    "response_model.json": "e029cceb657578335b87d7c025167030881a7bbedf739fd66057a2cb5e805b04",
+    "response_weights.hpp": "54faddf601a6d94c19f793fdf664f705015bd2e6d3727e9d9e21863872655320",
+    "settings.py": "16b0db68ab47579f41ee8a069c7fb73bffd638a4076e3a35c9a1beb393ca7372",
+    "nav_server.py": "79daae8040031a32a9d1eb8fb40a217b72c912e71cf10b770a273363c9172313",
+    "nav_launch.py": "0ef8938a1ea86aec1261cb95611f6ed994ff3f41b446b2baa1c3bf20a59e21de",
+    "navigate.xml": "bd8abc31263a7ff7be360e2c95a88ee7d1b957e4441c070629b2e054393bce08",
+    "nav2.yaml": "9df7f4c91f41eeac6cc45ea21641fa1fb8532f091a822961f9299613659969b8",
+    "run_navigation.py": "6d6021a5ca52723a138a021607756a38cbb8e1185430545829f9eb4aefd9439f",
+    "layout.py": "dd72fa1a80d89e247e7e388efc8fad75bc41604a1c0ea6040cabfb5bb2f3d5c7",
+    "missions.py": "82bfe3a02f634cd24d64bace3375914d79e728348052d322cb872482fd741e5d",
+    "scanner.py": "1691f93273546659ba22581c2b2eb2a4db86fa320bcb9dbc23b3e27d563efa3e",
+    "footprint.py": "df84f6be7e43a6dcb6569ffe503d6cdc7c10c0d7bceb8745998172d06da88e5e",
+    "geometry_profiles.json": "73b12f1d53947f4dd531309e1533cbb0e1795f65b0e34b596ba1aab14cb83812",
+    "runtime_geometry.py": "ed0385715542133eb23de632df201c10fbd31f3d3a47e15f087f6e33cc489b55",
+    "robot_envelope.py": "19452242c4b495c9820573f2641846854f30c81c21eec8e67d52d6815170a74a",
+    "stopping.py": "636e861a31c8a0c79bb49a44ab12eeb450609fadd6535c78bbd10964fdf2e898",
+    "clock_math.py": "1dfaaafc1f321f621d6297c5feea16b98d01137f5e66e1351c3436192dc57d19",
+    "start_nav.sh": "a9642b2aba5bc27ffbe8d07784a509f196b46e1fe5e3c8ad829602e9ef44acc1",
+    "verify_v11.py": "34b1d8c346ce20a853d508a29996be965fde5640eddf8216da02d0b5d0194cf5",
+    "audit_common.py": "e4ed6f7c83a3f66e2290e3f4e264507eaadb47e9024c295387325e5b4d0be316",
+    "actuation_audit.py": "466196532308ed2763da46a6ee8e27f5f0f7e5b46c299b18f3c3f8474887c079",
+    "trace_io.py": "ec52791a97fa93b7ca9ae4be1fbd187f238167fd9be9de23e932331edda143b3",
+    "response_numpy.py": "355aab0e1128fff445cbbe2579a1ef4678d5dc5fc192d86d42e11b14b41e768a",
+    "analyze.py": "f991ea3147b79259b5d4ba427b44828f84f68866595f511ae26c07c14f6dbb32",
+    "verify_robot_geometry.py": "c747f5647a33d802710fcae832c2b26f737bc4de51296e20ba7420b8401d3360",
+    "batch_v11.py": "2d674443a0698e69a003866e097a9850136836eff9d6eede219374cfc5bab3b4",
+    "stagnation_analysis.py": "b1ab5e81a70100a93d52529f330538ae1407d139eeaaa43b1cb19bc0a37631b9",
+    "stall_metrics.py": "c8b41cba423aa111291bcb9e3a39fd181dd9912857a49486b8844ad88e9c4fd2",
+    "instrumented/command_core.hpp": "f8d914b3bc3ca942da0b1239449b52b7e4683c81313ca3e8d4250119afb62f0c",
+    "instrumented/contract_generated.hpp": "42de58d6775897da22687627583078353fd32c736c10185eb55a577c4f487574",
+    "instrumented/controller.cpp": "2ed0047d4bcb31d732a895d486b768c9d234fa50419fed59c29ac320056fbf54",
+    "instrumented/critic_manager.cpp": "5e398fa4bcc1b0f27b677eae095f2bc15333b5d5961e2bf0571dc96060a4996f",
+    "instrumented/noise_generator.cpp": "eaa3a9f4875f4b897c9a42a0099c9e3b90cda4075894d171e2664a06e6a44de8",
+    "instrumented/optimizer.cpp": "c2e392318f2ab1eea02632c61bc93fb56e3f272139f79b1fca0e313e237b51e5",
+    "instrumented/parameters_handler.cpp": "642ddc87fdd103dd8427adf20e24800c43c7ef3477e2f1a5d6c2a2114dddfca6",
+    "instrumented/path_handler.cpp": "4beec7d363648388420eab0ca5002b550c790bd90222182ece87bd3612d621fe",
+    "instrumented/proposal_score.hpp": "d8ecd26d2f85e8cff6933a0d8dfbe852d549d28f175b547f179023e96a0c1c71",
+    "instrumented/response_weights.hpp": "54faddf601a6d94c19f793fdf664f705015bd2e6d3727e9d9e21863872655320",
+    "instrumented/score_contract.hpp": "6a57682f466a14c9afcceb78bc394fe2e2eb0621a3348f83434b23d08cfe0ae9",
+    "instrumented/selection_core.hpp": "f670bc5caaa45ea0e3ca3dbb8e788ba1986f397b210e7c49f53f7b3f956bc8b5",
+    "instrumented/selection_runtime.hpp": "f311cfde2763ad59102aa62fa9de3be9e71400724cbf6d3d9630d42d5f025c63",
+    "instrumented/sync_gate.hpp": "7e5b1cf528f133deadba69979984d1924751b58525dc066c927bcda69ca2b8c3",
+    "instrumented/trace_sink.hpp": "9f6b73aea7c357aa49f8f43ada55ea35c5f1e83da328f65762e3cca0880df26c",
+    "instrumented/trajectory_visualizer.cpp": "67521d5dbe15f879d4082076c34bd432736848a5239ef475900839e1164ec0f3"
+  },
+  "effective_yaml_sha256": {
+    "original": "9d9ca59e495579de8c3e09db3ca9114344123c83010295c5ab07f32bfae6331a",
+    "identified": "9d9ca59e495579de8c3e09db3ca9114344123c83010295c5ab07f32bfae6331a",
+    "prior": "9d9ca59e495579de8c3e09db3ca9114344123c83010295c5ab07f32bfae6331a"
+  },
+  "mode_ids": {
+    "original": 0,
+    "command": 1,
+    "identified": 2,
+    "prior": 3
+  },
+  "objective": "Finite slots q_i=1/2000, min_w w.J+T KL(w||q); numerically critic-only softmax/removing cross on same bank; not exact continuous mixed-proposal importance correction",
+  "unchanged_parent": "navigation_command_model_v10",
+  "model_sha256": "e029cceb657578335b87d7c025167030881a7bbedf739fd66057a2cb5e805b04",
+  "success": "Existing arrival+stopping criterion preserved; final<=.25m separately; stable near-goal resolution requires prior3/3 both criteria",
+  "stall_definition": "Nonoverlap complete1s outside.25m;source ACK for each ended interval is previous row,fresh0 throughout;>=80% applied planar-command norm>=.03;goal-distance gain<.02=>progress-stall;also mean actual planar speed<.01=>translation-stall",
+  "rules": [
+    "No tuning or model/sampler changes after evaluation",
+    "No automatic rerun of incomplete trial",
+    "Same input caps,norm,slew,SG,guard,27colliders,pad,goals,progress checker and five critics",
+    "A retains original cross; legacyNN versus priorNN isolates score change on identical algorithm components,not identical closed-loop future banks",
+    "Seeds vary optimizer noise only; physical plant fixed; physics pauses during compute",
+    "Terminal/emergency zero slew exceptions counted"
+  ]
+}

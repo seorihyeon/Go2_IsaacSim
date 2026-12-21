@@ -1,0 +1,144 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go2 평지 보행 · 실험 23</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f6;color:#162c38;font:15px/1.55 'Segoe UI','Malgun Gothic',sans-serif;font-variant-numeric:tabular-nums;margin:0}main{max-width:1140px;margin:auto;padding:30px 24px 60px}header,.bar,.buttons,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin-bottom:18px}
+small,.muted,footer{color:#5a707c;font-size:13px}h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:-1px}h2{font-size:17px}small{letter-spacing:1.4px;font-weight:700;color:#007565}button,select{font:inherit;color:inherit;border:1px solid #c8d4db;background:white;padding:7px 11px;border-radius:7px;cursor:pointer}button:hover{background:#e6f7f3}button.active,#play{background:#006b61;color:white;border-color:#006b61}#play{min-width:82px}.box{background:white;border:1px solid #dbe4e7;border-radius:14px;overflow:hidden}.grid{display:grid;grid-template-columns:1fr 297px}#scene{position:relative;min-height:355px;background:linear-gradient(#122331,#233d4c);overflow:hidden;touch-action:none;cursor:grab}#scene canvas{width:100%;height:100%;position:absolute;inset:0}#overlay{position:absolute;inset:17px 20px;display:flex;justify-content:space-between;flex-direction:column;pointer-events:none;color:#c3d8e5;font-size:13px}#overlay b{color:white;font-weight:600}#overlay .bar:last-child{font-size:12px}aside{padding:17px 20px}aside h2{margin-bottom:8px}.row{margin:12px 0}.track{background:#ecf1f4;height:6px;border-radius:3px;margin-top:4px}.fill{height:6px;border-radius:3px}.read{padding-top:11px;border-top:1px solid #e5eaed;margin-top:15px}.read .bar{margin-top:3px}.read b{font-size:17px}nav{padding:13px 16px;border-top:1px solid #e1eaef}input{flex:1;min-width:100px;accent-color:#007668}#time{width:78px;text-align:right}article{margin-top:16px;padding:18px 22px}.big{font-size:22px;letter-spacing:-.6px;font-weight:650}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}#chart{width:100%;height:130px;display:block;cursor:crosshair}.legend{font-size:13px;color:#536b79}.legend b{color:#007667}table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{border-bottom:1px solid #e4ebee;padding:8px 9px}th{font-size:13px;color:#526774}tbody tr{cursor:pointer}tr.pick,tbody tr:hover{background:#e6f6f2}footer{margin-top:14px}a{color:#007065}#msg{color:#fff}
+@media(max-width:800px){main{padding:14px}.grid{grid-template-columns:auto}#scene{min-height:290px}.metrics{grid-template-columns:1fr 1fr}aside{padding:12px}.buttons{gap:4px}article{padding:12px}}
+</style>
+<main><header><div><small>GO2 &nbsp; / &nbsp; ISAAC SIM 6.2 &nbsp; · &nbsp; 23</small><h1>평지 보행 실험</h1><p class="muted">대각선 보행 생성기 · 역기구학 · 관절 PD와 몸체 자세 보정</p></div>
+<div class="buttons" id="speeds"><select id="phase" aria-label="출발 위상"><option value="0">위상 0%</option><option value="1">위상 25%</option><option value="2">위상 50%</option></select></div></header>
+<section class="box">
+<div class="grid"><div id="scene">
+<canvas id="floor"></canvas><canvas id="robot"></canvas>
+<div id="overlay"><div class="bar"><b id="stage"></b><span id="pos"></span></div><span id="msg"></span>
+<div class="bar"><span>측정 자세 3D 재생 · 드래그로 회전</span><span>격자 10 cm</span></div></div></div>
+<aside><div class="bar"><h2>발별 수직 접촉력</h2><span class="muted">N</span></div><div id="loads"></div>
+<div class="read"><div class="bar">전진 속도 <b id="speed"></b></div><div class="bar">몸체 기울기 <b id="tilt"></b></div><div class="bar">횡방향 위치 <b id="side"></b></div></div></aside></div>
+<nav><button id="play">재생</button><select id="rate" aria-label="재생 배속"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option></select>
+<input type="range" id="scrub" min="0" max="479" value="176" aria-label="시점"><span id="time"></span><button id="reset">시점 초기화</button></nav>
+</section>
+<article class="box"><div class="bar"><h2>한 시행의 전진 속도</h2><div class="legend"><b>━ 측정</b>　┄ 명령　 ·　출발 기준 시간 (s)</div></div>
+<div class="metrics" id="metrics"></div><canvas id="chart"></canvas></article>
+<article class="box"><div class="bar"><h2>속도와 출발 위상별 실험</h2><span class="muted">행을 선택하면 재생에 반영됩니다.</span></div>
+<div style="overflow-x:auto;margin:10px 0"><table><thead><tr><th>명령 (m/s)</th><th>위상</th><th>정속 평균 (m/s)</th><th>전진 (m)</th><th>최대 횡이탈 (cm)</th><th>최대 기울기</th><th>미끄럼¹ (mm)</th><th>판정</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="muted">정지 1.6초 후 출발해 6.4초간 가감속을 포함해 걸은 뒤 1.6초간 정지합니다. 정속 구간은 출발 후 0.8~5.6초입니다. ¹ 수직력 1 N을 넘는 동안 발 하단의 수평 속력으로 추정한 발당 한 주기 평균입니다.</p></article>
+<footer>자유 몸체 · CPU PhysX 200 Hz · 15.019 kg · 평지 직진 · 물리 엔진의 자세와 속도 피드백 사용<br>실제 링크 자세를 50 Hz로 추출해 단순화한 USD 메시로 표시합니다. 수치 판정은 200 Hz 원자료 기준입니다. <a href="README.md">방법과 한계</a> · <a href="raw/summary.csv">결과 CSV</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),data=/*DATA*/,mesh=/*MESH*/;
+function decode(s,C){const raw=atob(s),a=new Uint8Array(raw.length);for(let i=0;i<a.length;i++)a[i]=raw.charCodeAt(i);return new C(a.buffer)}
+data.forEach(o=>{o.pose=decode(o.links,Float32Array);o.s=decode(o.statsSeries,Float32Array)});
+let run=3,frame=176,playing=false,az=.47,el=.24,scale,cx,cy,origin;
+const legs=['왼쪽 앞발','오른쪽 앞발','왼쪽 뒷발','오른쪽 뒷발'],colors=['#008e80','#ca7226','#ca7226','#008e80'];
+$('loads').innerHTML=legs.map((l,i)=>'<div class="row"><div class="bar"><span>'+l+'</span><b id="n'+i+'"></b></div><div class="track"><div class="fill" style="background:'+colors[i]+'" id="f'+i+'"></div></div></div>').join('');
+const gl=$('robot').getContext('webgl',{antialias:true,preserveDrawingBuffer:true});
+let shapes=[],u={};
+if(gl){
+const pr=gl.createProgram();
+function shader(type,src){let sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(pr,sh)}
+shader(gl.VERTEX_SHADER,`attribute vec3 point, normal;
+uniform vec4 q,cam;uniform vec3 shift;uniform vec2 zoom;varying vec3 N;varying vec3 P;
+vec3 rot(vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
+void main(){
+ N=rot(normal);P=point;vec3 w=rot(point)+shift;
+ float a=w.x*cam.x+w.y*cam.y,b=w.x*cam.y-w.y*cam.x;
+ gl_Position=vec4(a*zoom.x,(w.z*cam.z-b*cam.w)*zoom.y,-.4*(b*cam.z+w.z*cam.w),1.);
+}`);
+shader(gl.FRAGMENT_SHADER,`precision highp float;
+varying vec3 N;varying vec3 P;uniform vec3 color;uniform vec4 cam;uniform float part;
+void main(){vec3 n=normalize(N);vec3 eye=vec3(cam.y*cam.z,-cam.x*cam.z,cam.w);
+ if(dot(n,eye)<0.)n=-n;
+ vec3 sun=normalize(vec3(.35,-.52,.83));float diff=max(0.,dot(sun,n));
+ float rim=pow(1.-max(dot(n,eye),0.),3.);
+ vec3 a=color;if(part<.5&&(P.x>.28||P.z<-.044))a=vec3(.19,.25,.31);
+ float spec=pow(max(0.,dot(n,normalize(sun+eye))),30.);
+ gl_FragColor=vec4(a*(.48+.48*diff+.13*n.z)+vec3(.18,.21,.24)*rim+.20*spec,1.);
+}`);
+gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
+for(let name of ['q','shift','cam','color','zoom','part'])u[name]=gl.getUniformLocation(pr,name);
+function buffer(kind,a){const b=gl.createBuffer();gl.bindBuffer(kind,b);gl.bufferData(kind,a,gl.STATIC_DRAW);return b}
+for(let [id,p,t] of mesh){
+ const v=Float32Array.from(decode(p,Int16Array),x=>x/60000),e=decode(t,Uint16Array),n=new Float32Array(v.length);
+ for(let i=0;i<e.length;i+=3){let a=e[i]*3,b=e[i+1]*3,c=e[i+2]*3;
+ let x=v[b]-v[a],y=v[b+1]-v[a+1],z=v[b+2]-v[a+2],X=v[c]-v[a],Y=v[c+1]-v[a+1],Z=v[c+2]-v[a+2];
+ for(let j of [a,b,c]){n[j]+=y*Z-z*Y;n[j+1]+=z*X-x*Z;n[j+2]+=x*Y-y*X}}
+ for(let i=0;i<n.length;i+=3){let s=Math.hypot(n[i],n[i+1],n[i+2])||1;for(let j=i;j<i+3;j++)n[j]/=s}
+ shapes.push([id,buffer(gl.ARRAY_BUFFER,v),buffer(gl.ARRAY_BUFFER,n),buffer(gl.ELEMENT_ARRAY_BUFFER,e),e.length])
+}
+for(let key of ['point','normal']){u[key]=gl.getAttribLocation(pr,key);gl.enableVertexAttribArray(u[key])}
+gl.enable(gl.DEPTH_TEST)
+}
+function ctx(id){const c=$(id),w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=w*d;c.height=h*d}
+const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return [g,w,h]}
+function project(x,y,z){x-=origin;return [cx+scale*(Math.cos(az)*x+Math.sin(az)*y),cy-scale*((z-.195)*Math.cos(el)-(Math.sin(az)*x-Math.cos(az)*y)*Math.sin(el))]}
+function line(g,a,b,c,w=1){g.beginPath();g.moveTo(...a);g.lineTo(...b);g.lineWidth=w;g.strokeStyle=c;g.stroke()}
+function drawBody(p,s){
+ const [g,w,h]=ctx('floor');cx=w/2;cy=h/2;scale=Math.min(w/1.11,h/.67);origin=p[0]+.035;
+ for(let j=-20;j<=20;j++){const x=Math.round(origin*10)/10+j/10,y=j/10;
+ line(g,project(x,-3,0),project(x,3,0),'#9ebccb24');line(g,project(origin-3,y,0),project(origin+3,y,0),j?'#9ebccb24':'#95d5ce55')}
+ function disk(x,y,r,c){g.fillStyle=c;g.beginPath();g.ellipse(...project(x,y,0),r*scale,r*scale*Math.sin(el),0,0,7);g.fill()}
+ for(let i=0;i<16;i++)disk(p[0],p[1],.31-i*.012,'#0615220c');
+ for(let i=0;i<4;i++)if(s[5+i]>1){let k=(15+i)*7;disk(p[k],p[k+1],.048,i===0||i===3?'#47efd4':'#ffb966')}
+ if(!gl){
+ for(let [a,b] of [[1,2],[4,5],[1,4],[2,5],[0,3],[1,6],[2,7],[4,9],[5,10],[6,11],[7,12],[9,13],[10,14],[11,15],[12,16],[13,17],[14,18]])line(g,project(...p.slice(7*a,7*a+3)),project(...p.slice(7*b,7*b+3)),'#b2cfdb',5);
+ $('msg').innerText='WebGL 미지원 · 링크 중심선 표시';return}
+ const c=$('robot');if(c.width!=$('floor').width||c.height!=$('floor').height){c.width=$('floor').width;c.height=$('floor').height}
+ gl.viewport(0,0,c.width,c.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniform4f(u.cam,Math.cos(az),Math.sin(az),Math.cos(el),Math.sin(el));gl.uniform2f(u.zoom,scale*2/w,scale*2/h);
+ for(let [i,v,n,e,count] of shapes){
+  let k=i*7;gl.uniform4fv(u.q,p.subarray(k+3,k+7));gl.uniform3f(u.shift,p[k]-origin,p[k+1],p[k+2]-.195);
+  gl.uniform1f(u.part,i);gl.uniform3fv(u.color,i===0?[.78,.85,.89]:i<6?[.33,.42,.49]:i<11?[.65,.72,.77]:i<15?[.39,.49,.55]:[.12,.18,.23]);
+  for(let [a,b] of [[u.point,v],[u.normal,n]]){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(a,3,gl.FLOAT,false,0,0)}
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)
+ }}
+</script>
+<script>
+const fixed=(x,n=2)=>x.toFixed(n);
+function chart(series){
+ const [g,w,h]=ctx('chart'),X=i=>32+i*(w-42)/1920,Y=v=>h-33-v*(h-42)/.8;
+ g.fillStyle='#ebf7f4';g.fillRect(X(480),0,X(1440)-X(480),h-20);
+ g.font='12px Segoe UI';g.fillStyle='#506b78';
+ for(let n of [0,.3,.6]){line(g,[32,Y(n)],[w-10,Y(n)],'#c9d9df');g.fillText(n.toFixed(1),1,Y(n)+4)}
+ for(let n=-1;n<8;n++){let x=X((n+1.6)*200);g.fillText(n,x-4,h-4)}
+ for(let s of [3,2]){g.beginPath();g.strokeStyle=s===3?'#008879':'#d7802d';g.setLineDash(s===2?[5,4]:[]);g.lineWidth=s===2?2:1.6;
+ for(let i=0;i<1920;i++)g.lineTo(X(i),Y(series[13*i+s]));g.stroke()}
+ g.setLineDash([]);line(g,[X(4*frame),0],[X(4*frame),h-19],'#18394c',1.5);
+}
+function render(){
+ const o=data[run],j=frame*4*13,p=o.pose.subarray(frame*133,(frame+1)*133),s=o.s.subarray(j,j+13);
+ drawBody(p,s);chart(o.s);$('scrub').value=frame;
+ $('speed').innerText=fixed(s[3])+' m/s';$('tilt').innerText=fixed(s[4],1)+'°';$('side').innerText=fixed(p[1]*100,1)+' cm';
+ $('time').innerText=fixed(s[0])+' s';$('pos').innerText='전진 '+fixed(s[1])+' m';
+ $('stage').innerText=['준비','가속','정속 명령','감속','정지'][[80,120,360,400,480].findIndex(k=>frame<k)];
+ for(let i=0;i<4;i++){$('n'+i).innerText=fixed(Math.max(0,s[5+i]),1);$('f'+i).style.width=Math.min(100,s[5+i]/1.4)+'%'}
+}
+const cols=['speed','phase','forward_mps','travel_m','max_side_cm','max_tilt_deg','slip_mm_per_leg_cycle','pass_walk'];
+for(let [j,o] of data.entries()){
+ const row=$('results').insertRow();row.onclick=()=>choose(j);
+ for(let key of cols){let v=o.stats[key];row.insertCell().innerText=key==='phase'?v*100+'%':key==='pass_walk'?v?'통과':'미달':fixed(v,key==='forward_mps'?3:2)+(key==='max_tilt_deg'?'°':'')}
+}
+for(let i=0;i<3;i++){let btn=document.createElement('button');btn.innerText=fixed(data[i*3].stats.speed)+' m/s';btn.onclick=()=>choose(i*3+run%3);$('speeds').insertBefore(btn,$('phase'))}
+function choose(j){
+ run=j;let s=data[j].stats;
+ $('phase').value=run%3;
+ Array.from($('results').rows).forEach((r,i)=>r.classList.toggle('pick',i===j));
+ document.querySelectorAll('#speeds button').forEach((el,i)=>el.classList.toggle('active',i===Math.floor(j/3)));
+ $('metrics').innerHTML=[['정속 평균',fixed(s.forward_mps,3)+' m/s'],['전진 거리',fixed(s.travel_m)+' m'],['최대 횡이탈',fixed(s.max_side_cm)+' cm'],['토크 제한 비율',fixed(s.clip_pct,3)+'%']].map(([a,b])=>'<div><span class="muted">'+a+'</span><div class="big">'+b+'</div></div>').join('');
+ render()
+}
+let tick=0,base=0;
+function play(on){
+ playing=on;$('play').innerText=on?'멈춤':'재생';
+ if(on){if(frame>=479)frame=0;tick=performance.now();base=frame;requestAnimationFrame(animate)}
+}
+function animate(now){if(!playing)return;let n=Math.floor(base+(now-tick)*.05*Number($('rate').value))%480;if(n!==frame){frame=n;render()}requestAnimationFrame(animate)}
+$('play').onclick=()=>play(!playing);$('rate').onchange=()=>{tick=performance.now();base=frame};
+$('phase').onchange=()=>choose(run-run%3+Number($('phase').value));
+$('scrub').oninput=e=>{play(false);frame=Number(e.target.value);render()};
+$('chart').onclick=e=>{play(false);frame=Math.max(0,Math.min(479,Math.round((e.offsetX-32)*480/($('chart').clientWidth-42))));render()};
+$('reset').onclick=()=>{az=.47;el=.24;render()};
+let drag;$('scene').onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el];$('scene').setPointerCapture(e.pointerId)};
+$('scene').onpointermove=e=>{if(drag){az=drag[2]+(e.clientX-drag[0])*.008;el=Math.min(1.48,Math.max(.035,drag[3]+(e.clientY-drag[1])*.008));render()}};
+$('scene').onlostpointercapture=()=>drag=null;window.addEventListener('resize',render);choose(3);
+</script></html>

@@ -1,0 +1,62 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go2 · 관측 오차와 실내 주행</title>
+<style>
+*{box-sizing:border-box}body{background:#f0f3f4;color:#193543;font:16px/1.68 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;margin:0}main{max-width:1190px;margin:auto;padding:28px 20px 60px}
+header,article{background:white;border:1px solid #d6e0e4;padding:25px 30px;border-radius:16px;margin-bottom:18px}header{color:#fff;background:#112f40}header p{color:#daebed}header small{font:700 14px Consolas,monospace;letter-spacing:1.6px;color:#8ae0d4}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,36px);line-height:1.35;margin:9px 0;letter-spacing:-1.1px}h2{font-size:22px;letter-spacing:-.7px}h3{font-size:17px}p+p,details p{margin-top:10px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px;padding-top:15px;border-top:1px solid #486170;gap:12px}.metrics span{display:block;font-size:14px;color:#cfdee4}.metrics b{display:block;font-size:23px;letter-spacing:-.6px}
+nav,.row,.actions,.legend{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row{justify-content:space-between;margin:8px 0}.legend{gap:15px;font-size:14px;color:#384f61}.legend span:before{display:inline-block;vertical-align:middle;content:"";width:23px;margin-right:6px;border-top:3px solid #08766c}.legend .est:before{border-top:3px dashed #b84d09}.legend .ideal:before{border-top:3px solid #7986ad}
+button,select{font:600 14px "Malgun Gothic",sans-serif;background:#fff;color:#234353;border-radius:7px;border:1px solid #a8bcc5;cursor:pointer;padding:9px 13px}button:hover,select:hover{background:#eef5f7}button[aria-pressed=true],#play{background:#08665f;color:white;border-color:#08665f}:focus-visible{outline:2px solid #d46520;outline-offset:3px}
+#map,#target{display:block;background:#f6f9fa;border-radius:12px;width:100%}#map text,#target text{fill:#203c4b;font:600 15px "Malgun Gothic",sans-serif}.desk{fill:#d7cbb2;stroke:#ae9a79;stroke-width:1.2}.seat{fill:#98a7b4;stroke:#697d88}.back{fill:#516a79}.shift,.blocker{fill:#eda14f;stroke:#944816}.plain,.true,.estimate{fill:none;stroke-linecap:round;stroke-linejoin:round}.plain{stroke:#7986ad;stroke-width:3.7}.true{stroke:#00776b;stroke-width:4.4}.estimate{stroke:#b64a05;stroke-width:2;stroke-dasharray:6 5}
+.actions{margin:12px 0}input{flex:1;min-width:100px;accent-color:#08766c}#clock{font:16px Consolas,monospace}.small,footer,#caption{color:#476271;font-size:14px}.note{padding:13px 16px;background:#ebf6f4;border-left:4px solid #0b796b;margin:14px 0 8px}.warn{background:#fff4e8;border-color:#ca7437}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{text-align:right;border-bottom:1px solid #dbe5e9;padding:9px 10px}th{background:#edf3f6;color:#365061;font-size:13px}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto;margin:14px 0}.good{color:#006d61;font-weight:bold}.bad{color:#a3411b;font-weight:bold}a,summary{color:#165d87;text-underline-offset:3px}summary{cursor:pointer;font-weight:bold;margin-top:13px}.focus{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;align-items:center;margin-top:15px}.focus>div{min-width:0}#point{font-size:15px;background:#f5f8fa;padding:10px 14px;border-radius:8px}.focus p{font-size:15px}body{font-variant-numeric:tabular-nums}
+@media(max-width:780px){main{padding:10px}header,article{padding:16px 13px}.metrics{grid-template-columns:1fr 1fr}.metrics b{font-size:20px}.legend{font-size:12px;gap:8px}button,select{font-size:13px;padding:8px 9px}h2{font-size:19px}.focus{display:block}#target{margin-top:10px}}
+</style></head><body><main>
+<header><small>GO2 &nbsp; / &nbsp; ISAAC SIM &nbsp; / &nbsp; 19 &nbsp; · &nbsp; 2026.12.12</small>
+<h1>위치와 거리 측정이 흔들릴 때의 실내 주행</h1>
+<p>@LEAD@</p><div class="metrics">@METRICS@</div></header>
+<article>
+<div class="row"><h2>의자 사이와 외곽 통로에서의 실제 경로</h2><a id="gif" href="#">선택한 주행 영상</a></div>
+<div class="row"><nav><button data-room="baseline">기본 배치</button><button data-room="pulled_chairs">의자 인출</button><button data-room="blocked_main">주통로 차단</button><button data-room="hold">정체 시험</button></nav><select id="seed" aria-label="시행 seed"></select></div>
+<div class="row"><strong id="headline"></strong><div class="legend"><span>오차 조건의 실제 이동</span><span class="est">제어기가 본 위치</span><span class="ideal">무잡음 주행</span></div></div>
+<svg id="map" viewBox="0 0 1000 555" role="img" aria-label="시뮬레이션 방과 경로 비교"><defs>
+<pattern id="grid" width="69" height="69" patternUnits="userSpaceOnUse"><path d="M0 69V0H69" fill="none" stroke="#e1e9ed" stroke-width="1.4"/></pattern></defs>
+<rect x="23.9" y="21.7" width="952.2" height="510.6" fill="white" stroke="#4c6476" stroke-width="4"/><rect x="23.9" y="21.7" width="952.2" height="510.6" fill="url(#grid)"/>
+<g id="objects"></g><polyline id="ref" class="plain"/><polyline id="future" class="true" opacity=".22"/><polyline id="past" class="true"/><polyline id="estimated" class="estimate"/>
+<circle cx="92.9" cy="125.2" r="6" fill="#182f46"/><text x="71" y="106">입구</text>
+<circle cx="896.75" cy="466.75" r="17.25" fill="#df8554" fill-opacity=".12" stroke="#a14b25" stroke-width="2"/><text x="922" y="510">목표</text>
+<g id="robot"><rect x="-36.57" y="-26.91" width="62.79" height="52.44" fill="#0f9387" fill-opacity=".22" stroke="#005f5c" stroke-width="3"/><path d="M19 0L-10 -10L-5 0L-10 10Z" fill="#005f5c" stroke="white" stroke-width="1.7"/></g>
+<g id="guess"><rect x="-36.57" y="-26.91" width="62.79" height="52.44" fill="none" stroke="#b64a05" stroke-width="2" stroke-dasharray="6 4"/></g>
+<path d="M56 493v7h69v-7" stroke="#203c4b" stroke-width="3" fill="none"/><text x="78" y="488">1 m</text></svg>
+<div class="actions"><button id="play">재생</button><input id="progress" aria-label="주행 시각" type="range" min="0"><span id="clock"></span><button id="near">최소 간격</button><button id="stopAt">정지 명령</button></div>
+<div id="point"></div>
+<div class="row"><span class="small">4배속 · 주황색 가구는 이동한 의자 또는 카트 · 음영 사각형은 Go2 충돌 형상</span><a id="log" href="#">제어 기록 CSV</a></div>
+<div class="focus"><div><h3>목표 기준 최종 위치</h3><p id="endpoint"></p><p class="small">반경 25 cm와 35 cm 원은 목표 위치를 중심으로 그렸다. 주황 점은 정지 명령 시점의 추정 위치, 청록 점은 추가 관찰이 끝난 실제 위치, 회청색 점은 무잡음 시험의 실제 최종 위치다. 주행별로 정지 시각은 다르다. 미도달 시험은 전체 거리에 맞춰 축척을 바꿨다.</p></div>
+<svg id="target" viewBox="0 0 400 304" role="img" aria-label="목표 주변 확대도"></svg></div>
+<p id="caption"></p>
+<h3 style="margin-top:18px">영 명령 이후 몸통이 움직인 거리</h3>
+<p class="small">선택한 배치와 seed에서 명령이 0으로 유지되기 시작한 지점부터의 변위다. 가로축은 정지 명령 후 시간이다. 미도달 시험에서는 강제 정지 후의 변위다. 목표까지 남은 거리와 구분한다.</p>
+<svg id="zero" viewBox="0 0 950 200" role="img" aria-label="정지 후 몸통 변위 비교" style="width:100%;display:block"></svg>
+<div class="row"><span class="legend"><span>관측 오차</span><span class="ideal">무잡음</span></span><strong id="maxMove"></strong></div></article>
+<article><h2>무잡음과 관측 오차 조건 비교</h2><p>같은 배치·같은 MPPI seed끼리 짝지었다. 값은 무잡음 → 관측 오차 순서다. 정체 시험은 일반 주행 집계에 포함하지 않았다.</p>
+@COMPARISON@<div class="note warn">@INTERPRET@</div>@TRIALS@
+<p class="small">기존 v18 무잡음 기록의 파일 해시와 최초 후보 행렬을 대조했다. 제어기는 고정했지만 두 시험의 ROS 메시지 수신 순서까지 일치하지는 않는다. 이 비교에는 두 오차의 결합 효과와 실행 간 변동이 섞여 있다.</p>
+</article>
+<article><h2>정지 오차는 언제 생겼나</h2>
+<p>Nav2가 목표에 도달했다고 판단한 순간의 거리와 그때의 실제 거리를 분리했다. 표의 ‘실제 − 추정’이 음수면 로봇이 인식한 것보다 목표가 더 가까웠다. 이후 거리 변화가 양수이면 정지 명령 뒤 목표에서 더 멀어졌다는 뜻이다.</p>
+@STOPS@<div class="note">@STOPDETAIL@</div>
+<p>장애물 간격은 200 Hz 물리 좌표와 회전된 0.91 × 0.76 m 사각형, 높이 5~85 cm 장애물의 지면 투영으로 다시 계산했다. 3 cm의 Nav2 계획 패딩은 이 간격에 더하지 않았다. 궤적은 10 Hz 표본에 최근접·마지막 물리 시점을 추가했다. 추정값은 해당 시각 직전의 마지막 관측이다. 정지 후 추가 관찰에는 새 추정값이 없다.</p></article>
+<article><h2>주행 중 입력한 관측 오차</h2>
+<p>실물 Go2에서 직접 측정한 오차 통계가 없어 가정한 조건이다. 물리 좌표에 반경 4 cm의 무작위 방향 편향과 방향 편향 ±1°를 적용했다. 여기에 시간에 따라 서서히 변하는 오차를 더했다. 각 축의 정상상태 표준편차는 2 cm, 방향은 0.6°, 상관 시간은 4초다. 몸통 속도도 0.1초 간격의 추정 자세 차이에서 계산했다.</p>
+<p>실제 시뮬레이션 위치에서 6개 높이로 쏜 721방향 광선을 합친 뒤 거리 표준편차 2 cm의 가우스 잡음을 더했다. 유효 반사 중 2% 확률로 최대 거리 12 m를 보고했다. 방향별로 독립이며 유리 반사, 장시간 가림, 지도 점프를 모사하지 않았다.</p>
+@NOISE@
+<details><summary>제어기와 판정 기준</summary><p>Navfn과 Piecewise ARX 기반 전방향 MPPI를 사용했다. 100 ms마다 2,000개 후보로 3초를 예측한다. 최대 전진 0.30, 후진 0.15, 횡이동 0.20 m/s, 평면 합성 속도 0.30 m/s, 회전 0.70 rad/s를 유지했다. 후진 우대는 없다. 평면 위치와 속도, 거리 센서를 제외한 롤·피치·높이와 적용 입력은 그대로 사용한다.</p>
+<p>Nav2 목표 판정 반경은 25 cm다. 기존 운영 기준은 Nav2 성공과 실제 35 cm 이내 정지, 1초간 안정 확인, 2초 이상의 영 명령 동안 최대 변위 5 cm 이내, 넘어짐·충돌·전신 형상 이탈 없음이다. 확인 후 1.15초의 추가 관찰을 포함해 평가한다. 최종 25 cm 기준은 이 조건을 모두 만족하고 마지막 실제 오차도 25 cm 이내일 때만 성공이다. 시뮬레이터에서는 계산 중 물리가 정지한다.</p><p>@CHECKS@</p></details>
+</article>
+<article><h2>별도 정체 시험</h2><p>기본 배치에서 출발 후 4.5초간 보행 정책에 전달되는 명령만 0으로 고정했다. Nav2가 기준점에서 4초 안에 12 cm를 넘게 움직이지 못했다고 판단하면, 정지 0.5초 뒤 같은 목표를 최대 두 번 재요청한다.</p>
+@HOLD@<p>@RECOVERY@</p></article>
+<article><h2>검증 자료</h2><p>@FILES@</p><p class="small">기존 설치와 로컬 Docker 제어기만 사용했다. 실물 Go2 EDU에는 연결하지 않았다.</p></article>
+<footer>Isaac Sim 6.2.0 · ROS 2 Jazzy · Go2 flat policy · v19</footer>
+</main><script>const db=@DATA@;
+@JS@
+</script></body></html>

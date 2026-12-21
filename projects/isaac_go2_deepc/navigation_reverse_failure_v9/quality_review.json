@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "archived_trials": 9,
+  "native_probes": 24,
+  "local_links": 12,
+  "prefix_max_error": 0.0,
+  "actual_replay_max_error": 0.0,
+  "parent_files_unchanged": 8800,
+  "scope": "input-output diagnosis; no controller retuning; deterministic native simulation only"
+}

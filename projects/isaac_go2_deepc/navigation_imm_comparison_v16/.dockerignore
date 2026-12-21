@@ -1,0 +1,4 @@
+*
+!instrumented/
+!instrumented/**
+!CMakeLists.txt

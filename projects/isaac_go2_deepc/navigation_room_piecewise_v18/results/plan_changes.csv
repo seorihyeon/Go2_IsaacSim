@@ -1,0 +1,8 @@
+﻿name,publications,first_sec,first_route,first_y_m,first_outer_sec,changes,transitions
+room9871_piece_refit_room_baseline,363,0.0,center,0.888,,0,"[[0.0, ""center"", 0.888]]"
+room9871_piece_refit_room_pulled_chairs,418,0.0,center,1.034,6.0,1,"[[0.0, ""center"", 1.034], [6.0, ""outer"", -3.116]]"
+room9871_piece_refit_room_blocked_main,445,0.0,outer,-3.111,0.0,0,"[[0.0, ""outer"", -3.111]]"
+room9872_piece_refit_room_baseline,370,0.0,center,0.888,,0,"[[0.0, ""center"", 0.888]]"
+room9872_piece_refit_room_pulled_chairs,392,0.0,center,1.034,4.8,5,"[[0.0, ""center"", 1.034], [4.8, ""outer"", -3.1], [5.2, ""center"", 0.628], [5.4, ""outer"", -3.117], [5.5, ""center"", 0.631], [5.8, ""outer"", -3.112]]"
+room9872_piece_refit_room_blocked_main,407,0.0,outer,-3.114,0.0,0,"[[0.0, ""outer"", -3.114]]"
+hold9873_piece_refit_room_baseline,381,0.0,center,0.888,,0,"[[0.0, ""center"", 0.888]]"

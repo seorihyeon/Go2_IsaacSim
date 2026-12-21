@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-10",
+  "stage": "frozen before evaluation",
+  "parent_project": "navigation_photo_v3",
+  "reference_photo_sha256": "115d1e205fcf15714131aa266ba394a771b969904a706f18d52d6b85d3ea6a74",
+  "photo_scale": "estimated room and object dimensions, no photogrammetry or measured scale",
+  "trials": [
+    {
+      "label": "direct1",
+      "profile": "legacy",
+      "scenario": "pulled_chairs",
+      "mission": "gate_aligned"
+    },
+    {
+      "label": "direct1",
+      "profile": "measured",
+      "scenario": "pulled_chairs",
+      "mission": "gate_aligned"
+    },
+    {
+      "label": "final1",
+      "profile": "legacy",
+      "scenario": "baseline",
+      "mission": "room"
+    },
+    {
+      "label": "final1",
+      "profile": "measured",
+      "scenario": "baseline",
+      "mission": "room"
+    },
+    {
+      "label": "final1",
+      "profile": "legacy",
+      "scenario": "pulled_chairs",
+      "mission": "room"
+    },
+    {
+      "label": "final1",
+      "profile": "measured",
+      "scenario": "pulled_chairs",
+      "mission": "room"
+    },
+    {
+      "label": "final1",
+      "profile": "legacy",
+      "scenario": "blocked_main",
+      "mission": "room"
+    },
+    {
+      "label": "final1",
+      "profile": "measured",
+      "scenario": "blocked_main",
+      "mission": "room"
+    },
+    {
+      "label": "final2",
+      "profile": "measured",
+      "scenario": "baseline",
+      "mission": "room"
+    },
+    {
+      "label": "final2",
+      "profile": "legacy",
+      "scenario": "baseline",
+      "mission": "room"
+    },
+    {
+      "label": "final2",
+      "profile": "measured",
+      "scenario": "pulled_chairs",
+      "mission": "room"
+    },
+    {
+      "label": "final2",
+      "profile": "legacy",
+      "scenario": "pulled_chairs",
+      "mission": "room"
+    },
+    {
+      "label": "final2",
+      "profile": "measured",
+      "scenario": "blocked_main",
+      "mission": "room"
+    },
+    {
+      "label": "final2",
+      "profile": "legacy",
+      "scenario": "blocked_main",
+      "mission": "room"
+    },
+    {
+      "label": "direct2",
+      "profile": "measured",
+      "scenario": "pulled_chairs",
+      "mission": "gate_aligned"
+    },
+    {
+      "label": "direct2",
+      "profile": "legacy",
+      "scenario": "pulled_chairs",
+      "mission": "gate_aligned"
+    }
+  ],
+  "profiles": {
+    "legacy": {
+      "bounds": [
+        -0.5,
+        0.5,
+        -0.32,
+        0.32
+      ],
+      "padding_m": 0.08,
+      "source": "previous frozen planning proxy"
+    },
+    "measured": {
+      "bounds": [
+        -0.53,
+        0.38,
+        -0.37,
+        0.39
+      ],
+      "padding_m": 0.03,
+      "source": "results/calibration/summary.json; collision sweep plus official standing minimum",
+      "model_allowance_m": 0.02
+    }
+  },
+  "same_conditions": "Same native Go2 asset/policy,3 furniture layouts,sensor,map,planner,RPP,command limits. Shape and padding changed together.",
+  "evaluation": "Common measured unpadded envelope for both profiles; any live collider escape is envelope_violation,not success",
+  "direct_test": "Separate aligned spawn1.8,.625 to4.8,.625 using same Nav2; whole body must cross x3.65 while inside chair band. Not full-room navigation.",
+  "final_heading": "unconstrained",
+  "physics_hz": 200,
+  "control_hz": 10,
+  "max_vx": 0.3,
+  "max_abs_wz": 0.7,
+  "real_robot_access": false,
+  "uses_deepc": false,
+  "trial_identifier_is_randomized_seed": false,
+  "frozen_control_files": {
+    "layout.py": "dd72fa1a80d89e247e7e388efc8fad75bc41604a1c0ea6040cabfb5bb2f3d5c7",
+    "footprint.py": "26daee6250aa66ccda9ce4a2a0221eab1b266ebb518f508fbb44648387d26216",
+    "geometry_profiles.json": "73b12f1d53947f4dd531309e1533cbb0e1795f65b0e34b596ba1aab14cb83812",
+    "missions.py": "1161ae03a76b663078f67d07f8679d444654164ade6e324efafad3429bc4ab18",
+    "robot_envelope.py": "98658593813dc881d7b70a424dba3529315c58e1fd89a564ff1d11ced7401537",
+    "scanner.py": "ca0f134718d32ba2044f09fd720daa82f84e02855cd77892709616f6faa58ba6",
+    "runtime_geometry.py": "cc3488a7302c6a39a9bb192959431608e0bf5db52eed104117cf01c0cf0a7215",
+    "run_navigation.py": "f8bc9b0eaea6b5ede442b63f516a1679725b8effc3c8e49d9d55727ad8355821",
+    "nav_server.py": "0c54b4db6ca2e247330a982376b56e33735b9bfb575ea946272f0410551798b6",
+    "nav2.yaml": "74652ad9b738ed2b231cb01dc4f2b6de70d7479d9304cd034eb8488736546127",
+    "navigate.xml": "bd8abc31263a7ff7be360e2c95a88ee7d1b957e4441c070629b2e054393bce08",
+    "nav_launch.py": "9ff3cce086d8c13babe1c7116d00455f5e3a3ee4b0dda2e43bb65a0aabfb4f60",
+    "pipeline.py": "33a8120263dcfd6079caf9a0fe34970f8a459de8a735a4949e913d6bda0145b6",
+    "settings.py": "8bdc24d59e22bff8b3ad76185142b373e6909d91d52f97450bc1a6d146aa4119",
+    "clock_math.py": "2430f234c5ece251d7a4d36bc0d0706b1a79794cc1be65dff43053ef8ac4a0b9",
+    "benchmark.py": "075c118c0bc7d0d1f24881111c7e613dd6d210c5823ba45f53bdbfa001ffdeb1",
+    "analyze.py": "a6582b555e37b1a658e999ab9d2d07de9292529093064b07cb7091a76a4257b1",
+    "verify_robot_geometry.py": "3000a568970edf1ef4232044c8faf97b2aeb0b3b374d80e6f6923853b305499a"
+  },
+  "calibration_files": {
+    "results/calibration/bounds.csv": "cf6399ddf0f73aad8852e4ce9cfc1636cf30823de4ecab4823cfcf41e2a3c915",
+    "results/calibration/collision_geometry.json": "e96a362ea64eabee80874b5d1072fe51474256b216d757b4478a5b1bd3af59c3",
+    "results/calibration/link_transforms.npz": "7f7d680143c45e7e09893ed55db142300f479b7dc65aef040c74e88eb7a3b039",
+    "results/calibration/summary.json": "25d57df3735c4df42ed80e16283394450ef29d62b04f9cd0695c206ebe63f361",
+    "results/calibration/summary_initial_allowance.json": "37be29d25d8a71dca67f9344a65cd3a6524e5d7b72f565983f69ae1049cba26c"
+  },
+  "failure_handling": "Keep all failures; no silent retry or outcome-based geometry changes after freeze"
+}

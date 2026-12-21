@@ -1,0 +1,71 @@
+{
+  "stage": "frozen for acceptance1; position-goal contract correction; 2026-12-10",
+  "scenarios": {
+    "static": "box at (5.5,0), size1.5x2.2m; both side passages open",
+    "appearing": "same box appears when measured x>=2m",
+    "blocked": "wall at x5.5 covering full 5.8m interior width"
+  },
+  "goal_xy_m": [
+    10.0,
+    0.0
+  ],
+  "inner_bounds_m": [
+    -0.8,
+    12.8,
+    -2.9,
+    2.9
+  ],
+  "control_hz": 10,
+  "physics_hz": 200,
+  "planner_replan_hz": 2,
+  "velocity_limits": {
+    "vx": [
+      -0.1,
+      0.45
+    ],
+    "vy": [
+      0.0,
+      0.0
+    ],
+    "yaw_rate": [
+      -0.7,
+      0.7
+    ]
+  },
+  "footprint_monitor_m": [
+    1.0,
+    0.64
+  ],
+  "collision_metric": "conservative planar footprint overlap independently checked against physical obstacle geometry; not a native contact-force measurement",
+  "success": "Nav2 succeeds, actual distance<=.35m across11 consecutive10Hz samples (span1s), zero commands and actual displacement<.05m over final1s, no footprint overlap/fall",
+  "blocked_success": "NavigateToPose aborts with NO_VALID_PATH208, motion stops, footprint overlap0, no fall",
+  "fall_limits": {
+    "abs_roll_rad": 0.8,
+    "abs_pitch_rad": 0.8,
+    "min_base_height_m": 0.1
+  },
+  "scanner": "horizontal PhysX closest-hit rays;361 beams,10Hz,12m; world height.6m",
+  "localization": "exact simulation planar pose, no AMCL/SLAM uncertainty",
+  "noise": false,
+  "real_robot_access": false,
+  "physics_pauses_during_compute": true,
+  "study_uses_deepc": false,
+  "validation_repetitions_per_scenario": 1,
+  "statistics_scope": "functional integration checks, not statistical robustness or real-time validation",
+  "frozen_control_files": {
+    "run_navigation.py": "74ab1bd66b1dceab6d834be6a1bf98ea5c1bc23085870a4f5a98568108ff9f5c",
+    "nav_server.py": "dc02939fca29cf3b09cbf0eb477f1b87213c287d3e89e550d8b85b19bc93c943",
+    "nav2.yaml": "6200131725f2abacc3f5d93d9a8f3b60dcd744c0290febe88249017c4e06772e",
+    "navigate.xml": "bd8abc31263a7ff7be360e2c95a88ee7d1b957e4441c070629b2e054393bce08",
+    "nav_launch.py": "2a350588bc01c077ad22fdb3a9a23dc1ff6378184b36ff4e87b2a627a154b5bb",
+    "clock_math.py": "2430f234c5ece251d7a4d36bc0d0706b1a79794cc1be65dff43053ef8ac4a0b9",
+    "settings.py": "87085cc1e52ad2cd6b8caaf6715af75fb983646e00137d5b71770aad6cb4d158",
+    "start_nav.sh": "47fc8536bb0bef9081c20484821520015f4c8236ca89b67fd3b15f45c3104e96",
+    "pipeline.py": "07517a0cc1171e92112c9ed690b775e9112bea5c06023e0a4763d2096f4619fa",
+    "Dockerfile": "d0bd151fa52e07242e025ec57d945532cf1778a123b796f992bbb443c5b5a9f4"
+  },
+  "goal_contract": "position only; no final heading requirement",
+  "nav2_xy_goal_tolerance_m": 0.25,
+  "nav2_yaw_goal_tolerance_rad": 3.141592653589793,
+  "preserved_previous_trial": "validation_static: goal rotation oscillation, progress failure105, not accepted"
+}

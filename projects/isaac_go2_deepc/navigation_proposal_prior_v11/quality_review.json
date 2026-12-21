@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "trials": 21,
+  "source_snapshots_verified": true,
+  "paired_noise_and_geometry": true,
+  "parent_files_preserved": true,
+  "all_primary_cost_float32_bytes_match_policy": true,
+  "actual_runtime_settings_match_yaml": true,
+  "source_ack_stall_boundaries_pass": true,
+  "report_links": 67,
+  "missing_links": [],
+  "figures_visually_inspected": [
+    "near_command_body.png",
+    "near_goal_error.png",
+    "final_error.png",
+    "same_bank_score.png"
+  ],
+  "trial_name_sets_match_protocol": true,
+  "limitations": [
+    "Finite-bank critic-only,not exact continuous Gaussian correction",
+    "Final25 tests last position only",
+    "Noise seeds,not varied physical plants",
+    "Physics paused during compute",
+    "Counterfactual commands are pre-guard/offline"
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-11",
+  "role": "Post-primary exploratory diagnostic supplement, not part of originally frozen18 arms",
+  "reason": "Separate native response of weighted+constrained sequence from SG-filtered mean at all same six predetermined states",
+  "unchanged": "same source row,original physical setup,prefix,geometry,input bounds,1sbranch+2sstop,acceptance rules",
+  "arms": [
+    {
+      "name": "diag1_existing_reverse_near_baseline_unfiltered_mean",
+      "spec": "results/branch_spec_diag1_existing_reverse_near_baseline_unfiltered_mean.json",
+      "mode": "existing",
+      "mission": "reverse_near",
+      "role": "supplementary_sg_isolation"
+    },
+    {
+      "name": "diag1_reverse_reverse_near_baseline_unfiltered_mean",
+      "spec": "results/branch_spec_diag1_reverse_reverse_near_baseline_unfiltered_mean.json",
+      "mode": "reverse",
+      "mission": "reverse_near",
+      "role": "supplementary_sg_isolation"
+    },
+    {
+      "name": "diag1_preference_reverse_near_baseline_unfiltered_mean",
+      "spec": "results/branch_spec_diag1_preference_reverse_near_baseline_unfiltered_mean.json",
+      "mode": "preference",
+      "mission": "reverse_near",
+      "role": "supplementary_sg_isolation"
+    },
+    {
+      "name": "diag1_existing_reverse_goal_baseline_unfiltered_mean",
+      "spec": "results/branch_spec_diag1_existing_reverse_goal_baseline_unfiltered_mean.json",
+      "mode": "existing",
+      "mission": "reverse_goal",
+      "role": "supplementary_sg_isolation"
+    },
+    {
+      "name": "diag1_reverse_reverse_goal_baseline_unfiltered_mean",
+      "spec": "results/branch_spec_diag1_reverse_reverse_goal_baseline_unfiltered_mean.json",
+      "mode": "reverse",
+      "mission": "reverse_goal",
+      "role": "supplementary_sg_isolation"
+    },
+    {
+      "name": "diag1_preference_reverse_goal_baseline_unfiltered_mean",
+      "spec": "results/branch_spec_diag1_preference_reverse_goal_baseline_unfiltered_mean.json",
+      "mode": "preference",
+      "mission": "reverse_goal",
+      "role": "supplementary_sg_isolation"
+    }
+  ],
+  "prefix_stage_audit": [
+    {
+      "source": "diag1_existing_reverse_near_baseline",
+      "max_weighted_to_constrained_prefix_delta_by_axis": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_shaping_change": 0.0
+    },
+    {
+      "source": "diag1_reverse_reverse_near_baseline",
+      "max_weighted_to_constrained_prefix_delta_by_axis": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_shaping_change": 0.0
+    },
+    {
+      "source": "diag1_preference_reverse_near_baseline",
+      "max_weighted_to_constrained_prefix_delta_by_axis": [
+        0.001878485083580017,
+        0.0,
+        0.0
+      ],
+      "first_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_shaping_change": 5.960464483090178e-09
+    },
+    {
+      "source": "diag1_existing_reverse_goal_baseline",
+      "max_weighted_to_constrained_prefix_delta_by_axis": [
+        0.023044481873512268,
+        0.0,
+        0.0
+      ],
+      "first_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_shaping_change": 5.960464483090178e-09
+    },
+    {
+      "source": "diag1_reverse_reverse_goal_baseline",
+      "max_weighted_to_constrained_prefix_delta_by_axis": [
+        0.032477617263793945,
+        0.0,
+        0.0
+      ],
+      "first_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_shaping_change": 5.960464483090178e-09
+    },
+    {
+      "source": "diag1_preference_reverse_goal_baseline",
+      "max_weighted_to_constrained_prefix_delta_by_axis": [
+        0.0011803805828094482,
+        0.0,
+        0.0
+      ],
+      "first_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_shaping_change": 5.960464483090178e-09
+    }
+  ],
+  "source_sha256": {
+    "run_branch.py": "ba597c93a6c784fe463ad1cc9b28bb347239fa0ca761e328ecea7162b8b1d1b9",
+    "run_branch_batch.py": "db7cb903f209fb94bdbacecb022c18bde65bee2a69960e45e0bba058c6ed6062",
+    "verify_branch.py": "5146cac97c4062de81261934abf66194bf3ac597b800ac00bfb08cf3fd09f972",
+    "prepare_unfiltered_branches.py": "781295870eaa293398cd4c4c9b5b9d70e956aa86e165571e066c637efed30d94"
+  }
+}

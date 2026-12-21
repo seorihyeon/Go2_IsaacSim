@@ -1,0 +1,8 @@
+﻿name,frames,first_step_reverse_candidates_at_launch,frames_immediate_reverse_available,min_command_vx,leg_hits,total_legs,exceptional_zero_steps,goal_stop_steps,max_stop_displacement_m,hold_max_displacement_m,hold_raw_moving_ticks,stop_details
+room9871_piece_refit_room_baseline,516,825,1,0.0,112,112,1,1,0.014641943632415402,0,0,"[['fresh', 1, 51.6, 0.2379, 0.22836, -0.13752, 0.10528]]"
+room9871_piece_refit_room_pulled_chairs,551,825,1,0.0,112,112,1,1,0.016123241911788787,0,0,"[['fresh', 1, 55.1, 0.2365, 0.21957, -0.14937, 0.21168]]"
+room9871_piece_refit_room_blocked_main,552,825,1,0.0,112,112,1,1,0.014641557756785356,0,0,"[['fresh', 1, 55.2, 0.2435, 0.22579, -0.14081, 0.2388]]"
+room9872_piece_refit_room_baseline,513,829,1,0.0,112,112,1,1,0.02522055020983373,0,0,"[['fresh', 1, 51.3, 0.247, 0.24304, -0.10985, 0.37606]]"
+room9872_piece_refit_room_pulled_chairs,542,829,1,0.0,112,112,1,1,0.037977909774033106,0,0,"[['fresh', 1, 54.2, 0.2305, 0.24847, -0.08576, 0.43503]]"
+room9872_piece_refit_room_blocked_main,542,829,1,0.0,112,112,1,1,0.033278060295154094,0,0,"[['fresh', 1, 54.2, 0.2379, 0.23508, -0.12335, 0.42343]]"
+hold9873_piece_refit_room_baseline,551,841,43,0.0,112,112,1,1,0.027523092275962568,0.032680496457352354,42,"[['fresh', 1, 55.6, 0.2398, 0.22988, -0.13286, 0.1528]]"

@@ -1,0 +1,15 @@
+{
+  "forward": 0.3,
+  "reverse": 0.15,
+  "original_reverse": 0.1,
+  "lateral": 0.2,
+  "yaw": 0.7,
+  "planar_norm": 0.3,
+  "target_forward": 0.06,
+  "target_reverse": 0.12,
+  "target_left": 0.15,
+  "target_right": 0.15,
+  "buffer_note": "Pure-axis initial-grid minimum .12, common controller bound .15 (next independently measured pure command) after development pilot showed varying outputs below .12. Target minimum remains .12. Fixed before final comparisons.",
+  "minimum_target_selection_rule": "Smallest command in initial sweep grid meeting two repetitions of steady signed>=.025m/s, maximum stopping excursion<.05m, zero envelope escapes; target reverse=.12",
+  "common_bound_selection_rule": "After cap.12 development pilot stalled with variable near-threshold commands, use next already measured pure command .15 as common bound for both primary methods. This is a development-stage adjustment, not the initial selection rule."
+}

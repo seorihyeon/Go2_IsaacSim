@@ -1,0 +1,50 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go2 · 단일 턱 등반 실험</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1a3344;background:#f3f6f7;font:14px/1.56 'Malgun Gothic',sans-serif;font-variant-numeric:tabular-nums}main{max-width:1230px;padding:28px;margin:auto}
+h1,h2,h3{letter-spacing:-.7px;margin:0;font-size:20px}h1{font-size:30px;line-height:1.45}h3{font-size:16px}small,p,footer{font-size:13px;color:#506779;margin:6px 0}
+header,.flex,.controls,.buttons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header b{font:700 12px monospace;letter-spacing:1.8px;color:#067968}
+section{background:white;border:1px solid #d8e2e6;border-radius:14px;margin:17px 0;padding:21px}
+button,select{font:inherit;border-radius:7px;background:white;border:1px solid #c3d2d8;padding:6px 12px;color:inherit;cursor:pointer}
+button:hover,button.sel{border-color:#007c6e;background:#e6f5f2;color:#006858}button:focus-visible,select:focus-visible{outline:2px solid #138d81}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.scroll{overflow:auto}
+#quick{background:#153548;color:white;padding:15px 21px;border-radius:12px;margin-top:16px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+#quick div{flex:1;min-width:180px}#quick b{font-size:21px;display:block;color:white}#quick span{font-size:12px;color:#c2dce0}
+#matrix{display:grid;min-width:890px;grid-template-columns:108px repeat(16,minmax(40px,1fr));gap:5px;align-items:center;padding:8px 0}
+#matrix button{padding:6px 0;line-height:1.45;border:1px solid transparent;border-radius:7px;background:#f4f7f8;font-weight:bold}
+#matrix button.sel{border:1px solid #168479;box-shadow:0 0 0 1px #168479;color:#103a44}
+#matrix .mark{width:6px;height:6px;display:inline-block;border-radius:2px;margin:0 1px}
+.mark{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}.ok{background:#068375}.blocked{background:#d49236}.tip{background:#d05c51}.unstable,.lateral,.other{background:#7b75a8}
+.legend{font-size:12px;color:#536879}.legend span{margin-left:15px}.label{font-weight:bold;line-height:1.25}.hcell{font-size:12px;color:#536879;text-align:center;cursor:pointer}
+#pick{background:#f0f5f7;padding:10px 15px;margin:15px 0;border-radius:8px}
+#pick button{font-size:13px;padding:5px 10px}.controls{margin:10px 0;flex-wrap:nowrap}#progress{flex:1;min-width:80px}
+input{accent-color:#087d71;vertical-align:middle}.scene{border:1px solid #dce6eb;border-radius:10px;overflow:hidden}
+.scene .flex{padding:11px 14px}.badge{font-size:13px;padding:3px 9px;color:white;border-radius:5px;font-weight:bold}.scene canvas{width:100%;display:block;background:#f6fafb}.scene .stats{padding:11px 13px;background:#fbfcfd;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid #e1e9ec}
+.stats small{font-size:12px;display:block;margin:0}.stats b{font-size:16px}
+#play{background:#103e50;color:white;border:none;min-width:70px}#time{font:600 14px monospace;min-width:120px;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{white-space:nowrap;border-bottom:1px solid #e4ecef;text-align:right;padding:6px 10px}td:first-child,th:first-child{text-align:left}th{background:#f4f7f9;font-weight:bold;color:#4a6171}a{color:#006b62}summary{font-weight:bold;cursor:pointer;margin:7px 0}#legs{margin-top:5px}#legs td:nth-child(n+4){color:#057668}#scores td:nth-child(3){color:#027564;font-weight:bold}footer{line-height:1.8}
+@media(max-width:890px){main{padding:12px}section{padding:13px}.grid{grid-template-columns:1fr;gap:12px}.buttons{gap:5px}.controls{flex-wrap:wrap}h1{font-size:25px}#quick div{min-width:150px}#quick b{font-size:17px}}
+</style>
+<main><header><div><b>GO2　/　ISAAC SIM　/　30</b><h1>단일 턱 등반과 발별 보정</h1><p>발 들기 12 cm　·　정면 0.50 m/s　·　고전 제어 200 Hz　·　ARX-MPC 50 Hz</p></div>
+<div class="buttons"><button id="notable">7 cm 비교</button><button id="ten">10 cm 비교</button><button id="limit">11 cm 비교</button></div></header>
+<div id="quick"></div>
+<section><div class="flex"><h2>높이별 직진 통과 횟수</h2><div class="legend"><span><i class="mark ok"></i>통과</span><span><i class="mark blocked"></i>막힘</span><span><i class="mark tip"></i>넘어짐</span><span><i class="mark other"></i>기타</span></div></div>
+<div class="scroll"><div id="matrix"></div></div>
+<p>숫자는 다섯 출발 거리 중 통과한 횟수입니다. 각 칸의 점은 왼쪽부터 92·96·100·104·108 cm이며 높이를 누르면 해당 기록이 열립니다.</p>
+</section>
+<section><div class="flex"><h2 id="selection"></h2><div class="buttons"><label>시점　<select id="camera"><option value="side">측면</option><option value="oblique">사선</option><option value="top">위쪽</option></select></label><label>재생 속도　<select id="speed"><option value=".25">0.25배</option><option value=".5" selected>0.5배</option><option value="1">1배</option></select></label></div></div>
+<div id="pick" class="flex"><b>출발 거리</b><div id="distance" class="buttons"></div></div>
+<div class="grid" id="scenes"></div>
+<div class="controls"><button id="play">재생</button><button id="back" aria-label="이전 프레임">◀</button><button id="next" aria-label="다음 프레임">▶</button><input type="range" id="progress" min="0" aria-label="보행 경과 시간"><span id="time"></span></div>
+<p>같은 시각의 링크 위치를 40 ms마다 표시합니다. 진한 다리는 왼쪽, 옅은 다리는 오른쪽입니다. 주황색 발은 수직 하중이 5 N 이상입니다. 먼저 종료한 주행은 마지막 프레임을 유지합니다.</p>
+<div class="scroll"><table id="legs"></table></div>
+<p>보정값은 몸통의 전방·왼쪽·위쪽이 양수입니다. 뒷발 여유는 두 뒷발 중 턱을 덜 넘어간 발의 뒤쪽 끝에서 모서리까지 잰 수평 거리입니다.</p>
+</section>
+<section><div class="grid"><div><h2>턱에서 보정 효과 예측 오차</h2><p>8·10·11 cm 보정 실험의 720쌍으로 검증한 발 좌표 RMSE</p><div class="scroll"><table id="scores"></table></div>
+<p>보정 방향을 바꿨을 때 두 궤적 차이의 절반을 비교했습니다. 한 출발 거리씩 제외해 응답을 추정했습니다.</p></div>
+<div><h2>별도 재시험</h2><p>108 cm 출발 · 새 시뮬레이션 프로세스에서 1회씩 추가 측정</p>
+<div class="scroll"><table id="repeat"></table></div>
+<p>본 실험 → 재시험 순서입니다. 재시험은 상단 집계에서 제외했습니다.</p></div></div></section>
+<footer><a href="README.md">실험 방법</a>　·　<a href="summary.csv">높이별 결과</a>　·　<a href="pairs.csv">두 제어기 비교</a>　·　<a href="trials.csv">전체 시행</a>　·　<a href="actions.csv">보정 검증</a><br>성공하려면 네 발이 모두 턱을 넘어야 하며, 정지 후 안정성·횡이탈·머리 여유 기준을 충족해야 합니다. 주행 시작 이후 기울기가 한 번이라도 60° 이상이면 넘어짐으로 분류합니다.</footer>
+</main>
+<script>const db=@DATA@;</script><script>@APP@</script></html>

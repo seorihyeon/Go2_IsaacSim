@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-11",
+  "stage": "frozen before evaluation",
+  "trials": [
+    {
+      "label": "eval1",
+      "mode": "existing",
+      "mission": "reverse_near",
+      "scenario": "baseline",
+      "role": "primary"
+    },
+    {
+      "label": "eval1",
+      "mode": "reverse",
+      "mission": "reverse_near",
+      "scenario": "baseline",
+      "role": "primary"
+    },
+    {
+      "label": "eval1",
+      "mode": "preference",
+      "mission": "reverse_near",
+      "scenario": "baseline",
+      "role": "ablation"
+    },
+    {
+      "label": "eval1",
+      "mode": "original",
+      "mission": "reverse_near",
+      "scenario": "baseline",
+      "role": "old_cap_reference"
+    },
+    {
+      "label": "eval1",
+      "mode": "existing",
+      "mission": "reverse_goal",
+      "scenario": "baseline",
+      "role": "primary"
+    },
+    {
+      "label": "eval1",
+      "mode": "reverse",
+      "mission": "reverse_goal",
+      "scenario": "baseline",
+      "role": "primary"
+    },
+    {
+      "label": "eval1",
+      "mode": "preference",
+      "mission": "reverse_goal",
+      "scenario": "baseline",
+      "role": "ablation"
+    },
+    {
+      "label": "eval1",
+      "mode": "original",
+      "mission": "reverse_goal",
+      "scenario": "baseline",
+      "role": "old_cap_reference"
+    },
+    {
+      "label": "eval1",
+      "mode": "existing",
+      "mission": "lateral_goal",
+      "scenario": "baseline",
+      "role": "primary"
+    },
+    {
+      "label": "eval1",
+      "mode": "reverse",
+      "mission": "lateral_goal",
+      "scenario": "baseline",
+      "role": "primary"
+    },
+    {
+      "label": "eval1",
+      "mode": "existing",
+      "mission": "room",
+      "scenario": "baseline",
+      "role": "primary"
+    },
+    {
+      "label": "eval1",
+      "mode": "reverse",
+      "mission": "room",
+      "scenario": "baseline",
+      "role": "primary"
+    },
+    {
+      "label": "eval1",
+      "mode": "existing",
+      "mission": "room",
+      "scenario": "pulled_chairs",
+      "role": "primary"
+    },
+    {
+      "label": "eval1",
+      "mode": "reverse",
+      "mission": "room",
+      "scenario": "pulled_chairs",
+      "role": "primary"
+    },
+    {
+      "label": "eval1",
+      "mode": "existing",
+      "mission": "room",
+      "scenario": "blocked_main",
+      "role": "primary"
+    },
+    {
+      "label": "eval1",
+      "mode": "reverse",
+      "mission": "room",
+      "scenario": "blocked_main",
+      "role": "primary"
+    },
+    {
+      "label": "eval2",
+      "mode": "reverse",
+      "mission": "reverse_near",
+      "scenario": "baseline",
+      "role": "primary"
+    },
+    {
+      "label": "eval2",
+      "mode": "existing",
+      "mission": "reverse_near",
+      "scenario": "baseline",
+      "role": "primary"
+    },
+    {
+      "label": "eval2",
+      "mode": "original",
+      "mission": "reverse_near",
+      "scenario": "baseline",
+      "role": "old_cap_reference"
+    },
+    {
+      "label": "eval2",
+      "mode": "preference",
+      "mission": "reverse_near",
+      "scenario": "baseline",
+      "role": "ablation"
+    },
+    {
+      "label": "eval2",
+      "mode": "reverse",
+      "mission": "reverse_goal",
+      "scenario": "baseline",
+      "role": "primary"
+    },
+    {
+      "label": "eval2",
+      "mode": "existing",
+      "mission": "reverse_goal",
+      "scenario": "baseline",
+      "role": "primary"
+    },
+    {
+      "label": "eval2",
+      "mode": "original",
+      "mission": "reverse_goal",
+      "scenario": "baseline",
+      "role": "old_cap_reference"
+    },
+    {
+      "label": "eval2",
+      "mode": "preference",
+      "mission": "reverse_goal",
+      "scenario": "baseline",
+      "role": "ablation"
+    },
+    {
+      "label": "eval2",
+      "mode": "reverse",
+      "mission": "lateral_goal",
+      "scenario": "baseline",
+      "role": "primary"
+    },
+    {
+      "label": "eval2",
+      "mode": "existing",
+      "mission": "lateral_goal",
+      "scenario": "baseline",
+      "role": "primary"
+    },
+    {
+      "label": "eval2",
+      "mode": "reverse",
+      "mission": "room",
+      "scenario": "baseline",
+      "role": "primary"
+    },
+    {
+      "label": "eval2",
+      "mode": "existing",
+      "mission": "room",
+      "scenario": "baseline",
+      "role": "primary"
+    },
+    {
+      "label": "eval2",
+      "mode": "reverse",
+      "mission": "room",
+      "scenario": "pulled_chairs",
+      "role": "primary"
+    },
+    {
+      "label": "eval2",
+      "mode": "existing",
+      "mission": "room",
+      "scenario": "pulled_chairs",
+      "role": "primary"
+    },
+    {
+      "label": "eval2",
+      "mode": "reverse",
+      "mission": "room",
+      "scenario": "blocked_main",
+      "role": "primary"
+    },
+    {
+      "label": "eval2",
+      "mode": "existing",
+      "mission": "room",
+      "scenario": "blocked_main",
+      "role": "primary"
+    }
+  ],
+  "image_id": "sha256:df9eae2ace61b24801bc90c06c08489e7ea7cb401320fcdf050514b6b17b9733",
+  "frozen_source_sha256": {
+    "configuration.py": "99b46faedc698555e9b2821d5eca3cae157eda4d32a056c95ac429326162b529",
+    "controller_contract.json": "2107bf436db158070bbc98c93c83a583d1ed13729c9f06713a659555e5e91976",
+    "control.py": "beee540a87617e07c9cd9ec1850c6ff9b2bd3a114ca50cca163698dc2debd91a",
+    "run_navigation.py": "e4cd78f24d0b7a4104b88b3cd39c37acbcf77421dd0ab7108c89fde67609607d",
+    "nav_server.py": "8f1a9c1bb4be2430a7a7eb3a92ba1c46802a13c4e33a1fcc9dabbf10d81d3ecf",
+    "nav_launch.py": "0ef8938a1ea86aec1261cb95611f6ed994ff3f41b446b2baa1c3bf20a59e21de",
+    "nav2.yaml": "9df7f4c91f41eeac6cc45ea21641fa1fb8532f091a822961f9299613659969b8",
+    "navigate.xml": "bd8abc31263a7ff7be360e2c95a88ee7d1b957e4441c070629b2e054393bce08",
+    "footprint.py": "df84f6be7e43a6dcb6569ffe503d6cdc7c10c0d7bceb8745998172d06da88e5e",
+    "geometry_profiles.json": "73b12f1d53947f4dd531309e1533cbb0e1795f65b0e34b596ba1aab14cb83812",
+    "runtime_geometry.py": "ed0385715542133eb23de632df201c10fbd31f3d3a47e15f087f6e33cc489b55",
+    "robot_envelope.py": "19452242c4b495c9820573f2641846854f30c81c21eec8e67d52d6815170a74a",
+    "scanner.py": "1691f93273546659ba22581c2b2eb2a4db86fa320bcb9dbc23b3e27d563efa3e",
+    "layout.py": "dd72fa1a80d89e247e7e388efc8fad75bc41604a1c0ea6040cabfb5bb2f3d5c7",
+    "missions.py": "82bfe3a02f634cd24d64bace3375914d79e728348052d322cb872482fd741e5d",
+    "clock_math.py": "1dfaaafc1f321f621d6297c5feea16b98d01137f5e66e1351c3436192dc57d19",
+    "run_hidden.py": "61d8e8949fefea6a0b7f8ecb9b2b2a7cf1a1e306ab9bb91cbcf71feef136ed99",
+    "python.cmd": "5c9f77b006d01187e0738c242b93e90ada8a352ef7fc747bc67a72de98f8f023",
+    "start_nav.sh": "a9642b2aba5bc27ffbe8d07784a509f196b46e1fe5e3c8ad829602e9ef44acc1",
+    "analyze.py": "473c4dacdd419c57f2212d14f828f0e708eb728c660b574afe5b881627824f73",
+    "stopping.py": "636e861a31c8a0c79bb49a44ab12eeb450609fadd6535c78bbd10964fdf2e898",
+    "verify_robot_geometry.py": "c747f5647a33d802710fcae832c2b26f737bc4de51296e20ba7420b8401d3360",
+    "verify_trial.py": "e92ca7c61c24f7af1df1338874d79d561fd17431441abba5efbab2615b927693",
+    "pipeline.py": "11034ab3a02890395b917c5293e177f1423306dcc7387e57710c4e068f8afef1",
+    "settings.py": "e12b31b675ade9504f7e61eba25ed7c3d8b054219e48d2f85ce1c751ff5a7dcf",
+    "freeze.py": "6b25b35bf6932d72fd1e857f1c91e94064b13c97d1f21e4b39ff91bd8735490a",
+    "batch.py": "1b61dd3ed8dc128ea71ff89ca0d6d279830a783c230daadd542701b10a0447b6",
+    "critic/check_core.cpp": "3ab7a7a9cac1545c99cf0655e8dba431a78a433bd9bcf37fade34dedacce705c",
+    "critic/CMakeLists.txt": "ce7208fbff97c96be427cba4942803fc95ce86ceb4e3e84339502b4bfd15ab41",
+    "critic/critics.xml": "b14e94d012897f146f430c0a94728c7298f90eec245d1a8dd76d05dbd4edd615",
+    "critic/go2_goal_motion.cpp": "f4a42805854df48e76546ab78a5529487fa0392e3c87faf01a8c469f1625ae60",
+    "critic/goal_motion_core.hpp": "61dfb45b705582e4232582c872e55c886a3e3f88c158933f43249a8080d265ef",
+    "critic/package.xml": "ad681fdf109081f600658b88f9a5f3705e421c2361a8252bc891c6178c6e9138"
+  },
+  "effective_nav2_sha256": {
+    "original": "07d478f529a1df7cf6fe3f6ca770b0379bf83eb6638e9482321712ba4278d5b1",
+    "existing": "5b2f13bf84583962f453f3a021c0008f7dadbfc163c8ed600416cf47e6892a32",
+    "preference": "d5313be45eac450785647a1c7a2f3670a45a186395b3071d15533b0559b6263a",
+    "reverse": "57b7cd0c89ca881e1d558f4620bbd3c3b21e78f57f95ae1af8b9861e41de0483"
+  },
+  "groups": {
+    "primary": 24,
+    "ablation": 4,
+    "old_cap_reference": 4
+  },
+  "geometry_bounds": [
+    -0.53,
+    0.38,
+    -0.37,
+    0.39
+  ],
+  "padding_m": 0.03,
+  "mode_labels": {
+    "existing": "Vanilla MPPI, shared reverse cap0.15",
+    "reverse": "Conditional rear preference + measured moving-command cost",
+    "preference": "Rear preference only",
+    "original": "v5 original reverse cap0.10"
+  },
+  "stopping": "Retain original settled-arrival result separately; strict max excursion<=.05 from final0-command switch with at least2s observation",
+  "rear_dominant_arrival": "Strict arrived + initial-body backward net>.10m + maximum heading change<=30deg + reverse-command moving-time fraction>=.70",
+  "comparison": "Fresh trials,2repetitions,not randomized physical seeds;MPPI sampling/scheduling may differ",
+  "scope": "Isaac native supplied Go2 RL policy, ideal planar pose, noiseless scene raycast; no hardware or real-time claim",
+  "development": "Cap0.12 vanilla/new and cap0.15 new rear pilots failed105;cap0.15 new lateral pilot arrived; no further tuning before evaluation",
+  "direct_gap": "Not rerun in this protocol; v5 gap results historical only",
+  "response": "68 reset-command conditions in4sessions; pure and mixed response not a fitted dynamics model; mixed max stop can exceed5cm"
+}

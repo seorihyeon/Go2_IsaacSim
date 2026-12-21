@@ -1,0 +1,79 @@
+{
+  "forward": 0.3,
+  "reverse": 0.15,
+  "lateral": 0.2,
+  "yaw": 0.7,
+  "planar_norm": 0.3,
+  "ax": 0.6,
+  "ay": 0.4,
+  "az": 1.5,
+  "dt": 0.1,
+  "horizon": 30,
+  "candidates": 2000,
+  "temperature": 0.1,
+  "gamma": 0.015,
+  "geometry_profile": "measured",
+  "output_offset": 1,
+  "modes": {
+    "original": {
+      "raw_id": 0,
+      "body_id": 0,
+      "score_policy": 0,
+      "model_policy": 0,
+      "sampler_policy": 0,
+      "selection_policy": 0
+    },
+    "command": {
+      "raw_id": 1,
+      "body_id": 1,
+      "score_policy": 0,
+      "model_policy": 0,
+      "sampler_policy": 0,
+      "selection_policy": 0
+    },
+    "identified": {
+      "raw_id": 2,
+      "body_id": 2,
+      "score_policy": 0,
+      "model_policy": 0,
+      "sampler_policy": 0,
+      "selection_policy": 0
+    },
+    "prior": {
+      "raw_id": 3,
+      "body_id": 2,
+      "score_policy": 1,
+      "model_policy": 0,
+      "sampler_policy": 0,
+      "selection_policy": 0
+    },
+    "refit": {
+      "raw_id": 4,
+      "body_id": 2,
+      "score_policy": 1,
+      "model_policy": 1,
+      "sampler_policy": 0,
+      "selection_policy": 0
+    },
+    "structured": {
+      "raw_id": 5,
+      "body_id": 2,
+      "score_policy": 1,
+      "model_policy": 1,
+      "sampler_policy": 1,
+      "selection_policy": 0
+    },
+    "best": {
+      "raw_id": 6,
+      "body_id": 2,
+      "score_policy": 1,
+      "model_policy": 1,
+      "sampler_policy": 1,
+      "selection_policy": 1
+    }
+  },
+  "score_policy_names": [
+    "legacy_gaussian_cross",
+    "finite_slot_prior_critic_only"
+  ]
+}

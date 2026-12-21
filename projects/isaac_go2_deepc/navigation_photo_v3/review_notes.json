@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-10",
+  "independent_review": "approved after empty-plan failure boundary fix",
+  "outcomes_not_hidden": true,
+  "controller_retuned_after_freeze": false,
+  "empty_plan_boundary_values": [
+    null,
+    null,
+    -3.0
+  ],
+  "reviewed_limit": "Planner no-route is not geometric impossibility; outer gate crossing is not destination arrival",
+  "final_raw_audit": "results/release_audit.json",
+  "prior_project_sources_preserved": "parent_manifest.json"
+}

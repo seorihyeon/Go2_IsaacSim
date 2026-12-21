@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.npz binary
+# Keep the archived unified diff byte-for-byte, including blank context markers.
+*.patch -text whitespace=-blank-at-eol,cr-at-eol
+*.cmd text eol=crlf

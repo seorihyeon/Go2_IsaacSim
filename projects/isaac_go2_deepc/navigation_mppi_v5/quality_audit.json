@@ -1,0 +1,29 @@
+{
+  "design_review": "two rounds, accepted",
+  "implementation_review": "two rounds; concrete counterexamples fixed before evaluation",
+  "fixes": [
+    "all post-navigation physics logged",
+    "lateral axis included in stop and applied-command checks",
+    "tail goal escape rejects arrival",
+    "source and effective-config freeze enforced",
+    "optional diagnostic timeout cannot skip container cleanup"
+  ],
+  "checks": [
+    "hand-computed command boundaries",
+    "independent geometry clipping",
+    "tail_collision cancels success",
+    "tail_goal_escape 0.34->0.37m rejects arrival",
+    "zero-lateral implementation mutation rejected",
+    "frozen source mutation rejected"
+  ],
+  "limitations": [
+    "real robot not connected",
+    "MPPI stochastic samples not a fixed physics seed",
+    "controller output observation causality not established"
+  ],
+  "final_native_trials": 22,
+  "final_main_trials": 16,
+  "extra_autonomous_goals": "both failed105, explicitly reported; no retuning after evaluation",
+  "source_parent_integrity": "all19 copied parent sources still byte-identical in v4",
+  "final_independent_review": "Reported counts/times/probe displacements/extent exception checked against raw data; no additional inconsistency"
+}

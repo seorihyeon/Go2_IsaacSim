@@ -1,0 +1,32 @@
+{
+  "checked_date": "2026-12-10",
+  "physics": "native Isaac Sim PhysX, CPU, bundled Go2 RL policy; no kinematic teleport loop",
+  "local_api_contracts": [
+    "C:/isaacsim-6.2.0/extscache/omni.physx-110.4.4+110.4.0.wx64.r.cp312.u7f4/omni/physx/bindings/_physx.pyi:raycast_all,RaycastHit.collision",
+    "C:/isaacsim-6.2.0/extscache/omni.physx.demos-110.4.4+110.4.0.cp312.u7f4/omni/physxdemos/scenes/RaycastsDemo.py:report_all_hits"
+  ],
+  "references": [
+    {
+      "title": "NVIDIA robot policy examples",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/robot_simulation/ext_isaacsim_robot_policy_example.html"
+    },
+    {
+      "title": "Installed Nav2 version Smac hybrid source",
+      "url": "https://raw.githubusercontent.com/ros-navigation/navigation2/1.3.14/nav2_smac_planner/src/smac_planner_hybrid.cpp"
+    },
+    {
+      "title": "Nav2 planner selection and footprint limitations",
+      "url": "https://docs.nav2.org/jazzy/configuration_and_development/first_time_robot_setup_guide/navigation_plugins/setup_navigation_plugins/"
+    },
+    {
+      "title": "NVIDIA native scene queries",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/python_scripting/environment_setup.html"
+    },
+    {
+      "title": "USD Gprim display opacity API",
+      "url": "https://openusd.org/dev/api/class_usd_geom_gprim.html"
+    }
+  ],
+  "furniture_dimensions": "Photo-inspired estimated practice geometry in layout.py; no measured scale or manufacturer dataset",
+  "reference_photo": "User supplied in this chat; unmodified copy photo_reference.png; SHA256 in protocol.json"
+}

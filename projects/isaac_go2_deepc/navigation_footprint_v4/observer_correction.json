@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-10",
+  "reason": "Authored USD extent disagrees with primitive size/radius/height/axis; cached bounds were inappropriate for collider geometry",
+  "historical_files": {
+    "robot_envelope.py": "98658593813dc881d7b70a424dba3529315c58e1fd89a564ff1d11ced7401537"
+  },
+  "corrected_files": {
+    "robot_envelope.py": "19452242c4b495c9820573f2641846854f30c81c21eec8e67d52d6815170a74a"
+  },
+  "original_source": "results/observer_original/robot_envelope.py",
+  "main_trials_rerun": false,
+  "planning_shape_unchanged": true,
+  "physical_asset_unchanged": true,
+  "all_corrected_corners_inside_frozen_safety_bounds": true,
+  "direct_gate_decisions_unchanged": true,
+  "archived_outer_observations_note": "Historical physics_trace body/world bounds are original cached-extent observations, not authoritative primitive bounds; see primitive_extent_audit.json",
+  "evidence_files": {
+    "results/primitive_extent_audit.json": "4b2de9ec0ae3b508b113ecb00f0b02712d6f1cda29e87db211d113b407524fc1",
+    "results/primitive_schema_check.json": "7be1919e72e7b0f219724b45c724e9ca4ef59efcd43a94d7652fbd22a49bedd2",
+    "results/calibration/collision_geometry_analytic.json": "aecfd4d17c43a4b3b8148830222ba18f265b7e38562cd975f36264c0d5f1e218",
+    "results/calibration/bounds_schema_reconstructed.csv": "acd05bd6f9529b053535ce53e2bca457e67bd8b4bb32b9ec567c2c61d2d75c63",
+    "inspect_collision_schema.py": "d42cfd7f32af57149c3c48ea2ebcb7dd2c5265476cd2510ad5b817c213d10924",
+    "audit_primitive_geometry.py": "a0744fd6f2013fdc738ef946cf1f21f78fc759426fd13e01cb16a0d6cfec4731"
+  }
+}

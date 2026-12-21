@@ -1,0 +1,391 @@
+{
+  "trials": [
+    {
+      "seed": 9141,
+      "mission": "reverse_near",
+      "arm": "arx",
+      "name": "test9141_arx_structured_reverse_near_baseline",
+      "label": "test9141_arx",
+      "lane": 0
+    },
+    {
+      "seed": 9141,
+      "mission": "reverse_near",
+      "arm": "poly",
+      "name": "test9141_poly_structured_reverse_near_baseline",
+      "label": "test9141_poly",
+      "lane": 1
+    },
+    {
+      "seed": 9141,
+      "mission": "reverse_near",
+      "arm": "piece",
+      "name": "test9141_piece_structured_reverse_near_baseline",
+      "label": "test9141_piece",
+      "lane": 2
+    },
+    {
+      "seed": 9141,
+      "mission": "reverse_near",
+      "arm": "mlp",
+      "name": "test9141_mlp_structured_reverse_near_baseline",
+      "label": "test9141_mlp",
+      "lane": 0
+    },
+    {
+      "seed": 9141,
+      "mission": "reverse_goal",
+      "arm": "poly",
+      "name": "test9141_poly_structured_reverse_goal_baseline",
+      "label": "test9141_poly",
+      "lane": 1
+    },
+    {
+      "seed": 9141,
+      "mission": "reverse_goal",
+      "arm": "piece",
+      "name": "test9141_piece_structured_reverse_goal_baseline",
+      "label": "test9141_piece",
+      "lane": 2
+    },
+    {
+      "seed": 9141,
+      "mission": "reverse_goal",
+      "arm": "mlp",
+      "name": "test9141_mlp_structured_reverse_goal_baseline",
+      "label": "test9141_mlp",
+      "lane": 0
+    },
+    {
+      "seed": 9141,
+      "mission": "reverse_goal",
+      "arm": "arx",
+      "name": "test9141_arx_structured_reverse_goal_baseline",
+      "label": "test9141_arx",
+      "lane": 1
+    },
+    {
+      "seed": 9141,
+      "mission": "lateral_goal",
+      "arm": "piece",
+      "name": "test9141_piece_structured_lateral_goal_baseline",
+      "label": "test9141_piece",
+      "lane": 2
+    },
+    {
+      "seed": 9141,
+      "mission": "lateral_goal",
+      "arm": "mlp",
+      "name": "test9141_mlp_structured_lateral_goal_baseline",
+      "label": "test9141_mlp",
+      "lane": 0
+    },
+    {
+      "seed": 9141,
+      "mission": "lateral_goal",
+      "arm": "arx",
+      "name": "test9141_arx_structured_lateral_goal_baseline",
+      "label": "test9141_arx",
+      "lane": 1
+    },
+    {
+      "seed": 9141,
+      "mission": "lateral_goal",
+      "arm": "poly",
+      "name": "test9141_poly_structured_lateral_goal_baseline",
+      "label": "test9141_poly",
+      "lane": 2
+    },
+    {
+      "seed": 9142,
+      "mission": "reverse_near",
+      "arm": "poly",
+      "name": "test9142_poly_structured_reverse_near_baseline",
+      "label": "test9142_poly",
+      "lane": 0
+    },
+    {
+      "seed": 9142,
+      "mission": "reverse_near",
+      "arm": "piece",
+      "name": "test9142_piece_structured_reverse_near_baseline",
+      "label": "test9142_piece",
+      "lane": 1
+    },
+    {
+      "seed": 9142,
+      "mission": "reverse_near",
+      "arm": "mlp",
+      "name": "test9142_mlp_structured_reverse_near_baseline",
+      "label": "test9142_mlp",
+      "lane": 2
+    },
+    {
+      "seed": 9142,
+      "mission": "reverse_near",
+      "arm": "arx",
+      "name": "test9142_arx_structured_reverse_near_baseline",
+      "label": "test9142_arx",
+      "lane": 0
+    },
+    {
+      "seed": 9142,
+      "mission": "reverse_goal",
+      "arm": "piece",
+      "name": "test9142_piece_structured_reverse_goal_baseline",
+      "label": "test9142_piece",
+      "lane": 1
+    },
+    {
+      "seed": 9142,
+      "mission": "reverse_goal",
+      "arm": "mlp",
+      "name": "test9142_mlp_structured_reverse_goal_baseline",
+      "label": "test9142_mlp",
+      "lane": 2
+    },
+    {
+      "seed": 9142,
+      "mission": "reverse_goal",
+      "arm": "arx",
+      "name": "test9142_arx_structured_reverse_goal_baseline",
+      "label": "test9142_arx",
+      "lane": 0
+    },
+    {
+      "seed": 9142,
+      "mission": "reverse_goal",
+      "arm": "poly",
+      "name": "test9142_poly_structured_reverse_goal_baseline",
+      "label": "test9142_poly",
+      "lane": 1
+    },
+    {
+      "seed": 9142,
+      "mission": "lateral_goal",
+      "arm": "mlp",
+      "name": "test9142_mlp_structured_lateral_goal_baseline",
+      "label": "test9142_mlp",
+      "lane": 2
+    },
+    {
+      "seed": 9142,
+      "mission": "lateral_goal",
+      "arm": "arx",
+      "name": "test9142_arx_structured_lateral_goal_baseline",
+      "label": "test9142_arx",
+      "lane": 0
+    },
+    {
+      "seed": 9142,
+      "mission": "lateral_goal",
+      "arm": "poly",
+      "name": "test9142_poly_structured_lateral_goal_baseline",
+      "label": "test9142_poly",
+      "lane": 1
+    },
+    {
+      "seed": 9142,
+      "mission": "lateral_goal",
+      "arm": "piece",
+      "name": "test9142_piece_structured_lateral_goal_baseline",
+      "label": "test9142_piece",
+      "lane": 2
+    },
+    {
+      "seed": 9143,
+      "mission": "reverse_near",
+      "arm": "piece",
+      "name": "test9143_piece_structured_reverse_near_baseline",
+      "label": "test9143_piece",
+      "lane": 0
+    },
+    {
+      "seed": 9143,
+      "mission": "reverse_near",
+      "arm": "mlp",
+      "name": "test9143_mlp_structured_reverse_near_baseline",
+      "label": "test9143_mlp",
+      "lane": 1
+    },
+    {
+      "seed": 9143,
+      "mission": "reverse_near",
+      "arm": "arx",
+      "name": "test9143_arx_structured_reverse_near_baseline",
+      "label": "test9143_arx",
+      "lane": 2
+    },
+    {
+      "seed": 9143,
+      "mission": "reverse_near",
+      "arm": "poly",
+      "name": "test9143_poly_structured_reverse_near_baseline",
+      "label": "test9143_poly",
+      "lane": 0
+    },
+    {
+      "seed": 9143,
+      "mission": "reverse_goal",
+      "arm": "mlp",
+      "name": "test9143_mlp_structured_reverse_goal_baseline",
+      "label": "test9143_mlp",
+      "lane": 1
+    },
+    {
+      "seed": 9143,
+      "mission": "reverse_goal",
+      "arm": "arx",
+      "name": "test9143_arx_structured_reverse_goal_baseline",
+      "label": "test9143_arx",
+      "lane": 2
+    },
+    {
+      "seed": 9143,
+      "mission": "reverse_goal",
+      "arm": "poly",
+      "name": "test9143_poly_structured_reverse_goal_baseline",
+      "label": "test9143_poly",
+      "lane": 0
+    },
+    {
+      "seed": 9143,
+      "mission": "reverse_goal",
+      "arm": "piece",
+      "name": "test9143_piece_structured_reverse_goal_baseline",
+      "label": "test9143_piece",
+      "lane": 1
+    },
+    {
+      "seed": 9143,
+      "mission": "lateral_goal",
+      "arm": "arx",
+      "name": "test9143_arx_structured_lateral_goal_baseline",
+      "label": "test9143_arx",
+      "lane": 2
+    },
+    {
+      "seed": 9143,
+      "mission": "lateral_goal",
+      "arm": "poly",
+      "name": "test9143_poly_structured_lateral_goal_baseline",
+      "label": "test9143_poly",
+      "lane": 0
+    },
+    {
+      "seed": 9143,
+      "mission": "lateral_goal",
+      "arm": "piece",
+      "name": "test9143_piece_structured_lateral_goal_baseline",
+      "label": "test9143_piece",
+      "lane": 1
+    },
+    {
+      "seed": 9143,
+      "mission": "lateral_goal",
+      "arm": "mlp",
+      "name": "test9143_mlp_structured_lateral_goal_baseline",
+      "label": "test9143_mlp",
+      "lane": 2
+    }
+  ],
+  "image_id": "sha256:b0a6c9c8451452c7649dc82a88d5db1183881cb06ddb12d06dbb18edcbe6536a",
+  "frozen_source_sha256": {
+    "actuation_audit.py": "466196532308ed2763da46a6ee8e27f5f0f7e5b46c299b18f3c3f8474887c079",
+    "adapt.py": "5dcf6de239d03eea80c0b22b38880ed618ca4e10be910449f23d295736b393b4",
+    "analyze.py": "f991ea3147b79259b5d4ba427b44828f84f68866595f511ae26c07c14f6dbb32",
+    "audit_common.py": "e4ed6f7c83a3f66e2290e3f4e264507eaadb47e9024c295387325e5b4d0be316",
+    "batch.py": "afd915527e86f62d68b665a9ffdac8c600295649a2ef4a934b3b2c7afc7929e1",
+    "candidate_policy.hpp": "ccc44f3ce73e6e26b0f2d798fe24f6010b1160b79872e118d708a2ad02a894d5",
+    "clock_math.py": "1dfaaafc1f321f621d6297c5feea16b98d01137f5e66e1351c3436192dc57d19",
+    "coefficients.json": "9301c01f2c88b4d7938b4f24ab8272c21dfeb0986608d3e281269b7da900225f",
+    "collect_response.py": "1306e15fe1a8bf55b7e1e3c02a9fa64222256a67676918ae29a1e1da7812a7eb",
+    "command_core.hpp": "ae62c261562cddc811e50510307ab3a64e66a4b4ccdd33e10561ae222d3d5130",
+    "configuration.py": "1c53052ab54b63c082317fe1ccf84e90164f0bcf6860ddc14778415d783d0382",
+    "contract_generated.hpp": "42de58d6775897da22687627583078353fd32c736c10185eb55a577c4f487574",
+    "control.py": "0d80319693362158607969145849a8ee5ce72124824ba63ef942d83e33a7e003",
+    "controller_contract.json": "18c919abe267a87c65e30fc0704e2073c866c462dc2ff6a2b521b42f5bfcd6a3",
+    "data_protocol.json": "d82a1f2a0e7f530c864b6ed1b66b412256f50c1299fc9bab46d19c7e014b04c9",
+    "footprint.py": "df84f6be7e43a6dcb6569ffe503d6cdc7c10c0d7bceb8745998172d06da88e5e",
+    "freeze.py": "d8cd03d274a837e912f1ba7e76a6234ec838c233e2708a7375d021b6e5f1dab3",
+    "geometry_profiles.json": "73b12f1d53947f4dd531309e1533cbb0e1795f65b0e34b596ba1aab14cb83812",
+    "golden_refit.hpp": "078e0989bc75092ab022b13a9b8fc511a5e0752d4c07af5e9f236ef62928262d",
+    "golden_vectors.hpp": "4f6e13c9066128a04b2bb2e87b74c001a275275fecd554bd544524299bcdb4cd",
+    "layout.py": "dd72fa1a80d89e247e7e388efc8fad75bc41604a1c0ea6040cabfb5bb2f3d5c7",
+    "missions.py": "82bfe3a02f634cd24d64bace3375914d79e728348052d322cb872482fd741e5d",
+    "models.py": "8a451a482c3bd161ef4168a005b598e647f13e51db058668c62299b177d5395b",
+    "nav2.yaml": "9df7f4c91f41eeac6cc45ea21641fa1fb8532f091a822961f9299613659969b8",
+    "navigate.xml": "bd8abc31263a7ff7be360e2c95a88ee7d1b957e4441c070629b2e054393bce08",
+    "nav_launch.py": "0ef8938a1ea86aec1261cb95611f6ed994ff3f41b446b2baa1c3bf20a59e21de",
+    "nav_server.py": "79daae8040031a32a9d1eb8fb40a217b72c912e71cf10b770a273363c9172313",
+    "pipeline.py": "b822b0c55fb9dee7244d5f90436e0629b7509685837798bd6aa95162b6f23723",
+    "prepare_fresh.py": "58d67878f9c63247b629962d92038f5755679cf46997a2dedfb86cd31ea44dd9",
+    "proposal_score.hpp": "99a4f4a7341dc5628875961032a69229d3b6176d070bcc98735b44d6e8a24e3a",
+    "python.cmd": "5c9f77b006d01187e0738c242b93e90ada8a352ef7fc747bc67a72de98f8f023",
+    "report_outcomes.py": "5c15dfb07a892d0f29573979d1098b1509a6289b1fd0b9a0f8a6fdedcc2f135d",
+    "response_model.json": "6df950a555c03a76eea30c6cd34c93a17b242a33f73e87c03090cd27bf30df50",
+    "response_model_old.json": "e029cceb657578335b87d7c025167030881a7bbedf739fd66057a2cb5e805b04",
+    "response_numpy.py": "83b73cebb5592f22a3089a1c839e17eae0d64218b9e67acd96d58c5da15c8511",
+    "response_weights.hpp": "54faddf601a6d94c19f793fdf664f705015bd2e6d3727e9d9e21863872655320",
+    "response_weights_old.hpp": "54faddf601a6d94c19f793fdf664f705015bd2e6d3727e9d9e21863872655320",
+    "response_weights_refit.hpp": "be1cd6e5935694b970832e1a6805ce63a35a49b78d3e98019937eff35d76c0fe",
+    "robot_envelope.py": "19452242c4b495c9820573f2641846854f30c81c21eec8e67d52d6815170a74a",
+    "runtime_geometry.py": "ed0385715542133eb23de632df201c10fbd31f3d3a47e15f087f6e33cc489b55",
+    "run_hidden.py": "346990943d9f1d441f35b57b59e604708b4a943b5ef8f5568913eaf0e6bc0960",
+    "run_navigation.py": "6d6021a5ca52723a138a021607756a38cbb8e1185430545829f9eb4aefd9439f",
+    "scanner.py": "1691f93273546659ba22581c2b2eb2a4db86fa320bcb9dbc23b3e27d563efa3e",
+    "score_contract.hpp": "092e1d3daa07c23c5530c1731aa2e95da228e1c1fe6b0eb3b61beac7dcb996ca",
+    "selection_core.hpp": "f670bc5caaa45ea0e3ca3dbb8e788ba1986f397b210e7c49f53f7b3f956bc8b5",
+    "selection_runtime.hpp": "963b406bf4656c5ac145c9c872712203a8eccfe3164ff633331b2590bcbf5852",
+    "settings.py": "b68f50e8fe59fc250ae095fd79b86e609a93226d720a5bf5b6481d56aa2bffa3",
+    "setup_model.py": "b1c6ad19f7b8c8f5c337120c27e77bac7d358fbe0101e840d2cd9f8b2f187fbc",
+    "stall_metrics.py": "c8b41cba423aa111291bcb9e3a39fd181dd9912857a49486b8844ad88e9c4fd2",
+    "start_nav.sh": "a9642b2aba5bc27ffbe8d07784a509f196b46e1fe5e3c8ad829602e9ef44acc1",
+    "stopping.py": "636e861a31c8a0c79bb49a44ab12eeb450609fadd6535c78bbd10964fdf2e898",
+    "sync_gate.hpp": "7e5b1cf528f133deadba69979984d1924751b58525dc066c927bcda69ca2b8c3",
+    "trace_io.py": "ec52791a97fa93b7ca9ae4be1fbd187f238167fd9be9de23e932331edda143b3",
+    "trace_sink.hpp": "9f6b73aea7c357aa49f8f43ada55ea35c5f1e83da328f65762e3cca0880df26c",
+    "verify_robot_geometry.py": "c747f5647a33d802710fcae832c2b26f737bc4de51296e20ba7420b8401d3360",
+    "verify_v13.py": "a35cb4335d1d96fa23f69d65c88891b412376b5b0bb3dcfc37b71c8bfccc2a9c",
+    "verify_v14.py": "1392d5aeaed5fe2653ccf46266c9e2183f9c6caacac77acb0d8b2a6f068b0838",
+    "instrumented/arx.hpp": "aef6a762058935c6d02b2e8ea80bb2259a7a7310b46152136c94648678478ecf",
+    "instrumented/arx_weights.hpp": "0c0f00cd1b8bcbbf1fae125c760e23d22da29eaeddb5164bd1c8a7fe7c41ef63",
+    "instrumented/candidate_policy.hpp": "ccc44f3ce73e6e26b0f2d798fe24f6010b1160b79872e118d708a2ad02a894d5",
+    "instrumented/command_core.hpp": "ae62c261562cddc811e50510307ab3a64e66a4b4ccdd33e10561ae222d3d5130",
+    "instrumented/contract_generated.hpp": "42de58d6775897da22687627583078353fd32c736c10185eb55a577c4f487574",
+    "instrumented/controller.cpp": "2ed0047d4bcb31d732a895d486b768c9d234fa50419fed59c29ac320056fbf54",
+    "instrumented/critic_manager.cpp": "5e398fa4bcc1b0f27b677eae095f2bc15333b5d5961e2bf0571dc96060a4996f",
+    "instrumented/noise_generator.cpp": "eaa3a9f4875f4b897c9a42a0099c9e3b90cda4075894d171e2664a06e6a44de8",
+    "instrumented/optimizer.cpp": "de41bd5b370fb427ea1dfe85f40f2dfdacbd3bd24f1adc187d5d3cf5d13719cd",
+    "instrumented/parameters_handler.cpp": "642ddc87fdd103dd8427adf20e24800c43c7ef3477e2f1a5d6c2a2114dddfca6",
+    "instrumented/path_handler.cpp": "4beec7d363648388420eab0ca5002b550c790bd90222182ece87bd3612d621fe",
+    "instrumented/proposal_score.hpp": "99a4f4a7341dc5628875961032a69229d3b6176d070bcc98735b44d6e8a24e3a",
+    "instrumented/response_weights.hpp": "54faddf601a6d94c19f793fdf664f705015bd2e6d3727e9d9e21863872655320",
+    "instrumented/response_weights_old.hpp": "54faddf601a6d94c19f793fdf664f705015bd2e6d3727e9d9e21863872655320",
+    "instrumented/response_weights_refit.hpp": "be1cd6e5935694b970832e1a6805ce63a35a49b78d3e98019937eff35d76c0fe",
+    "instrumented/score_contract.hpp": "092e1d3daa07c23c5530c1731aa2e95da228e1c1fe6b0eb3b61beac7dcb996ca",
+    "instrumented/selection_core.hpp": "f670bc5caaa45ea0e3ca3dbb8e788ba1986f397b210e7c49f53f7b3f956bc8b5",
+    "instrumented/selection_runtime.hpp": "963b406bf4656c5ac145c9c872712203a8eccfe3164ff633331b2590bcbf5852",
+    "instrumented/sync_gate.hpp": "7e5b1cf528f133deadba69979984d1924751b58525dc066c927bcda69ca2b8c3",
+    "instrumented/trace_sink.hpp": "9f6b73aea7c357aa49f8f43ada55ea35c5f1e83da328f65762e3cca0880df26c",
+    "instrumented/trajectory_visualizer.cpp": "67521d5dbe15f879d4082076c34bd432736848a5239ef475900839e1164ec0f3",
+    "CMakeLists.txt": "b091e2b75c8c4db2ade7b29bc4148b8441f44646b3c1de88153d45a444d27981"
+  },
+  "nav2_sha256": "9d9ca59e495579de8c3e09db3ca9114344123c83010295c5ab07f32bfae6331a",
+  "analysis": "Primary strict25=legacy arrival AND strict stop AND final distance<=.25. Also operational success; report safety separately. Fresh response: stride5, k>=24, mean planar speed<.01 and max excursion<.02, active requests>=.03 on >=80% of steps. Same rule on prediction. Errors endpoint at .1/1/3s, all windows; validation-only weighted recursive selection. No retuning.",
+  "command_seeds": [
+    24101,
+    24102,
+    24103,
+    24104,
+    24105,
+    24106,
+    24107,
+    24108,
+    24109,
+    24110,
+    24111,
+    24112
+  ],
+  "sampler": "v13 structured weighted mean + SG; shared first candidate bank per paired seed and mission; no post-result model changes"
+}

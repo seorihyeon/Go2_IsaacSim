@@ -1,0 +1,10 @@
+@echo off
+set "ISAACSIM_HOME=D:\IsaacSim"
+set "ISAACSIM_ROOT=C:\isaacsim-6.2.0"
+set "ISAACSIM_PORTABLE_ROOT=C:\IsaacSimCache\runtime\6.2.0"
+set "WARP_CACHE_PATH=C:\IsaacSimCache\compute\warp"
+set "CUDA_CACHE_PATH=C:\IsaacSimCache\compute\cuda"
+set "PYTHONIOENCODING=utf-8"
+set "PYTHONUTF8=1"
+set "OPENBLAS_NUM_THREADS=1"
+set "MKL_NUM_THREADS=1"

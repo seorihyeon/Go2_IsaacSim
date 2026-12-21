@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "native_trials": 42,
+  "physics_samples": 147960,
+  "direct_command_physics_input_exact": true,
+  "root_link_and_body_velocity_verified": true,
+  "colliders_27_unchanged": true,
+  "constant_and_component_command_constraints_passed": true,
+  "room_proxy_clearance_positive": true,
+  "fallen_samples": 0,
+  "parent_selected_sources_and_sdk_sources_unchanged": true,
+  "full_parent_manifest_rehash": false,
+  "missing_report_links": [],
+  "figures_visually_inspected": [
+    "direct_response.png",
+    "replay_response.png",
+    "component_response.png"
+  ],
+  "scope": "NVIDIA Isaac Sim stock Go2 policy;not Unitree hardware SPORT;no controller or policy changes;diagnostic tooling only"
+}

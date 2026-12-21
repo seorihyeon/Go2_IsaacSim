@@ -1,0 +1,4 @@
+<class_libraries><library path="go2_goal_motion">
+<class type="mppi::critics::Go2GoalMotionCritic" base_class_type="mppi::critics::CriticFunction">
+<description>Bounded conditional rear preference and pure-axis command response target.</description>
+</class></library></class_libraries>
